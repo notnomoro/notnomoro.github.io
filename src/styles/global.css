@@ -69,8 +69,11 @@ body::before {
 
 .archive-hero {
   position: relative;
-  min-height: 100vh;
-  padding: 4.5rem 4vw 3rem;
+  display: grid;
+  align-content: center;
+  min-height: 100dvh;
+  padding-top: 7vh;
+  padding-bottom: 7vh;
   background: #000;
 }
 
@@ -85,6 +88,13 @@ body::before {
   text-transform: uppercase;
 }
 
+.archive-bar {
+  padding-top: 0;
+  padding-right: 4vw;
+  padding-bottom: 0;
+  padding-left: 4vw;
+}
+
 .collage {
   position: relative;
   display: grid;
@@ -92,6 +102,8 @@ body::before {
   gap: 1.5rem;
   align-items: start;
   margin-top: 2.5rem;
+  padding-right: 4vw;
+  padding-left: 4vw;
 }
 
 .identity {
@@ -142,6 +154,11 @@ body::before {
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+#stack .micro {
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
 }
 
 .rot {
@@ -208,6 +225,10 @@ body::before {
   grid-column: 1 / -1;
 }
 
+#stack .techs {
+  gap: 0.9rem;
+}
+
 .tech {
   display: inline-flex;
   align-items: center;
@@ -221,6 +242,12 @@ body::before {
   padding: 0.45rem 0.7rem;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+#stack .tech {
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  padding: 0.75rem 1.15rem;
 }
 
 .tech:hover,
@@ -306,7 +333,9 @@ body::before {
 @media (max-width: 800px) {
   .archive-hero {
     min-height: 0;
-    padding: 0.75rem 0 1.25rem;
+    align-content: start;
+    padding-top: 0;
+    padding-bottom: 1.25rem;
   }
 
   .xhair {
@@ -332,13 +361,18 @@ body::before {
   }
 
   .archive-bar {
-    padding-inline: 4vw;
+    padding-top: 0.75rem;
+    padding-right: 4vw;
+    padding-bottom: 0;
+    padding-left: 4vw;
   }
 
   .collage {
     grid-template-columns: 1fr;
     gap: 1.75rem;
     margin-top: 1.25rem;
+    padding-right: 0;
+    padding-left: 0;
   }
 
   .identity {
