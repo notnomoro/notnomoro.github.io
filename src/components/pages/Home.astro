@@ -29,7 +29,10 @@ const t = getTranslations(locale);
 
     <div class="collage">
       <div class="identity">
-        <h1>Ferrán<br />Ortega</h1>
+        <h1>
+          <span>Ferrán</span>
+          <span>Ortega</span>
+        </h1>
         <img src="/marks/eyes.png" alt="" />
       </div>
 
@@ -54,4 +57,26 @@ const t = getTranslations(locale);
 
   <ProjectGrid locale={locale} />
   <Footer />
+  <script>
+    const fitName = () => {
+      const title = document.querySelector(".identity h1");
+      if (!title) return;
+      const mobile = window.matchMedia("(max-width: 800px)").matches;
+      const target = title.clientWidth;
+      title.querySelectorAll("span").forEach((node) => {
+        const line = node as HTMLElement;
+        if (!mobile) {
+          line.style.fontSize = "";
+          return;
+        }
+        line.style.fontSize = "100px";
+        const width = line.getBoundingClientRect().width;
+        line.style.fontSize = width > 0 ? `${(100 * target) / width}px` : "";
+      });
+    };
+
+    fitName();
+    document.fonts?.ready.then(fitName);
+    window.addEventListener("resize", fitName);
+  </script>
 </BaseLayout>
