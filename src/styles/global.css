@@ -100,7 +100,7 @@ body::before {
   grid-template-columns: max-content minmax(240px, 34vw);
   justify-content: start;
   align-items: center;
-  column-gap: 1.25rem;
+  column-gap: 2.75rem;
   background: #000;
 }
 
@@ -108,7 +108,7 @@ body::before {
   display: block;
   width: 100%;
   height: auto;
-  margin-right: 8vw;
+  margin-right: 4vw;
   background: #000;
 }
 
