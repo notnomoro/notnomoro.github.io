@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Ferrán Ortega",
   url: "https://notnomoro.github.io",
   github: "https://github.com/notnomoro",
-  email: "mailto:ferrannn.od@gmail.com",
+  email: "mailto:contact.refutable883@slmail.me",
   social: [
     { label: "GitHub", href: "https://github.com/notnomoro" },
     { label: "YouTube", href: "https://www.youtube.com/@notnomoro" },
