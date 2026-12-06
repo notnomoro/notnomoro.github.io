@@ -1,19 +1,26 @@
 ---
 title: "Teams Scraper"
-summary: "Lee el Microsoft Teams de clase y deja el resultado en tu equipo: tareas, archivos, notas y publicaciones. No entrega trabajos."
+summary: "Herramienta de línea de comandos que lee el Microsoft Teams de clase y guarda tareas, archivos, notas y publicaciones en la máquina del alumno. No entrega trabajos. Tiene paquete en pip, pruebas y una wiki pública en español e inglés."
 category: "software"
-tech: ["Python", "Selenium"]
+tech: ["Python", "Selenium", "SQLite"]
 status: "completed"
 featured: true
 order: 2
 repo: "https://github.com/notnomoro/teams-scraper"
 demo: "https://notnomoro.github.io/teams-scraper-wiki/"
-problem: "El material de clase queda repartido entre publicaciones, archivos, notas y tareas."
-stack: ["Python 3.11+", "Selenium 4"]
-execution: "Se instala con pip, se configura el idioma, el navegador y las clases, y la primera lectura trae una sola tarea para ver qué vuelve. Chrome, Edge, Brave y Opera van por Chromium. Firefox, LibreWolf y Zen van por Firefox."
-architecture: "Paquete de línea de comandos con almacén local. También se puede llamar desde Python y pasar otro almacén. La guía de comandos, campos y errores está en la wiki, en español e inglés."
-results: "Versión 1.0.0, licencia MIT. La guía pública está en la wiki."
-date: 2026-12-06
+problem: "El material de una clase queda repartido entre tareas, archivos, notas, canales y publicaciones. Hacía falta leerlo en local, sin entregar nada y sin mandar los datos a un servidor ajeno."
+stack: ["Python 3.11+", "Selenium 4", "SQLite", "pip"]
+execution: "El alumno instala el paquete, elige idioma y navegador, y la primera lectura trae una sola tarea para comprobar el resultado. Chrome, Edge, Brave y Opera van por Chromium. Firefox, LibreWolf y Zen van por Firefox. Si el binario está en otra ruta, se pega el path."
+architecture: "CLI con perfil de navegador propio, no el perfil de cada día. Las filas viven en SQLite dentro de la carpeta de datos, o en un almacén que otro programa pase a run(). Los textos están en locales/en.json y locales/es.json. Los fallos salen con un código estable, por ejemplo config.missing o browser.profile_locked; la frase cambia con el idioma y el código no."
+results: "Versión 1.0.0, 26 de noviembre de 2026, licencia MIT. La wiki publica instalación, comandos, arquitectura, privacidad y errores en los dos idiomas."
+date: 2026-11-26
 ---
 
-`teams-scraper init` pide el idioma, el navegador y qué clases abrir. El programa no envía tareas ni escribe en la clase.
+La wiki está en [notnomoro.github.io/teams-scraper-wiki](https://notnomoro.github.io/teams-scraper-wiki/). El índice en español y la copia en `/en/` cubren el mismo mapa:
+
+- Empezar: instalación, primer uso (`init`), opciones.
+- Qué lee: upcoming, past due, completed, canales, chats, descargas, sync.
+- Cómo está hecha: arquitectura, librería (`run`, `connect`, almacén propio), configuración.
+- Cuando falla: códigos de error, problemas, privacidad, preguntas, cambios y cómo contribuir.
+
+`teams-scraper init` pregunta el idioma, el navegador y qué clases abrir. Una corrida abre Teams en solo lectura. No envía una tarea, no publica un mensaje y no manda las filas a quien mantiene el proyecto.

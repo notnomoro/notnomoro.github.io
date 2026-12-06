@@ -114,8 +114,11 @@ export const es: SiteTranslations = {
     projectsList: [
       "Publicado:",
       "  /projects/phpwn",
+      "  https://github.com/notnomoro/phpwn",
       "  /projects/teams-scraper",
+      "  https://notnomoro.github.io/teams-scraper-wiki/",
       "  /projects/youtube-clean",
+      "  https://github.com/notnomoro/youtube-clean",
     ],
     unknownCommand: (input) =>
       `comando no encontrado: ${input}. Escribe 'help' para ver comandos disponibles.`,
@@ -213,8 +216,11 @@ export const en: SiteTranslations = {
     projectsList: [
       "Published:",
       "  /en/projects/phpwn",
+      "  https://github.com/notnomoro/phpwn",
       "  /en/projects/teams-scraper",
+      "  https://notnomoro.github.io/teams-scraper-wiki/",
       "  /en/projects/youtube-clean",
+      "  https://github.com/notnomoro/youtube-clean",
     ],
     unknownCommand: (input) =>
       `command not found: ${input}. Type 'help' for available commands.`,

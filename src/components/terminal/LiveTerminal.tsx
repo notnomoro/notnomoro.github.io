@@ -14,6 +14,28 @@ interface LiveTerminalProps {
 }
 
 const PROMPT = `${siteConfig.terminal.user}:~$`;
+const LINK = /(https?:\/\/[^\s]+|\/(?:en\/)?projects\/[a-z0-9-]+)/g;
+
+function LineText({ text }: { text: string }) {
+  const parts = text.split(LINK);
+  return parts.map((part, index) => {
+    const isLink = part.startsWith("http") || part.startsWith("/");
+    if (!isLink) return <span key={index}>{part}</span>;
+    const external = part.startsWith("http");
+    return (
+      <a
+        key={index}
+        href={part}
+        className="text-accent-red underline decoration-accent-red/70 underline-offset-2"
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        onClick={(event) => event.stopPropagation()}
+      >
+        {part}
+      </a>
+    );
+  });
+}
 
 export default function LiveTerminal({ locale, bootSequence }: LiveTerminalProps) {
   const [lines, setLines] = useState<TerminalLine[]>([]);
@@ -147,7 +169,7 @@ export default function LiveTerminal({ locale, bootSequence }: LiveTerminalProps
                   : "text-[#aaa]"
             }
           >
-            {line.text}
+            <LineText text={line.text} />
           </div>
         ))}
       </div>
