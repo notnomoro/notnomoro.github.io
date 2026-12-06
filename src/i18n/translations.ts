@@ -136,9 +136,9 @@ export const es: SiteTranslations = {
     deployLabel: "Último deploy",
   },
   skills: {
-    Lenguajes: ["Python", "JavaScript"],
+    Lenguajes: ["C", "C#", "Python", "Rust", "Go", "JavaScript"],
+    Tecnologías: ["Selenium", "SQLite", "HTML", "CSS", "Manifest V3", "Docker", "Astro"],
     Publicado: ["phpwn / php2shell", "Teams Scraper", "YouTube Clean"],
-    Herramientas: ["Selenium", "Extensiones de navegador", "Git"],
   },
   caseStudy: {
     back: "[ ← volver a proyectos ]",
@@ -238,9 +238,9 @@ export const en: SiteTranslations = {
     deployLabel: "Last deploy",
   },
   skills: {
-    Languages: ["Python", "JavaScript"],
+    Languages: ["C", "C#", "Python", "Rust", "Go", "JavaScript"],
+    Technologies: ["Selenium", "SQLite", "HTML", "CSS", "Manifest V3", "Docker", "Astro"],
     Published: ["phpwn / php2shell", "Teams Scraper", "YouTube Clean"],
-    Tools: ["Selenium", "Browser extensions", "Git"],
   },
   caseStudy: {
     back: "[ ← back to projects ]",

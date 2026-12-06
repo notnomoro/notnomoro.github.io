@@ -46,6 +46,23 @@ const t = getTranslations(locale);
     </div>
   </section>
 
+  <section id="stack" class="border-t border-grid bg-black px-[5vw] py-16">
+    {
+      Object.entries(t.skills)
+        .filter(([group]) => group !== "Publicado" && group !== "Published")
+        .map(([group, items]) => (
+          <div class="mb-8 last:mb-0">
+            <p class="micro mb-3">{group}</p>
+            <div class="techs">
+              {items.map((name) => (
+                <span class="tech">{name}</span>
+              ))}
+            </div>
+          </div>
+        ))
+    }
+  </section>
+
   <section id="about" class="border-t border-grid bg-bg-dark px-[5vw] py-24">
     <div class="grid grid-cols-3 gap-10 max-[900px]:grid-cols-1">
       <div class="font-serif text-2xl leading-relaxed text-accent-yellow">
