@@ -126,7 +126,7 @@ export default function LiveTerminal({ locale, bootSequence }: LiveTerminalProps
 
   return (
     <div
-      className="w-full max-w-3xl cursor-text border border-accent-yellow/50 bg-black/40 p-4 font-mono text-sm leading-relaxed text-[#ccc] focus-within:border-accent-yellow"
+      className="w-full max-w-3xl cursor-text border border-accent-red/70 bg-black/40 p-4 font-mono text-sm leading-relaxed text-[#ccc] focus-within:border-accent-red"
       onClick={() => inputRef.current?.focus()}
       role="region"
       aria-label={hint}

@@ -6,8 +6,7 @@ export const siteConfig = {
   social: [
     { label: "GitHub", href: "https://github.com/notnomoro" },
     { label: "YouTube", href: "https://www.youtube.com/@notnomoro" },
-    { label: "X · nomorooo", href: "https://x.com/nomorooo/" },
-    { label: "X · nezfsec", href: "https://x.com/nezfsec" },
+    { label: "X", href: "https://x.com/nomorooo/" },
   ],
   terminal: {
     user: "notnomoro",
@@ -16,7 +15,7 @@ export const siteConfig = {
     systemInfo: [
       { key: "GitHub", value: "notnomoro" },
       { key: "YouTube", value: "@notnomoro" },
-      { key: "X", value: "@nomorooo · @nezfsec" },
+      { key: "X", value: "@nomorooo" },
       { key: "Projects", value: "phpwn (php2shell), teams-scraper, youtube-clean" },
     ],
   },
