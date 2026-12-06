@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-dark: #000000;
+  --color-bg-light: #0a0a0a;
+  --color-text-light: #f4fff8;
+  --color-text-dark: #04110c;
+  --color-accent-red: #ff1f1f;
+  --color-accent-yellow: #a6d9c0;
+  --color-grid: rgba(166, 217, 192, 0.16);
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-serif: "Special Elite", ui-serif, serif;
+  --font-display: "Anton", Impact, sans-serif;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    font-family: var(--font-mono);
+    overflow-x: hidden;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  opacity: 0.18;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(0, 0, 0, 0.45) 3px
+  );
+}
+
+.archive-hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 4.5rem 4vw 3rem;
+  background:
+    radial-gradient(circle, rgba(166, 217, 192, 0.22) 0.6px, transparent 0.7px) 0 0 / 4px 4px,
+    #000;
+}
+
+.archive-bar,
+.transmission {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #5b776a;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+.plate-name h1 {
+  margin: 0.4rem 0 0;
+  background: #a6d9c0;
+  color: #000;
+  display: inline-block;
+  padding: 0.05em 0.18em 0;
+  font-size: clamp(4.5rem, 12vw, 9rem);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  transform: rotate(-1.5deg);
+}
+
+.plate-name .sub {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: 0.12em;
+  color: #a6d9c0;
+}
+
+.micro {
+  color: #a6d9c0;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rot {
+  margin-top: 1.4rem;
+  display: inline-block;
+  border: 1px solid #a6d9c0;
+  padding: 0.45rem 0.6rem;
+  color: #a6d9c0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.plate-eyes,
+.plate-red {
+  background: #000;
+  border: 1px solid rgba(166, 217, 192, 0.45);
+}
+
+.plate-eyes {
+  transform: rotate(-1.6deg);
+}
+
+.plate-eyes img,
+.plate-red img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plate-eyes figcaption {
+  padding: 0.55rem 0.7rem 0.7rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: #a6d9c0;
+}
+
+.eyes-row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr;
+  gap: 0.8rem;
+  align-items: end;
+}
+
+.plate-red {
+  transform: rotate(2.4deg);
+}
+
+.plate-term {
+  grid-column: 1 / -1;
+  border: 1px solid rgba(166, 217, 192, 0.4);
+  background: rgba(0, 0, 0, 0.72);
+  padding: 0.9rem 1rem 1rem;
+}
+
+.sticker {
+  justify-self: end;
+  margin-top: -0.4rem;
+  background: #a6d9c0;
+  color: #000;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.55rem 0.15rem;
+  transform: rotate(-6deg);
+}
+
+.xhair {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  z-index: 2;
+}
+
+.xhair::before,
+.xhair::after {
+  content: "";
+  position: absolute;
+  background: #a6d9c0;
+}
+
+.xhair::before {
+  left: 7px;
+  top: 0;
+  width: 1px;
+  height: 16px;
+}
+
+.xhair::after {
+  top: 7px;
+  left: 0;
+  height: 1px;
+  width: 16px;
+}
+
+.xhair.tl { top: 14px; left: 14px; }
+.xhair.tr { top: 14px; right: 14px; }
+.xhair.bl { bottom: 14px; left: 14px; }
+.xhair.br { bottom: 14px; right: 14px; }
+
+.case-copy p + p {
+  margin-top: 0.8rem;
+}
+
+.case-copy img {
+  width: min(100%, 280px);
+  margin: 0.8rem 0.8rem 0 0;
+  display: inline-block;
+  vertical-align: top;
+  border: 1px solid rgba(166, 217, 192, 0.45);
+}
+
+@media (max-width: 800px) {
+  .archive-bar,
+  .transmission {
+    flex-direction: column;
+  }
+
+  .collage,
+  .eyes-row {
+    grid-template-columns: 1fr;
+  }
+
+  .sticker {
+    justify-self: start;
+  }
+}

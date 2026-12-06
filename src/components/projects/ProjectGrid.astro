@@ -1,0 +1,33 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
+import { getCollection } from "astro:content";
+import { filterByLocale, sortByOrder } from "../../lib/content";
+import { getEntrySlug, type Locale } from "../../i18n/locales";
+import { getTranslations } from "../../i18n/translations";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const projects = sortByOrder(filterByLocale(await getCollection("projects"), locale));
+---
+
+<section id="projects" class="border-t border-grid bg-black px-[5vw] py-[100px] text-accent-yellow">
+  <SectionHeader title={t.sections.projects.title} dark />
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(350px,1fr))] gap-8">
+    {
+      projects.map((project) => (
+        <ProjectCard
+          locale={locale}
+          title={project.data.title}
+          summary={project.data.summary}
+          tech={project.data.tech}
+          slug={getEntrySlug(project.id)}
+        />
+      ))
+    }
+  </div>
+</section>

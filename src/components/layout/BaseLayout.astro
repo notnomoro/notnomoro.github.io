@@ -1,0 +1,53 @@
+---
+import "../../styles/global.css";
+import Nav from "./Nav.astro";
+import { siteConfig } from "../../data/site.config";
+import type { Locale } from "../../i18n/locales";
+import { getTranslations } from "../../i18n/translations";
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const { locale, currentPath = "/", title, description } = Astro.props;
+const t = getTranslations(locale);
+const pageTitle = title ?? t.meta.title;
+const pageDescription = description ?? t.meta.description;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={pageDescription} />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === "es" ? "es_ES" : "en_US"} />
+    <meta property="og:image" content="/og-image.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;700&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <title>{pageTitle}</title>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      sameAs: [siteConfig.github],
+      jobTitle: t.whoami.role,
+      description: pageDescription,
+    })} />
+  </head>
+  <body>
+    <Nav locale={locale} currentPath={currentPath} />
+    <slot />
+  </body>
+</html>

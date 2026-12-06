@@ -1,0 +1,11 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<span class="text-xs font-bold text-accent-red group-hover:text-black">
+  [ {label.toUpperCase()} ]
+</span>

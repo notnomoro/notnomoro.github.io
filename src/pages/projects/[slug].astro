@@ -1,0 +1,19 @@
+---
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import { getCollection } from "astro:content";
+import { filterByLocale } from "../../lib/content";
+import { getEntrySlug, type Locale } from "../../i18n/locales";
+
+export async function getStaticPaths() {
+  const locale: Locale = "es";
+  const projects = filterByLocale(await getCollection("projects"), locale);
+  return projects.map((project) => ({
+    params: { slug: getEntrySlug(project.id) },
+    props: { project, locale },
+  }));
+}
+
+const { project, locale } = Astro.props;
+---
+
+<CaseStudyLayout project={project} locale={locale} />

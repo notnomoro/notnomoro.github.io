@@ -1,0 +1,43 @@
+---
+import type { Locale } from "../../i18n/locales";
+import { getLocalizedPath, switchLocalePath } from "../../i18n/locales";
+import { getTranslations } from "../../i18n/translations";
+
+interface Props {
+  locale: Locale;
+  currentPath?: string;
+}
+
+const { locale, currentPath = "/" } = Astro.props;
+const t = getTranslations(locale);
+
+const home = getLocalizedPath(locale, "/");
+const links = [
+  { href: `${home}#about`, label: t.nav.about },
+  { href: `${home}#projects`, label: t.nav.projects },
+  { href: `${home}#contact`, label: t.nav.contact },
+];
+
+const langHref = switchLocalePath(locale, currentPath);
+const langLabel = t.nav.langSwitch;
+---
+
+<nav class="fixed top-5 right-10 z-[100] text-sm max-[900px]:relative max-[900px]:top-0 max-[900px]:right-0 max-[900px]:px-[5vw] max-[900px]:py-5 max-[900px]:text-right max-[900px]:bg-bg-dark">
+  {
+    links.map((link) => (
+      <a
+        href={link.href}
+        class="ml-5 text-accent-yellow no-underline transition-colors duration-300 first:ml-0 hover:text-text-light max-[900px]:ml-4"
+      >
+        [ {link.label} ]
+      </a>
+    ))
+  }
+  <a
+    href={langHref}
+    class="ml-5 text-accent-yellow no-underline transition-colors duration-300 hover:text-text-light max-[900px]:ml-4"
+    aria-label={`Switch language to ${langLabel}`}
+  >
+    [ /{langLabel.toLowerCase()} ]
+  </a>
+</nav>

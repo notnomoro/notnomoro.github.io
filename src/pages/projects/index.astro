@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../../components/layout/BaseLayout.astro";
+import ProjectCard from "../../components/projects/ProjectCard.astro";
+import SectionHeader from "../../components/ui/SectionHeader.astro";
+import { getCollection } from "astro:content";
+import { filterByLocale, sortByOrder } from "../../lib/content";
+import { getEntrySlug } from "../../i18n/locales";
+import { getTranslations } from "../../i18n/translations";
+
+const locale = "es" as const;
+const t = getTranslations(locale);
+const projects = sortByOrder(filterByLocale(await getCollection("projects"), locale));
+---
+
+<BaseLayout locale={locale} title={t.meta.projectsTitle} currentPath="/projects">
+  <main class="min-h-screen bg-black px-[5vw] py-[120px] text-accent-yellow">
+    <a
+      href="/"
+      class="mb-8 inline-block text-sm text-accent-yellow no-underline hover:text-text-light"
+    >
+      {t.homeLink}
+    </a>
+    <SectionHeader title={t.sections.projects.title} dark />
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(350px,1fr))] gap-8">
+      {
+        projects.map((project) => (
+          <ProjectCard
+            locale={locale}
+            title={project.data.title}
+            summary={project.data.summary}
+            tech={project.data.tech}
+            slug={getEntrySlug(project.id)}
+          />
+        ))
+      }
+    </div>
+  </main>
+</BaseLayout>

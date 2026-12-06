@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  content: string;
+}
+
+const { title, content } = Astro.props;
+---
+
+<section class="border-t border-grid py-10">
+  <h2 class="mb-4 font-display text-2xl uppercase text-accent-yellow">{title}</h2>
+  <div class="prose prose-invert max-w-none text-sm leading-relaxed text-[#ccc]">
+    <p>{content}</p>
+  </div>
+</section>

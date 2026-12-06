@@ -1,0 +1,17 @@
+---
+import BlinkingCursor from "./BlinkingCursor.astro";
+import { siteConfig } from "../../data/site.config";
+
+interface Props {
+  command?: string;
+}
+
+const { command = siteConfig.terminal.initScript } = Astro.props;
+const { user } = siteConfig.terminal;
+---
+
+<div class="font-mono text-xl text-[#888]">
+  <span class="text-accent-yellow">{user}</span>:<span class="text-text-light">~</span><span class="text-accent-red">$</span>
+  {command ? ` ${command}` : null}
+  <BlinkingCursor />
+</div>

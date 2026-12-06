@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../components/layout/BaseLayout.astro";
+import CaseStudySection from "../components/projects/CaseStudySection.astro";
+import TechBadge from "../components/ui/TechBadge.astro";
+import { render, type CollectionEntry } from "astro:content";
+import type { Locale } from "../i18n/locales";
+import { getLocalizedPath } from "../i18n/locales";
+import { getTranslations } from "../i18n/translations";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const t = getTranslations(locale);
+const { Content } = await render(project);
+const backHref = getLocalizedPath(locale, "/#projects");
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${project.data.title} | ${t.meta.caseStudySuffix}`}
+  description={project.data.summary}
+  currentPath={`/projects/${project.id.split("/").pop()}`}
+>
+  <main class="min-h-screen bg-bg-dark px-[5vw] py-[120px] text-text-light">
+    <a
+      href={backHref}
+      class="mb-8 inline-block text-sm text-accent-yellow no-underline hover:text-text-light"
+    >
+      {t.caseStudy.back}
+    </a>
+
+    <p class="mb-2 text-xs uppercase tracking-widest text-accent-red">
+      {project.data.category} · {project.data.status}
+    </p>
+    <h1 class="font-display mb-6 text-5xl uppercase leading-none md:text-7xl">
+      {project.data.title}
+    </h1>
+    <p class="mb-8 max-w-3xl font-serif text-xl leading-relaxed text-accent-yellow">
+      {project.data.summary}
+    </p>
+
+    {
+      project.data.poster && (
+        <img
+          src={project.data.poster}
+          alt={project.data.title}
+          class="mb-10 max-h-[460px] w-auto border border-accent-yellow"
+        />
+      )
+    }
+
+    <div class="mb-10 flex flex-wrap gap-2">
+      {project.data.tech.map((item) => <TechBadge label={item} />)}
+    </div>
+
+    {
+      (project.data.repo || project.data.demo) && (
+        <div class="mb-12 flex flex-wrap gap-4 text-sm">
+          {project.data.repo && (
+            <a
+              href={project.data.repo}
+              class="text-accent-yellow no-underline hover:text-text-light"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.caseStudy.viewRepo}
+            </a>
+          )}
+          {project.data.demo && (
+            <a
+              href={project.data.demo}
+              class="text-accent-yellow no-underline hover:text-text-light"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.caseStudy.liveDemo}
+            </a>
+          )}
+        </div>
+      )
+    }
+
+    <div class="max-w-4xl">
+      <CaseStudySection title={t.caseStudy.problem} content={project.data.problem} />
+      <CaseStudySection
+        title={t.caseStudy.stack}
+        content={project.data.stack.join(" · ")}
+      />
+      <CaseStudySection title={t.caseStudy.execution} content={project.data.execution} />
+      <CaseStudySection
+        title={t.caseStudy.architecture}
+        content={project.data.architecture}
+      />
+      <CaseStudySection title={t.caseStudy.results} content={project.data.results} />
+
+      <section class="border-t border-grid py-10">
+        <h2 class="mb-4 font-display text-2xl uppercase text-accent-yellow">
+          {t.caseStudy.extendedNotes}
+        </h2>
+        <div class="case-copy max-w-none text-sm leading-relaxed text-[#d7efe4]">
+          <Content />
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

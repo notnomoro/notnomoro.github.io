@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../layout/BaseLayout.astro";
+import LiveTerminal from "../terminal/LiveTerminal";
+import ProjectGrid from "../projects/ProjectGrid.astro";
+import Footer from "../layout/Footer.astro";
+import TerminalBox from "../terminal/TerminalBox.astro";
+import type { Locale } from "../../i18n/locales";
+import { getTranslations } from "../../i18n/translations";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<BaseLayout locale={locale} currentPath="/">
+  <section class="archive-hero">
+    <span class="xhair tl" aria-hidden="true"></span>
+    <span class="xhair tr" aria-hidden="true"></span>
+    <span class="xhair bl" aria-hidden="true"></span>
+    <span class="xhair br" aria-hidden="true"></span>
+
+    <div class="archive-bar">
+      <span>notnomoro</span>
+      <a href="https://github.com/notnomoro" class="text-accent-yellow no-underline">github.com/notnomoro</a>
+    </div>
+
+    <div class="collage">
+      <div class="plate-name">
+        <h1>FERRÁN</h1>
+        <p class="sub">ORTEGA</p>
+      </div>
+
+      <div class="eyes-row">
+        <figure class="plate-eyes">
+          <img src="/eyes/eyes-grain.jpg" alt="the eyes chico, trama en blanco y negro" />
+          <figcaption>the eyes chico</figcaption>
+        </figure>
+        <figure class="plate-red">
+          <img src="/eyes/eyes-red.png" alt="the eyes chico, tinta roja" />
+        </figure>
+      </div>
+
+      <div class="plate-term">
+        <LiveTerminal
+          client:visible
+          locale={locale}
+          bootSequence={t.terminal.bootSequence}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="border-t border-grid bg-bg-dark px-[5vw] py-24">
+    <div class="grid grid-cols-3 gap-10 max-[900px]:grid-cols-1">
+      <div class="font-serif text-2xl leading-relaxed text-accent-yellow">
+        <p>{t.bio}</p>
+      </div>
+      <TerminalBox locale={locale} />
+    </div>
+  </section>
+
+  <ProjectGrid locale={locale} />
+  <Footer />
+</BaseLayout>

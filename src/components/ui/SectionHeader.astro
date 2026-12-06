@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  class?: string;
+  dark?: boolean;
+}
+
+const { title, class: className = "", dark = false } = Astro.props;
+---
+
+<h2
+  class:list={[
+    "font-display text-4xl uppercase mb-[60px] md:text-6xl",
+    dark ? "text-text-light" : "text-text-dark",
+    className,
+  ]}
+>
+  {title}
+</h2>

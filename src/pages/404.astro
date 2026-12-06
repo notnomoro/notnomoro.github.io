@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../components/layout/BaseLayout.astro";
+import TerminalPrompt from "../components/terminal/TerminalPrompt.astro";
+import { getTranslations } from "../i18n/translations";
+
+const locale = "es" as const;
+const t = getTranslations(locale);
+---
+
+<BaseLayout locale={locale} title={t.meta.notFoundTitle}>
+  <main class="flex min-h-screen flex-col justify-center px-[5vw]">
+    <h1 class="font-display mb-6 text-6xl uppercase text-accent-red">404</h1>
+    <p class="mb-4 font-mono text-[#888]">{t.notFound.error}</p>
+    <TerminalPrompt command="cd /" />
+    <a
+      href="/"
+      class="mt-8 inline-block text-accent-yellow no-underline hover:text-text-light"
+    >
+      {t.notFound.home}
+    </a>
+  </main>
+</BaseLayout>

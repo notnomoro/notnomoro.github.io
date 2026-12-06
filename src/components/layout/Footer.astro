@@ -1,0 +1,12 @@
+---
+import ContactButton from "../ui/ContactButton.astro";
+import { siteConfig } from "../../data/site.config";
+---
+
+<footer
+  id="contact"
+  class="relative flex items-center overflow-hidden bg-bg-dark px-[5vw] py-[100px]"
+>
+  <ContactButton href={siteConfig.github} label="GitHub" external />
+  <ContactButton href={siteConfig.email} label="Correo" />
+</footer>
