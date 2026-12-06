@@ -15,4 +15,9 @@ results: "Versión 1.0.0, licencia MIT. En Releases hay un zip para Chromium y o
 date: 2026-12-06
 ---
 
-Lo que viene marcado al instalarla, qué toca y qué no, está en el repositorio, en Ajustes y Privacidad.
+La extensión es el trabajo de interfaz: un panel, dos empaquetados y documentación de qué toca y qué no.
+
+- Chromium (Chrome, Edge, Brave, Opera) carga la carpeta `chrome/`. Firefox 121+ carga `firefox/`. En Releases hay un zip para cada uno.
+- No hay empaquetador. El panel está en `popup/`. El content script entra en `document_start`. Los ajustes viven en `storage.sync`, clave `youtubeClean`.
+- Anuncios: salta el del reproductor y esconde los de la página. Shorts: puede abrirlos como video normal y esconder la pestaña y las tarjetas del inicio. Enfoque: quita feed, recomendados, comentarios, chat y la columna derecha, y corta la reproducción automática. Protección apaga todo de golpe y conserva lo marcado.
+- Lo que viene activo al instalar, y lo que la extensión no lee, está en el repositorio, en Ajustes y Privacidad. Licencia MIT. Versión 1.0.0.

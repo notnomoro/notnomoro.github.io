@@ -1,17 +1,17 @@
 ---
 title: "phpwn"
-summary: "phpwn es php2shell: un exploit profesional de PHP, para trabajo con permiso. Laboratorio propio, bug bounty dentro del alcance, o un cliente con autorización por escrito."
+summary: "Prueba de concepto en Python, publicada como phpwn, del trabajo php2shell. Está escrita para un red team con alcance cerrado, para que un blue team estudie la misma clase de fallo en un laboratorio, y para un aula. Si el objetivo no cumple la condición vulnerable, se detiene."
 category: "security"
 tech: ["Python", "php2shell"]
 status: "completed"
 featured: true
 order: 1
 repo: "https://github.com/notnomoro/phpwn"
-problem: "Hacía falta una herramienta de campo, en Python y sin dependencias, para ese trabajo."
-stack: ["Python 3.9+", "php2shell"]
-execution: "El programa, los comandos y los límites de uso están en el repositorio."
-architecture: "CLI en Python. El laboratorio local va en contenedores y se puede borrar."
-results: "Publicado en GitHub como phpwn. Licencia MIT."
+problem: "Hacía falta una prueba de concepto que se pudiera enseñar y acotar: un laboratorio que se borra, reglas de permiso por escrito, y una parada cuando el objetivo no es vulnerable. No un script suelto."
+stack: ["Python 3.9+", "laboratorio en contenedores", "documentación de alcance"]
+execution: "El repositorio separa la prueba de concepto, el laboratorio local y las reglas de uso. Hay una comprobación previa: si no existe la condición vulnerable, no continúa. El procedimiento operativo se queda en el repositorio."
+architecture: "Herramienta de línea de comandos, en Python, sin dependencias de terceros. El laboratorio son contenedores propios: uno con la condición, otro sin ella, y uno que debe rechazarse. Se levanta y se borra. La documentación del repo cubre alcance, límites y el mapa de comandos."
+results: "Prueba de concepto pública, licencia MIT, marcada para prueba autorizada. Las tres grabaciones del laboratorio están en esta página."
 date: 2026-12-06
 clips:
   - src: /media/phpwn-diagnose.gif
@@ -22,6 +22,20 @@ clips:
     label: shell
 ---
 
-php2shell es el exploit. phpwn es el repositorio donde está publicado.
+php2shell es la prueba de concepto. phpwn es el repositorio. El cartel de las grabaciones lo dice: prueba autorizada.
 
-El uso previsto es profesional: un host propio, un programa de bug bounty que admita ejecución de comandos y tenga el host en la lista, o un cliente con permiso por escrito y una ventana de trabajo.
+## Red team
+
+Sirve dentro de un ejercicio con permiso, no como herramienta abierta. Los tres casos que el propio repo admite son un host propio, un programa de bug bounty que acepte esa clase de prueba y tenga el objetivo en la lista, y un cliente con autorización por escrito, una ventana horaria y alguien a quien llamar para cortar. Antes de seguir, comprueba si el objetivo tiene la condición vulnerable. Si no la tiene, lo dice y no gasta el intento.
+
+## Blue team
+
+El mismo laboratorio es material de defensa. Ahí se ve la clase de fallo sin tocar producción: qué diferencia un objetivo vulnerable de uno que hay que dejar en paz, por qué el alcance y la ventana de tiempo son un control, y qué rastro deja una prueba que se niega a continuar. No reemplaza el procedimiento interno de detección. El estudio está en el laboratorio local y en el documento de límites.
+
+## Aula
+
+Está pensada para un entorno que se puede destruir. El laboratorio trae tres servicios de ejemplo para que el alumno vea el caso vulnerable, el caso en el que la condición no aplica, y el caso que la herramienta debe rechazar. Se aprende el límite del alcance antes que el efecto.
+
+## Qué no hace
+
+No fuerza credenciales, no ataca bases de datos y no cambia la configuración del objetivo. Si hay duda sobre el permiso, el repo dice que no se apunte. El texto no es asesoramiento legal.

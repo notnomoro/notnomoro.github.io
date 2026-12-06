@@ -1,17 +1,17 @@
 ---
 title: "phpwn"
-summary: "phpwn is php2shell: a professional PHP exploit for permitted work. Your own lab, an in-scope bug bounty, or a client with written authorization."
+summary: "A Python proof of concept, published as phpwn, of the php2shell work. It is written for a scoped red-team exercise, for a blue team studying the same class of flaw in a lab, and for a classroom. If the target does not have the vulnerable condition, it stops."
 category: "security"
 tech: ["Python", "php2shell"]
 status: "completed"
 featured: true
 order: 1
 repo: "https://github.com/notnomoro/phpwn"
-problem: "The work needed a field tool, in Python, with no dependencies."
-stack: ["Python 3.9+", "php2shell"]
-execution: "The program, the commands, and the limits of use are in the repository."
-architecture: "A Python CLI. The local lab runs in containers and can be deleted."
-results: "Published on GitHub as phpwn. MIT license."
+problem: "The work needed a proof of concept that could be taught and bounded: a lab that can be deleted, written permission rules, and a stop when the target is not vulnerable. Not a loose script."
+stack: ["Python 3.9+", "container lab", "scope documentation"]
+execution: "The repository keeps the proof of concept, the local lab, and the rules of use apart. There is a check first: if the vulnerable condition is not there, it does not continue. The operational procedure stays in the repository."
+architecture: "A Python command-line tool with no third-party dependencies. The lab is containers you own: one with the condition, one without it, and one the tool must reject. It can be started and deleted. The repository docs cover scope, limits, and the command map."
+results: "A public proof of concept, MIT license, marked for authorized testing. The three lab recordings are on this page."
 date: 2026-12-06
 clips:
   - src: /media/phpwn-diagnose.gif
@@ -22,6 +22,20 @@ clips:
     label: shell
 ---
 
-php2shell is the exploit. phpwn is the repository where it is published.
+php2shell is the proof of concept. phpwn is the repository. The banner on the recordings says it: authorized testing.
 
-The intended use is professional: a host you own, a bug bounty program that allows command execution and lists the host, or a client with written permission and a work window.
+## Red team
+
+It belongs inside an exercise that already has permission, not as an open tool. The three cases the repository itself allows are a host you own, a bug-bounty program that accepts this class of test and lists the target, and a client with written authorization, a time window, and someone to call so the test can be cut. Before it continues, it checks whether the target has the vulnerable condition. If it does not, it says so and does not spend the attempt.
+
+## Blue team
+
+The same lab is defensive material. It shows the class of flaw without touching production: what separates a vulnerable target from one that should be left alone, why scope and a time window are a control, and what trace a test leaves when it refuses to continue. It does not replace an internal detection procedure. The study is the local lab and the limits document.
+
+## Classroom
+
+It is meant for an environment that can be destroyed. The lab ships three example services so a student can see the vulnerable case, the case where the condition does not apply, and the case the tool must reject. The limit of scope comes before the effect.
+
+## What it does not do
+
+It does not brute-force credentials, attack databases, or change the target's configuration. If permission is unclear, the repository says not to point it. The text is not legal advice.

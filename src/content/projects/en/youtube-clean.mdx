@@ -15,4 +15,9 @@ results: "Version 1.0.0, MIT license. Releases has one zip for Chromium and one 
 date: 2026-12-06
 ---
 
-What is on at install, and what the extension does and does not touch, is in the repository under Settings and Privacy.
+The extension is the interface work: one panel, two packages, and docs for what it touches and what it does not.
+
+- Chromium (Chrome, Edge, Brave, Opera) loads the `chrome/` folder. Firefox 121+ loads `firefox/`. Releases has a zip for each.
+- There is no bundler. The panel is in `popup/`. The content script runs at `document_start`. Settings live in `storage.sync` under `youtubeClean`.
+- Ads: it skips the player ad and hides the page ads. Shorts: it can open them as a normal video and hide the tab and the home cards. Focus: it removes the feed, recommendations, comments, chat, and the right column, and stops autoplay. Protection turns everything off at once and keeps what was checked.
+- What is on at install, and what the extension does not read, is in the repository under Settings and Privacy. MIT license. Version 1.0.0.
