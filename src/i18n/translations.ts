@@ -66,7 +66,7 @@ export const es: SiteTranslations = {
   meta: {
     title: "Ferrán Ortega",
     description:
-      "Ciberseguridad ofensiva. phpwn (php2shell), Teams Scraper y YouTube Clean.",
+      "Ciberseguridad ofensiva. phpwn (php2shell), Teams Scraper y Plano.",
     projectsTitle: "Proyectos | Ferrán Ortega",
     caseStudySuffix: "Estudio de caso",
     notFoundTitle: "404 | Comando no encontrado",
@@ -99,7 +99,7 @@ export const es: SiteTranslations = {
     bootSequence: [
       "> Ferrán Ortega",
       "> Ciberseguridad ofensiva",
-      "> phpwn (php2shell), teams-scraper, youtube-clean",
+      "> phpwn (php2shell), teams-scraper, plano",
     ],
     logs: [],
     help: [
@@ -117,8 +117,8 @@ export const es: SiteTranslations = {
       "  https://github.com/notnomoro/phpwn",
       "  /projects/teams-scraper",
       "  https://notnomoro.github.io/teams-scraper-wiki/",
-      "  /projects/youtube-clean",
-      "  https://github.com/notnomoro/youtube-clean",
+      "  /projects/plano",
+      "  https://github.com/notnomoro/plano",
     ],
     unknownCommand: (input) =>
       `comando no encontrado: ${input}. Escribe 'help' para ver comandos disponibles.`,
@@ -129,7 +129,7 @@ export const es: SiteTranslations = {
   },
   status: {
     focus: "Ciberseguridad ofensiva",
-    activeLabs: ["phpwn", "teams-scraper", "youtube-clean"],
+    activeLabs: ["phpwn", "teams-scraper", "plano"],
     lastDeploy: "notnomoro.github.io",
     focusLabel: "Foco",
     labsLabel: "Publicado",
@@ -138,7 +138,7 @@ export const es: SiteTranslations = {
   skills: {
     Lenguajes: ["C", "C#", "Python", "Rust", "Go", "JavaScript"],
     Tecnologías: ["Selenium", "SQLite", "HTML", "CSS", "Manifest V3", "Docker", "Astro"],
-    Publicado: ["phpwn / php2shell", "Teams Scraper", "YouTube Clean"],
+    Publicado: ["phpwn / php2shell", "Teams Scraper", "Plano"],
   },
   caseStudy: {
     back: "[ ← volver a proyectos ]",
@@ -168,7 +168,7 @@ export const en: SiteTranslations = {
   meta: {
     title: "Ferrán Ortega",
     description:
-      "Offensive security. phpwn (php2shell), Teams Scraper, and YouTube Clean.",
+      "Offensive security. phpwn (php2shell), Teams Scraper, and Plano.",
     projectsTitle: "Projects | Ferrán Ortega",
     caseStudySuffix: "Case Study",
     notFoundTitle: "404 | Command Not Found",
@@ -201,7 +201,7 @@ export const en: SiteTranslations = {
     bootSequence: [
       "> Ferrán Ortega",
       "> Offensive security",
-      "> phpwn (php2shell), teams-scraper, youtube-clean",
+      "> phpwn (php2shell), teams-scraper, plano",
     ],
     logs: [],
     help: [
@@ -219,8 +219,8 @@ export const en: SiteTranslations = {
       "  https://github.com/notnomoro/phpwn",
       "  /en/projects/teams-scraper",
       "  https://notnomoro.github.io/teams-scraper-wiki/",
-      "  /en/projects/youtube-clean",
-      "  https://github.com/notnomoro/youtube-clean",
+      "  /en/projects/plano",
+      "  https://github.com/notnomoro/plano",
     ],
     unknownCommand: (input) =>
       `command not found: ${input}. Type 'help' for available commands.`,
@@ -231,7 +231,7 @@ export const en: SiteTranslations = {
   },
   status: {
     focus: "Offensive security",
-    activeLabs: ["phpwn", "teams-scraper", "youtube-clean"],
+    activeLabs: ["phpwn", "teams-scraper", "plano"],
     lastDeploy: "notnomoro.github.io",
     focusLabel: "Focus",
     labsLabel: "Published",
@@ -240,7 +240,7 @@ export const en: SiteTranslations = {
   skills: {
     Languages: ["C", "C#", "Python", "Rust", "Go", "JavaScript"],
     Technologies: ["Selenium", "SQLite", "HTML", "CSS", "Manifest V3", "Docker", "Astro"],
-    Published: ["phpwn / php2shell", "Teams Scraper", "YouTube Clean"],
+    Published: ["phpwn / php2shell", "Teams Scraper", "Plano"],
   },
   caseStudy: {
     back: "[ ← back to projects ]",

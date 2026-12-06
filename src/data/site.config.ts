@@ -16,7 +16,7 @@ export const siteConfig = {
       { key: "GitHub", value: "notnomoro" },
       { key: "YouTube", value: "@notnomoro" },
       { key: "X", value: "@nomorooo" },
-      { key: "Projects", value: "phpwn (php2shell), teams-scraper, youtube-clean" },
+      { key: "Projects", value: "phpwn (php2shell), teams-scraper, plano" },
     ],
   },
 } as const;
