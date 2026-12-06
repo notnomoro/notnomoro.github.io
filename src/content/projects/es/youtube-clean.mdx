@@ -1,6 +1,6 @@
 ---
 title: "YouTube Clean"
-summary: "Extensión Manifest V3 para Chrome, Edge, Brave, Opera y Firefox. Quita anuncios, salta patrocinios con SponsorBlock, abre los Shorts como video normal, devuelve el contador de dislikes y esconde lo que distrae. El panel trae créditos y las redes de notnomoro."
+summary: "Plano, la extensión Manifest V3 para Chrome y Firefox. Quita anuncios, cierra el aviso que bloquea el reproductor, salta patrocinios, abre los Shorts como video, devuelve los dislikes y puede guardar el video."
 category: "software"
 tech: ["JavaScript", "Manifest V3", "HTML", "CSS"]
 status: "completed"
@@ -11,7 +11,7 @@ problem: "YouTube mete el anuncio en el reproductor, el patrocinio dentro del vi
 stack: ["JavaScript", "Manifest V3", "HTML", "CSS", "storage.sync", "SponsorBlock", "Return YouTube Dislike"]
 execution: "Se instala la carpeta chrome/ en Chrome, Edge, Brave u Opera, o firefox/manifest.json en Firefox 121+. En Releases hay un zip para cada familia. El panel lee y escribe el objeto youtubeClean. El content script entra en document_start, solo en youtube.com. El fondo pide los tramos de SponsorBlock y, si el contador está encendido, el número de dislikes."
 architecture: "Dos copias, chrome/ y firefox/, porque el fondo no se declara igual. Cada una trae manifest.json, shared/defaults.js, background.js, popup/, content/content.js y content/youtube.css. Permisos: storage, sponsor.ajay.app y returnyoutubedislikeapi.com. Firefox usa el id youtube-clean@extension.local y declara websiteActivity, porque el prefijo del video y, con el contador encendido, el id salen de la pestaña que estás viendo."
-results: "Versión 1.2.0, licencia MIT. El README cubre instalación, dislikes, patrocinios, créditos y redes. La documentación del repo cubre ajustes, arquitectura y privacidad."
+results: "Versión 1.3.0, licencia MIT. El panel se llama Plano y usa el diseño oscuro nuevo, el mismo en Chrome y en Firefox. El repositorio sigue siendo youtube-clean."
 date: 2026-12-06
 ---
 
@@ -36,7 +36,11 @@ Patrocinios usa los tiempos de [SponsorBlock](https://github.com/ajayyy/SponsorB
 
 Shorts: `/shorts/ID` pasa a `/watch?v=ID`. La pestaña se puede esconder. Las tarjetas del inicio vienen escondidas.
 
-Dislikes vuelve a mostrar el número en el video y en Shorts. La idea en Shorts es de [YouTube Shorts Dislike Returner](https://github.com/Kirakiller1547/Youtube-Shorts-Dislike-Returner-), de Kirakiller1547. El número lo publica [Return YouTube Dislike](https://returnyoutubedislike.com). El código de Youtube Clean es propio.
+Dislikes vuelve a mostrar el número en el video y en Shorts. La idea en Shorts es de [YouTube Shorts Dislike Returner](https://github.com/Kirakiller1547/Youtube-Shorts-Dislike-Returner-), de Kirakiller1547. El número lo publica [Return YouTube Dislike](https://returnyoutubedislike.com). El código es propio.
+
+Si YouTube muestra el aviso de que va a bloquear el reproductor por usar un bloqueador, Plano lo quita y sigue el video.
+
+Descargar añade un botón en el reproductor y guarda el archivo directo del video. La idea es de [Super Video Downloader](https://github.com/alexch33/super-video-downloader). Ese proyecto es una app de Android con GPL-3.0 y no se copia aquí.
 
 Enfoque puede vaciar el inicio, quitar comentarios, chat y la columna derecha, y cortar la reproducción automática.
 

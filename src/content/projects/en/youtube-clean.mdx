@@ -1,6 +1,6 @@
 ---
 title: "YouTube Clean"
-summary: "A Manifest V3 extension for Chrome, Edge, Brave, Opera, and Firefox. It removes ads, skips sponsor segments with SponsorBlock, opens Shorts as normal videos, brings the dislike count back, and hides distractions. The panel credits its sources and links to notnomoro."
+summary: "Plano, the Manifest V3 extension for Chrome and Firefox. It removes ads, closes the playback block warning, skips sponsors, opens Shorts as videos, brings dislikes back, and can save the video."
 category: "software"
 tech: ["JavaScript", "Manifest V3", "HTML", "CSS"]
 status: "completed"
@@ -11,7 +11,7 @@ problem: "YouTube puts an ad in the player, a sponsor read inside the video, and
 stack: ["JavaScript", "Manifest V3", "HTML", "CSS", "storage.sync", "SponsorBlock", "Return YouTube Dislike"]
 execution: "Load the chrome/ folder in Chrome, Edge, Brave, or Opera, or firefox/manifest.json in Firefox 121+. Releases has a zip for each family. The panel reads and writes the youtubeClean object. The content script runs at document_start, only on youtube.com. The background script asks SponsorBlock for segments and, when the counter is on, Return YouTube Dislike for the count."
 architecture: "Two copies, chrome/ and firefox/, because the background entry is not declared the same way. Each has manifest.json, shared/defaults.js, background.js, popup/, content/content.js, and content/youtube.css. Permissions: storage, sponsor.ajay.app, and returnyoutubedislikeapi.com. Firefox uses the id youtube-clean@extension.local and declares websiteActivity, because the video-id prefix and, with the counter on, the video id come from the tab you are watching."
-results: "Version 1.2.0, MIT license. The README covers install, dislikes, sponsors, credits, and social links. The repository docs cover settings, architecture, and privacy."
+results: "Version 1.3.0, MIT license. The panel is named Plano and uses the new dark design on both Chrome and Firefox. The repository stays youtube-clean."
 date: 2026-12-06
 ---
 
@@ -36,7 +36,11 @@ Sponsors uses timings from [SponsorBlock](https://github.com/ajayyy/SponsorBlock
 
 Shorts: `/shorts/ID` becomes `/watch?v=ID`. The tab can be hidden. Cards on the home feed start hidden.
 
-Dislikes shows the count again on a normal video and on Shorts. The Shorts idea comes from [YouTube Shorts Dislike Returner](https://github.com/Kirakiller1547/Youtube-Shorts-Dislike-Returner-), by Kirakiller1547. The number is published by [Return YouTube Dislike](https://returnyoutubedislike.com). The YouTube Clean code is its own.
+Dislikes shows the count again on a normal video and on Shorts. The Shorts idea comes from [YouTube Shorts Dislike Returner](https://github.com/Kirakiller1547/Youtube-Shorts-Dislike-Returner-), by Kirakiller1547. The number is published by [Return YouTube Dislike](https://returnyoutubedislike.com). The code is its own.
+
+If YouTube warns that it will block the player because an ad blocker is on, Plano removes that warning and keeps the video playing.
+
+Download adds a button on the player and saves the direct video file. The idea comes from [Super Video Downloader](https://github.com/alexch33/super-video-downloader). That project is a GPL-3.0 Android app and is not copied here.
 
 Focus can clear the home feed, remove comments, chat, and the right column, and stop autoplay.
 
