@@ -23,4 +23,8 @@ La wiki está en [notnomoro.github.io/teams-scraper-wiki](https://notnomoro.gith
 - Cómo está hecha: arquitectura, librería (`run`, `connect`, almacén propio), configuración.
 - Cuando falla: códigos de error, problemas, privacidad, preguntas, cambios y cómo contribuir.
 
-`teams-scraper init` pregunta el idioma, el navegador y qué clases abrir. Una corrida abre Teams en solo lectura. No envía una tarea, no publica un mensaje y no manda las filas a quien mantiene el proyecto.
+`teams-scraper init` pregunta el idioma, el navegador y qué clases abrir. La primera lectura pide una sola tarea. Una corrida abre Teams en solo lectura. No envía una tarea, no publica un mensaje y no manda las filas a quien mantiene el proyecto.
+
+El encabezado de la ayuda dice el modo. Al cerrar hay un resumen: estado, elementos y cuánto tardó. Si se detiene, el código se queda en inglés y la frase sigue a `--lang`. Para reportar un fallo hacen falta el navegador, el modo, la versión y ese código, sin cookies ni nombres de otras personas.
+
+Desde Python se importa `connect` y `run`. `run("upcoming", limit=1)` hace la lectura. `connect()` abre el almacén y `list_tasks()` devuelve filas con `titulo`. Si las filas tienen que vivir en otro lado, se pasa un almacén propio. El contrato está en la wiki, en Almacén. Chrome, Edge, Brave y Opera van por Chromium. Firefox, LibreWolf y Zen van por Firefox. En la ventana que abre el programa, los bloqueadores y los escudos se pelean con Teams.

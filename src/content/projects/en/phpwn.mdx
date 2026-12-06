@@ -10,8 +10,8 @@ repo: "https://github.com/notnomoro/phpwn"
 problem: "The work needed a proof of concept that could be taught and bounded: a lab that can be deleted, written permission rules, and a stop when the target is not vulnerable. Not a loose script."
 stack: ["Python 3.9+", "container lab", "scope documentation"]
 execution: "The repository keeps the proof of concept, the local lab, and the rules of use apart. There is a check first: if the vulnerable condition is not there, it does not continue. The operational procedure stays in the repository."
-architecture: "A Python command-line tool with no third-party dependencies. The lab is containers you own: one with the condition, one without it, and one the tool must reject. It can be started and deleted. The repository docs cover scope, limits, and the command map."
-results: "A public proof of concept, MIT license, marked for authorized testing. The three lab recordings are on this page."
+architecture: "A Python 3.9+ CLI with no third-party dependencies. The local Docker lab has three example services: the condition present, the condition absent, and a router that must be rejected. It can be started and deleted. The repo documents install, architecture, scope, limits, the command map, and findings. The procedure is not copied onto this page."
+results: "A public proof of concept, MIT license, marked as authorized testing. Field version 1.2.0. The lab recordings are on this page; the scope is in docs/alcance.md."
 date: 2026-12-06
 clips:
   - src: /media/phpwn-diagnose.gif
@@ -36,6 +36,6 @@ The same lab is defensive material. It shows the class of flaw without touching 
 
 It is meant for an environment that can be destroyed. The lab ships three example services so a student can see the vulnerable case, the case where the condition does not apply, and the case the tool must reject. The limit of scope comes before the effect.
 
-## What it does not do
+## What is in the repository
 
-It does not brute-force credentials, attack databases, or change the target's configuration. If permission is unclear, the repository says not to point it. The text is not legal advice.
+`docs/instalacion.md` covers running it with Python and starting the lab. `docs/arquitectura.md` separates the program, the tests, and the docs. `docs/alcance.md` sets permission: a host you own, a bug bounty that allows the test and lists the target, or a client with writing, a time window, and a contact who can cut it. `docs/limites.md` says where the test stops and what it does not do: it does not brute-force credentials, touch databases, or change configuration. `docs/comandos.md` is the interface map. `docs/hallazgos.md` records what the lab showed. If permission is unclear, the text says not to point it. It is not legal advice.

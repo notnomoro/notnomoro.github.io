@@ -1,23 +1,34 @@
 ---
 title: "YouTube Clean"
-summary: "A Manifest V3 extension for Chrome, Edge, and Firefox. It skips the video ad and the page ads, hides Shorts, and adds a focus mode."
+summary: "A Manifest V3 extension with no build and no server, for Chrome, Edge, Brave, Opera, and Firefox. It removes player and page ads, opens Shorts in the normal player, and adds a focus mode. One switch, Protection, turns the rest off without deleting what you had checked."
 category: "software"
-tech: ["JavaScript", "Manifest V3"]
+tech: ["JavaScript", "Manifest V3", "HTML", "CSS"]
 status: "completed"
 featured: true
 order: 3
 repo: "https://github.com/notnomoro/youtube-clean"
-problem: "YouTube puts ads and Shorts in the middle of what you are watching, and the home page pushes the rest."
-stack: ["JavaScript", "Manifest V3", "HTML", "CSS"]
-execution: "Open the icon, check what you want gone, and reload the tab. A Short opens as a normal video. Focus mode can hide the feed, recommendations, comments, chat, and the right column, and stop YouTube from playing the next video on its own. Protection turns everything off at once and keeps what you had checked."
-architecture: "No bundler. The panel lives in popup/. The content script runs at document_start and the CSS follows classes on html. Settings sit in storage.sync under youtubeClean. Chromium uses the chrome/ folder. Firefox 121+ uses firefox/."
-results: "Version 1.0.0, MIT license. Releases has one zip for Chromium and one for Firefox."
+problem: "YouTube puts an ad in the player, banners on the page, and Shorts on the home feed. The work needed one panel that removes that on Chromium and on Firefox, with no account and nothing sent out of the browser."
+stack: ["JavaScript", "Manifest V3", "HTML", "CSS", "storage.sync"]
+execution: "Load the chrome/ folder in Chrome, Edge, Brave, or Opera, or firefox/manifest.json in Firefox 121+. Releases has a zip for each family. The panel reads and writes the youtubeClean object. The content script runs at document_start, only on youtube.com, and sets classes on html. CSS hides the blocks. JavaScript marks shelves YouTube inserts after load."
+architecture: "Two copies, chrome/ and firefox/, because storage is not named the same way. Each has manifest.json, shared/defaults.js, popup/, content/content.js, content/youtube.css, icons, and the fonts Inter, Barlow Semi Condensed, and JetBrains Mono. One permission: storage. No service worker, no extra host permissions, no remote code. Firefox uses browser.storage, with chrome.storage as a fallback, the id youtube-clean@extension.local, and data_collection_permissions required none."
+results: "Version 1.0.0, MIT license. The repository docs cover install, architecture, every setting with its default, and privacy."
 date: 2026-12-06
 ---
 
-The extension is the interface work: one panel, two packages, and docs for what it touches and what it does not.
+The behavior is written in `docs/ajustes.md`, `docs/arquitectura.md`, `docs/instalacion.md`, and `docs/privacidad.md`.
 
-- Chromium (Chrome, Edge, Brave, Opera) loads the `chrome/` folder. Firefox 121+ loads `firefox/`. Releases has a zip for each.
-- There is no bundler. The panel is in `popup/`. The content script runs at `document_start`. Settings live in `storage.sync` under `youtubeClean`.
-- Ads: it skips the player ad and hides the page ads. Shorts: it can open them as a normal video and hide the tab and the home cards. Focus: it removes the feed, recommendations, comments, chat, and the right column, and stops autoplay. Protection turns everything off at once and keeps what was checked.
-- What is on at install, and what the extension does not read, is in the repository under Settings and Privacy. MIT license. Version 1.0.0.
+## What it stores
+
+No account, no server, no analytics. Only the panel switches are stored, under the `youtubeClean` key in the browser's synced extension storage. If the browser syncs extensions, that object travels with the browser account, not with a service from this project. It does not read history, non-YouTube tabs, cookies, or passwords, and it adds no network requests. Nothing is injected outside `youtube.com`.
+
+## Settings
+
+Protection is on by default. It applies Ads, Shorts, and Focus. Off, YouTube stays as it is and the other switches are kept.
+
+Ads, both on at install: a player ad is muted and skipped as soon as the button exists, then volume and speed are restored. Page ads, banners, masthead, feed ads, and promo blocks are hidden.
+
+Shorts: opening them in the normal player is on, so `/shorts/ID` becomes `/watch?v=ID`. Hiding the Shorts tab is off. Hiding them in the feed is on. If the redirect is off and you are still inside a Short, the panel leaves a Player button.
+
+Focus on the home page is off by default: feed, recommendations, trending, the subscriptions guide, and the bell, including the tab-title counter. On a video it can remove comments, chat, and the right column, and stop the next video from starting on its own.
+
+`youtubeCleanMerge` fills any missing field with the default, so a new setting does not leave an old config half-applied.

@@ -10,8 +10,8 @@ repo: "https://github.com/notnomoro/phpwn"
 problem: "Hacía falta una prueba de concepto que se pudiera enseñar y acotar: un laboratorio que se borra, reglas de permiso por escrito, y una parada cuando el objetivo no es vulnerable. No un script suelto."
 stack: ["Python 3.9+", "laboratorio en contenedores", "documentación de alcance"]
 execution: "El repositorio separa la prueba de concepto, el laboratorio local y las reglas de uso. Hay una comprobación previa: si no existe la condición vulnerable, no continúa. El procedimiento operativo se queda en el repositorio."
-architecture: "Herramienta de línea de comandos, en Python, sin dependencias de terceros. El laboratorio son contenedores propios: uno con la condición, otro sin ella, y uno que debe rechazarse. Se levanta y se borra. La documentación del repo cubre alcance, límites y el mapa de comandos."
-results: "Prueba de concepto pública, licencia MIT, marcada para prueba autorizada. Las tres grabaciones del laboratorio están en esta página."
+architecture: "CLI en Python 3.9 o posterior, sin dependencias de terceros. El laboratorio local, con Docker, trae tres servicios de ejemplo: la condición presente, la condición ausente y un router que debe salir rechazado. Se levanta y se borra. El repo documenta instalación, arquitectura, alcance, límites, el mapa de comandos y los hallazgos. El procedimiento no se copia en esta página."
+results: "Prueba de concepto pública, licencia MIT, marcada como prueba autorizada. Versión de campo 1.2.0. Las grabaciones del laboratorio están en esta ficha; el alcance está en docs/alcance.md."
 date: 2026-12-06
 clips:
   - src: /media/phpwn-diagnose.gif
@@ -36,6 +36,6 @@ El mismo laboratorio es material de defensa. Ahí se ve la clase de fallo sin to
 
 Está pensada para un entorno que se puede destruir. El laboratorio trae tres servicios de ejemplo para que el alumno vea el caso vulnerable, el caso en el que la condición no aplica, y el caso que la herramienta debe rechazar. Se aprende el límite del alcance antes que el efecto.
 
-## Qué no hace
+## Qué hay en el repositorio
 
-No fuerza credenciales, no ataca bases de datos y no cambia la configuración del objetivo. Si hay duda sobre el permiso, el repo dice que no se apunte. El texto no es asesoramiento legal.
+`docs/instalacion.md` explica cómo correrla con Python y cómo levantar el laboratorio. `docs/arquitectura.md` separa el programa, las pruebas y la documentación. `docs/alcance.md` fija el permiso: host propio, bug bounty que admita la prueba y liste el objetivo, o cliente con texto, horario y un contacto para cortar. `docs/limites.md` dice dónde la prueba se detiene y qué no hace: no fuerza credenciales, no toca bases de datos y no cambia la configuración. `docs/comandos.md` es el mapa de la interfaz. `docs/hallazgos.md` recoge lo observado en el laboratorio. Si el permiso no está claro, el propio texto dice que no se apunte. No es asesoramiento legal.

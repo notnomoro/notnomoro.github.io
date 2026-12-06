@@ -23,4 +23,8 @@ The wiki is at [notnomoro.github.io/teams-scraper-wiki](https://notnomoro.github
 - How it is built: architecture, the library (`run`, `connect`, a custom store), configuration.
 - When a run stops: error codes, problems, privacy, questions, changelog, and contributing.
 
-`teams-scraper init` asks for the language, the browser, and which classes to open. A run opens Teams read-only. It does not submit an assignment, post a message, or send the rows to the maintainer.
+`teams-scraper init` asks for the language, the browser, and which classes to open. The first read fetches a single assignment. A run opens Teams read-only. It does not submit an assignment, post a message, or send the rows to the maintainer.
+
+The help header names the mode. The end is a summary: state, item count, and how long it took. If it stops, the code stays in English and the sentence follows `--lang`. A bug report needs the browser, the mode, the version, and that code, without cookies or other people's names.
+
+From Python, import `connect` and `run`. `run("upcoming", limit=1)` does the read. `connect()` opens the store and `list_tasks()` returns rows with `titulo`. If the rows need to live somewhere else, pass your own store. The contract is in the wiki, under Store. Chrome, Edge, Brave, and Opera go through Chromium. Firefox, LibreWolf, and Zen go through Firefox. In the window the program opens, ad blockers and privacy shields fight with Teams.

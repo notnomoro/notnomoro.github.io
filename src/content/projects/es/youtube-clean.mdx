@@ -1,23 +1,34 @@
 ---
 title: "YouTube Clean"
-summary: "Extensión Manifest V3 para Chrome, Edge y Firefox. Quita el anuncio del video y los de la página, esconde Shorts y añade un modo enfoque."
+summary: "Extensión Manifest V3, sin build y sin servidor, para Chrome, Edge, Brave, Opera y Firefox. Quita anuncios del video y de la página, abre los Shorts en el reproductor normal y tiene un modo enfoque. Un interruptor, Protección, apaga todo sin borrar lo que habías marcado."
 category: "software"
-tech: ["JavaScript", "Manifest V3"]
+tech: ["JavaScript", "Manifest V3", "HTML", "CSS"]
 status: "completed"
 featured: true
 order: 3
 repo: "https://github.com/notnomoro/youtube-clean"
-problem: "YouTube mete anuncios y Shorts en medio de lo que quieres ver, y el inicio empuja el resto."
-stack: ["JavaScript", "Manifest V3", "HTML", "CSS"]
-execution: "Abres el icono, marcas lo que quieres quitar y recargas la pestaña. Si entras a un Short, lo abre como video normal. En Enfoque puedes quitar el feed, los recomendados, los comentarios, el chat y la columna derecha, y evitar que ponga solo el siguiente video. Protección apaga todo de golpe y conserva lo que habías marcado."
-architecture: "Sin empaquetador. El panel vive en popup/. El content script entra en document_start y el CSS depende de clases en html. Los ajustes van en storage.sync, clave youtubeClean. Chromium usa la carpeta chrome/. Firefox 121+ usa firefox/."
-results: "Versión 1.0.0, licencia MIT. En Releases hay un zip para Chromium y otro para Firefox."
+problem: "YouTube mete el anuncio en el reproductor, banners en la página y Shorts en el inicio. Hacía falta un panel único que quitara eso en Chromium y en Firefox, sin cuenta y sin mandar nada fuera del navegador."
+stack: ["JavaScript", "Manifest V3", "HTML", "CSS", "storage.sync"]
+execution: "Se instala la carpeta chrome/ en Chrome, Edge, Brave u Opera, o firefox/manifest.json en Firefox 121+. En Releases hay un zip para cada familia. El panel lee y escribe el objeto youtubeClean. El content script entra en document_start, solo en youtube.com, y pone clases en html. El CSS esconde los bloques. El JavaScript marca los estantes que YouTube inserta después."
+architecture: "Dos copias, chrome/ y firefox/, porque el almacenamiento no se llama igual. Cada una trae manifest.json, shared/defaults.js, popup/, content/content.js, content/youtube.css, iconos y las fuentes Inter, Barlow Semi Condensed y JetBrains Mono. Un solo permiso: storage. No hay service worker, ni permisos de host extra, ni código remoto. Firefox usa browser.storage, con chrome.storage de respaldo, el id youtube-clean@extension.local y data_collection_permissions required none."
+results: "Versión 1.0.0, licencia MIT. La documentación del repo cubre instalación, arquitectura, cada ajuste con su valor por defecto, y privacidad."
 date: 2026-12-06
 ---
 
-La extensión es el trabajo de interfaz: un panel, dos empaquetados y documentación de qué toca y qué no.
+El comportamiento está escrito en `docs/ajustes.md`, `docs/arquitectura.md`, `docs/instalacion.md` y `docs/privacidad.md`.
 
-- Chromium (Chrome, Edge, Brave, Opera) carga la carpeta `chrome/`. Firefox 121+ carga `firefox/`. En Releases hay un zip para cada uno.
-- No hay empaquetador. El panel está en `popup/`. El content script entra en `document_start`. Los ajustes viven en `storage.sync`, clave `youtubeClean`.
-- Anuncios: salta el del reproductor y esconde los de la página. Shorts: puede abrirlos como video normal y esconder la pestaña y las tarjetas del inicio. Enfoque: quita feed, recomendados, comentarios, chat y la columna derecha, y corta la reproducción automática. Protección apaga todo de golpe y conserva lo marcado.
-- Lo que viene activo al instalar, y lo que la extensión no lee, está en el repositorio, en Ajustes y Privacidad. Licencia MIT. Versión 1.0.0.
+## Qué guarda y qué no
+
+No hay cuenta, ni servidor, ni analítica. Solo se guardan los interruptores del panel, en la clave `youtubeClean` del almacenamiento sincronizado del navegador. Si el navegador sincroniza extensiones, ese objeto viaja con la cuenta del navegador, no con un servicio de este proyecto. No lee historial, pestañas ajenas a YouTube, cookies ni contraseñas, y no añade peticiones de red. Fuera de `youtube.com` no se inyecta nada.
+
+## Ajustes
+
+Protección viene encendida. Aplica Anuncios, Shorts y Enfoque. Apagada, YouTube queda como está y los demás interruptores se conservan.
+
+Anuncios, los dos encendidos al instalar: el del reproductor se silencia y se salta en cuanto existe el botón, y al terminar se devuelven el volumen y la velocidad de antes. Los de la página, banners, masthead, feed y bloques promocionales, se ocultan.
+
+Shorts: abrirlos en el reproductor normal viene encendido, así que `/shorts/ID` pasa a `/watch?v=ID`. Ocultar la pestaña viene apagado. Ocultar los del feed viene encendido. Si la redirección está apagada y sigues dentro de un Short, el panel deja un botón Reproductor.
+
+Enfoque, en el inicio, viene apagado: feed, recomendados, tendencias, la guía de suscripciones y la campana, incluido el contador del título de la pestaña. En la reproducción se pueden quitar comentarios, chat y la columna derecha, y cortar que el siguiente video arranque solo.
+
+`youtubeCleanMerge` rellena cualquier campo que falte con el valor por defecto, así un ajuste nuevo no deja una configuración vieja a medias.
