@@ -1,6 +1,6 @@
 ---
 title: "Teams Scraper"
-summary: "Lector local de Microsoft Teams para la clase. Reúne tareas, archivos, notas y publicaciones en tu máquina y no entrega trabajos."
+summary: "Lee el Microsoft Teams de clase y deja el resultado en tu equipo: tareas, archivos, notas y publicaciones. No entrega trabajos."
 category: "software"
 tech: ["Python", "Selenium"]
 status: "completed"
@@ -9,11 +9,11 @@ order: 2
 repo: "https://github.com/notnomoro/teams-scraper"
 demo: "https://notnomoro.github.io/teams-scraper-wiki/"
 problem: "El material de clase queda repartido entre publicaciones, archivos, notas y tareas."
-stack: ["Python", "Selenium"]
-execution: "El programa usa la sesión del propio alumno, lee lo que ya está en Teams y lo deja en la máquina. No envía tareas ni escribe en la clase."
-architecture: "Paquete Python con pruebas, notas de cambios y documentación en español e inglés. La guía pública está en la wiki."
-results: "Repositorio público y guía publicada."
+stack: ["Python 3.11+", "Selenium 4"]
+execution: "Se instala con pip, se configura el idioma, el navegador y las clases, y la primera lectura trae una sola tarea para ver qué vuelve. Chrome, Edge, Brave y Opera van por Chromium. Firefox, LibreWolf y Zen van por Firefox."
+architecture: "Paquete de línea de comandos con almacén local. También se puede llamar desde Python y pasar otro almacén. La guía de comandos, campos y errores está en la wiki, en español e inglés."
+results: "Versión 1.0.0, licencia MIT. La guía pública está en la wiki."
 date: 2026-12-06
 ---
 
-La guía de instalación, los comandos y la nota de privacidad están en la wiki. El programa no sale de tu equipo.
+`teams-scraper init` pide el idioma, el navegador y qué clases abrir. El programa no envía tareas ni escribe en la clase.

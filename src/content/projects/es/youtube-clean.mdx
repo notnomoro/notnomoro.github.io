@@ -1,18 +1,18 @@
 ---
 title: "YouTube Clean"
-summary: "Extensión Manifest V3 para Chrome, Edge y Firefox. Quita anuncios de YouTube, esconde Shorts y añade un modo enfoque."
+summary: "Extensión Manifest V3 para Chrome, Edge y Firefox. Quita el anuncio del video y los de la página, esconde Shorts y añade un modo enfoque."
 category: "software"
 tech: ["JavaScript", "Manifest V3"]
 status: "completed"
 featured: true
 order: 3
 repo: "https://github.com/notnomoro/youtube-clean"
-problem: "YouTube mete anuncios y Shorts en medio de lo que quieres ver."
-stack: ["JavaScript", "Manifest V3"]
-execution: "La extensión corre en el navegador. El repositorio trae builds separados para Chromium y Firefox."
-architecture: "Manifest V3, scripts de empaquetado y documentación en el repositorio."
-results: "Lista para cargar en Chrome, Edge y Firefox."
+problem: "YouTube mete anuncios y Shorts en medio de lo que quieres ver, y el inicio empuja el resto."
+stack: ["JavaScript", "Manifest V3", "HTML", "CSS"]
+execution: "Abres el icono, marcas lo que quieres quitar y recargas la pestaña. Si entras a un Short, lo abre como video normal. En Enfoque puedes quitar el feed, los recomendados, los comentarios, el chat y la columna derecha, y evitar que ponga solo el siguiente video. Protección apaga todo de golpe y conserva lo que habías marcado."
+architecture: "Sin empaquetador. El panel vive en popup/. El content script entra en document_start y el CSS depende de clases en html. Los ajustes van en storage.sync, clave youtubeClean. Chromium usa la carpeta chrome/. Firefox 121+ usa firefox/."
+results: "Versión 1.0.0, licencia MIT. En Releases hay un zip para Chromium y otro para Firefox."
 date: 2026-12-06
 ---
 
-El código, el registro de cambios y las instrucciones de carga están en el repositorio.
+Lo que viene marcado al instalarla, qué toca y qué no, está en el repositorio, en Ajustes y Privacidad.

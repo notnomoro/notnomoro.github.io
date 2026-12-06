@@ -7,6 +7,12 @@ import { siteConfig } from "../../data/site.config";
   id="contact"
   class="relative flex items-center overflow-hidden bg-bg-dark px-[5vw] py-[100px]"
 >
-  <ContactButton href={siteConfig.github} label="GitHub" external />
-  <ContactButton href={siteConfig.email} label="Correo" />
+  <div class="flex flex-wrap gap-3">
+    {
+      siteConfig.social.map((link) => (
+        <ContactButton href={link.href} label={link.label} external />
+      ))
+    }
+    <ContactButton href={siteConfig.email} label="Correo" />
+  </div>
 </footer>

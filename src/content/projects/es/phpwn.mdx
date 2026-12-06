@@ -1,18 +1,20 @@
 ---
 title: "phpwn"
-summary: "Laboratorio publicado para estudiar una clase de fallos en aplicaciones PHP. El programa, las pruebas y el alcance están en el repositorio."
+summary: "phpwn es php2shell: un exploit profesional de PHP, para trabajo con permiso. Laboratorio propio, bug bounty dentro del alcance, o un cliente con autorización por escrito."
 category: "security"
-tech: ["Python"]
+tech: ["Python", "php2shell"]
 status: "completed"
 featured: true
-order: 4
+order: 1
 repo: "https://github.com/notnomoro/phpwn"
-problem: "Un laboratorio en Python, con pruebas, sobre una clase de fallos en PHP."
-stack: ["Python"]
-execution: "El repositorio junta el programa, la documentación del laboratorio y las pruebas. El detalle técnico se queda ahí."
-architecture: "Herramienta de línea de comandos en Python, con pruebas automatizadas y la documentación separada del código."
-results: "Repositorio público, con licencia, registro de cambios y pruebas."
+problem: "Hacía falta una herramienta de campo, en Python y sin dependencias, para ese trabajo."
+stack: ["Python 3.9+", "php2shell"]
+execution: "El programa, los comandos y los límites de uso están en el repositorio."
+architecture: "CLI en Python. El laboratorio local va en contenedores y se puede borrar."
+results: "Publicado en GitHub como phpwn. Licencia MIT."
 date: 2026-12-06
 ---
 
-El detalle está en el repositorio.
+php2shell es el exploit. phpwn es el repositorio donde está publicado.
+
+El uso previsto es profesional: un host propio, un programa de bug bounty que admita ejecución de comandos y tenga el host en la lista, o un cliente con permiso por escrito y una ventana de trabajo.

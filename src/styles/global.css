@@ -147,11 +147,21 @@ body::before {
   color: #a6d9c0;
 }
 
-.eyes-row {
-  display: grid;
-  grid-template-columns: 1.4fr 0.7fr;
-  gap: 0.8rem;
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
   align-items: end;
+}
+
+.marks a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: #a6d9c0;
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
 }
 
 .plate-red {
@@ -229,8 +239,7 @@ body::before {
     flex-direction: column;
   }
 
-  .collage,
-  .eyes-row {
+  .collage {
     grid-template-columns: 1fr;
   }
 

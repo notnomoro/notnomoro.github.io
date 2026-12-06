@@ -1,6 +1,6 @@
 ---
 title: "Teams Scraper"
-summary: "A local reader for class Microsoft Teams. It collects assignments, files, grades, and posts on your machine and does not submit work."
+summary: "Reads class Microsoft Teams and keeps the result on your machine: assignments, files, grades, and posts. It does not turn work in."
 category: "software"
 tech: ["Python", "Selenium"]
 status: "completed"
@@ -9,11 +9,11 @@ order: 2
 repo: "https://github.com/notnomoro/teams-scraper"
 demo: "https://notnomoro.github.io/teams-scraper-wiki/"
 problem: "Class material is split across posts, files, grades, and assignments."
-stack: ["Python", "Selenium"]
-execution: "The program uses the student's own session, reads what is already in Teams, and keeps the result on the machine. It does not submit assignments or post to the class."
-architecture: "A Python package with tests, a changelog, and docs in Spanish and English. The public guide is the wiki."
-results: "Public repository and a published guide."
+stack: ["Python 3.11+", "Selenium 4"]
+execution: "Install with pip, set the language, the browser, and the classes. The first read fetches a single assignment so you can see what comes back. Chrome, Edge, Brave, and Opera go through Chromium. Firefox, LibreWolf, and Zen go through Firefox."
+architecture: "A command-line package with a local store. You can also call it from Python and pass your own store. Command, config, and error docs are in the wiki, in Spanish and English."
+results: "Version 1.0.0, MIT license. The public guide is the wiki."
 date: 2026-12-06
 ---
 
-Install steps, commands, and the privacy note live in the wiki. The program stays on your machine.
+`teams-scraper init` asks for the language, the browser, and which classes to open. The program does not submit assignments or post to the class.

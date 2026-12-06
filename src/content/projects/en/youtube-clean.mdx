@@ -1,18 +1,18 @@
 ---
 title: "YouTube Clean"
-summary: "A Manifest V3 extension for Chrome, Edge, and Firefox. It removes YouTube ads, hides Shorts, and adds a focus mode."
+summary: "A Manifest V3 extension for Chrome, Edge, and Firefox. It skips the video ad and the page ads, hides Shorts, and adds a focus mode."
 category: "software"
 tech: ["JavaScript", "Manifest V3"]
 status: "completed"
 featured: true
 order: 3
 repo: "https://github.com/notnomoro/youtube-clean"
-problem: "YouTube drops ads and Shorts into the middle of what you are watching."
-stack: ["JavaScript", "Manifest V3"]
-execution: "The extension runs in the browser. The repository ships separate builds for Chromium and Firefox."
-architecture: "Manifest V3, packaging scripts, and docs in the repository."
-results: "Ready to load in Chrome, Edge, and Firefox."
+problem: "YouTube puts ads and Shorts in the middle of what you are watching, and the home page pushes the rest."
+stack: ["JavaScript", "Manifest V3", "HTML", "CSS"]
+execution: "Open the icon, check what you want gone, and reload the tab. A Short opens as a normal video. Focus mode can hide the feed, recommendations, comments, chat, and the right column, and stop YouTube from playing the next video on its own. Protection turns everything off at once and keeps what you had checked."
+architecture: "No bundler. The panel lives in popup/. The content script runs at document_start and the CSS follows classes on html. Settings sit in storage.sync under youtubeClean. Chromium uses the chrome/ folder. Firefox 121+ uses firefox/."
+results: "Version 1.0.0, MIT license. Releases has one zip for Chromium and one for Firefox."
 date: 2026-12-06
 ---
 
-The code, changelog, and load instructions are in the repository.
+What is on at install, and what the extension does and does not touch, is in the repository under Settings and Privacy.

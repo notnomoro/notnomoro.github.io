@@ -13,12 +13,19 @@ interface Props {
 
 const { locale, title, summary, tech, slug } = Astro.props;
 const href = getLocalizedPath(locale, `/projects/${slug}`);
+const marks: Record<string, string> = {
+  phpwn: "/marks/php2shell.svg",
+  "teams-scraper": "/marks/teams-dark.svg",
+  "youtube-clean": "/marks/youtube-clean.png",
+};
+const mark = marks[slug];
 ---
 
 <a
   href={href}
   class="group block cursor-crosshair border border-accent-yellow bg-black p-8 text-accent-yellow no-underline transition-all duration-200 hover:border-accent-red hover:bg-accent-yellow hover:text-black"
 >
+  {mark && <img src={mark} alt="" class="mb-6 h-16 w-auto" />}
   <h3 class="font-display mb-4 text-3xl uppercase">{title}</h3>
   <p class="mb-5 text-sm leading-normal">{summary}</p>
   <div class="flex flex-wrap gap-2">

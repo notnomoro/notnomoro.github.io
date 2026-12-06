@@ -19,7 +19,6 @@ export default function LiveTerminal({ locale, bootSequence }: LiveTerminalProps
   const [lines, setLines] = useState<TerminalLine[]>([]);
   const [input, setInput] = useState("");
   const [bootComplete, setBootComplete] = useState(false);
-  const [isTypingBoot, setIsTypingBoot] = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -29,7 +28,6 @@ export default function LiveTerminal({ locale, bootSequence }: LiveTerminalProps
 
     const typeBootLine = async () => {
       if (cancelled || index >= bootSequence.length) {
-        setIsTypingBoot(false);
         setBootComplete(true);
         return;
       }
@@ -82,6 +80,10 @@ export default function LiveTerminal({ locale, bootSequence }: LiveTerminalProps
     }
   }, [lines, input]);
 
+  useEffect(() => {
+    if (bootComplete) inputRef.current?.focus();
+  }, [bootComplete]);
+
   const appendOutput = useCallback((outputLines: string[]) => {
     setLines((prev) => [
       ...prev,
@@ -93,7 +95,7 @@ export default function LiveTerminal({ locale, bootSequence }: LiveTerminalProps
     (event: FormEvent) => {
       event.preventDefault();
       const trimmed = input.trim();
-      if (!trimmed || isTypingBoot) return;
+      if (!trimmed) return;
 
       setLines((prev) => [
         ...prev,
@@ -114,16 +116,22 @@ export default function LiveTerminal({ locale, bootSequence }: LiveTerminalProps
 
       appendOutput([getUnknownCommandMessage(trimmed, locale)]);
     },
-    [appendOutput, input, isTypingBoot, locale],
+    [appendOutput, input, locale],
   );
+
+  const hint =
+    locale === "es"
+      ? "Puedes escribir aquí. Prueba help y pulsa Enter."
+      : "You can type here. Try help and press Enter.";
 
   return (
     <div
-      className="mt-6 w-full max-w-3xl border border-grid bg-black/40 p-4 font-mono text-sm leading-relaxed text-[#ccc]"
+      className="w-full max-w-3xl cursor-text border border-accent-yellow/50 bg-black/40 p-4 font-mono text-sm leading-relaxed text-[#ccc] focus-within:border-accent-yellow"
       onClick={() => inputRef.current?.focus()}
       role="region"
-      aria-label="Interactive terminal"
+      aria-label={hint}
     >
+      <p className="mb-3 text-xs tracking-wide text-accent-yellow">{hint}</p>
       <div
         ref={containerRef}
         className="mb-3 max-h-64 overflow-y-auto whitespace-pre-wrap"
@@ -144,22 +152,23 @@ export default function LiveTerminal({ locale, bootSequence }: LiveTerminalProps
         ))}
       </div>
 
-      {bootComplete && (
-        <form onSubmit={handleSubmit} className="flex items-center gap-2">
-          <span className="shrink-0 text-accent-yellow">{PROMPT}</span>
-          <input
-            ref={inputRef}
-            type="text"
-            value={input}
-            onChange={(event) => setInput(event.target.value)}
-            className="min-w-0 flex-1 border-none bg-transparent text-text-light outline-none"
-            spellCheck={false}
-            autoComplete="off"
-            aria-label="Terminal command input"
-          />
-          <span className="inline-block h-4 w-2 animate-blink bg-text-light" />
-        </form>
-      )}
+      <form onSubmit={handleSubmit} className="flex items-center gap-2">
+        <label htmlFor="terminal-input" className="shrink-0 text-accent-yellow">
+          {PROMPT}
+        </label>
+        <input
+          id="terminal-input"
+          ref={inputRef}
+          type="text"
+          value={input}
+          onChange={(event) => setInput(event.target.value)}
+          placeholder="help"
+          className="min-w-0 flex-1 border-none bg-transparent text-text-light caret-accent-yellow outline-none placeholder:text-[#5b776a]"
+          spellCheck={false}
+          autoComplete="off"
+          aria-label={hint}
+        />
+      </form>
     </div>
   );
 }

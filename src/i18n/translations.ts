@@ -66,7 +66,7 @@ export const es: SiteTranslations = {
   meta: {
     title: "Ferrán Ortega",
     description:
-      "Ciberseguridad ofensiva. Teams Scraper, YouTube Clean, phpwn y the eyes chico.",
+      "Ciberseguridad ofensiva. phpwn (php2shell), Teams Scraper y YouTube Clean.",
     projectsTitle: "Proyectos | Ferrán Ortega",
     caseStudySuffix: "Estudio de caso",
     notFoundTitle: "404 | Comando no encontrado",
@@ -99,7 +99,7 @@ export const es: SiteTranslations = {
     bootSequence: [
       "> Ferrán Ortega",
       "> Ciberseguridad ofensiva",
-      "> teams-scraper, youtube-clean, phpwn, the eyes chico",
+      "> phpwn (php2shell), teams-scraper, youtube-clean",
     ],
     logs: [],
     help: [
@@ -113,10 +113,9 @@ export const es: SiteTranslations = {
     ],
     projectsList: [
       "Publicado:",
-      "  /projects/the-eyes-chico",
+      "  /projects/phpwn",
       "  /projects/teams-scraper",
       "  /projects/youtube-clean",
-      "  /projects/phpwn",
     ],
     unknownCommand: (input) =>
       `comando no encontrado: ${input}. Escribe 'help' para ver comandos disponibles.`,
@@ -127,7 +126,7 @@ export const es: SiteTranslations = {
   },
   status: {
     focus: "Ciberseguridad ofensiva",
-    activeLabs: ["teams-scraper", "youtube-clean", "phpwn", "the eyes chico"],
+    activeLabs: ["phpwn", "teams-scraper", "youtube-clean"],
     lastDeploy: "notnomoro.github.io",
     focusLabel: "Foco",
     labsLabel: "Publicado",
@@ -135,7 +134,7 @@ export const es: SiteTranslations = {
   },
   skills: {
     Lenguajes: ["Python", "JavaScript"],
-    Publicado: ["Teams Scraper", "YouTube Clean", "phpwn", "the eyes chico"],
+    Publicado: ["phpwn / php2shell", "Teams Scraper", "YouTube Clean"],
     Herramientas: ["Selenium", "Extensiones de navegador", "Git"],
   },
   caseStudy: {
@@ -166,7 +165,7 @@ export const en: SiteTranslations = {
   meta: {
     title: "Ferrán Ortega",
     description:
-      "Offensive security. Teams Scraper, YouTube Clean, phpwn, and the eyes chico.",
+      "Offensive security. phpwn (php2shell), Teams Scraper, and YouTube Clean.",
     projectsTitle: "Projects | Ferrán Ortega",
     caseStudySuffix: "Case Study",
     notFoundTitle: "404 | Command Not Found",
@@ -199,7 +198,7 @@ export const en: SiteTranslations = {
     bootSequence: [
       "> Ferrán Ortega",
       "> Offensive security",
-      "> teams-scraper, youtube-clean, phpwn, the eyes chico",
+      "> phpwn (php2shell), teams-scraper, youtube-clean",
     ],
     logs: [],
     help: [
@@ -213,10 +212,9 @@ export const en: SiteTranslations = {
     ],
     projectsList: [
       "Published:",
-      "  /en/projects/the-eyes-chico",
+      "  /en/projects/phpwn",
       "  /en/projects/teams-scraper",
       "  /en/projects/youtube-clean",
-      "  /en/projects/phpwn",
     ],
     unknownCommand: (input) =>
       `command not found: ${input}. Type 'help' for available commands.`,
@@ -227,7 +225,7 @@ export const en: SiteTranslations = {
   },
   status: {
     focus: "Offensive security",
-    activeLabs: ["teams-scraper", "youtube-clean", "phpwn", "the eyes chico"],
+    activeLabs: ["phpwn", "teams-scraper", "youtube-clean"],
     lastDeploy: "notnomoro.github.io",
     focusLabel: "Focus",
     labsLabel: "Published",
@@ -235,7 +233,7 @@ export const en: SiteTranslations = {
   },
   skills: {
     Languages: ["Python", "JavaScript"],
-    Published: ["Teams Scraper", "YouTube Clean", "phpwn", "the eyes chico"],
+    Published: ["phpwn / php2shell", "Teams Scraper", "YouTube Clean"],
     Tools: ["Selenium", "Browser extensions", "Git"],
   },
   caseStudy: {
