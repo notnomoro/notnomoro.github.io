@@ -21,7 +21,7 @@ const projects = sortByOrder(filterByLocale(await getCollection("projects"), loc
       {t.homeLink}
     </a>
     <SectionHeader title={t.sections.projects.title} dark />
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(350px,1fr))] gap-8">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
       {
         projects.map((project) => (
           <ProjectCard

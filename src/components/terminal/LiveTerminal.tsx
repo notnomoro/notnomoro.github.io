@@ -174,7 +174,7 @@ export default function LiveTerminal({ locale, bootSequence }: LiveTerminalProps
         ))}
       </div>
 
-      <form onSubmit={handleSubmit} className="flex items-center gap-2">
+      <form onSubmit={handleSubmit} className="flex flex-wrap items-center gap-2">
         <label htmlFor="terminal-input" className="shrink-0 text-accent-yellow">
           {PROMPT}
         </label>

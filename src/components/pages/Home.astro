@@ -4,7 +4,7 @@ import LiveTerminal from "../terminal/LiveTerminal";
 import ProjectGrid from "../projects/ProjectGrid.astro";
 import Footer from "../layout/Footer.astro";
 import TerminalBox from "../terminal/TerminalBox.astro";
-import { getLocalizedPath, type Locale } from "../../i18n/locales";
+import type { Locale } from "../../i18n/locales";
 import { getTranslations } from "../../i18n/translations";
 
 interface Props {
@@ -29,23 +29,8 @@ const t = getTranslations(locale);
 
     <div class="collage">
       <div class="identity">
-        <img src="/marks/eyes.png" alt="" />
         <h1>Ferrán<br />Ortega</h1>
-      </div>
-
-      <div class="marks">
-        <a href={getLocalizedPath(locale, "/projects/phpwn")}>
-          <img src="/marks/phpwn.svg" alt="" width="96" height="96" />
-          <span>phpwn</span>
-        </a>
-        <a href={getLocalizedPath(locale, "/projects/teams-scraper")}>
-          <img src="/marks/teams-dark.svg" alt="" width="220" height="64" />
-          <span>teams-scraper</span>
-        </a>
-        <a href={getLocalizedPath(locale, "/projects/youtube-clean")}>
-          <img src="/marks/youtube-clean.png" alt="" width="96" height="96" />
-          <span>youtube-clean</span>
-        </a>
+        <img src="/marks/eyes.png" alt="" />
       </div>
 
       <div class="plate-term">
