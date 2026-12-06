@@ -1,34 +1,45 @@
 ---
 title: "YouTube Clean"
-summary: "A Manifest V3 extension with no build and no server, for Chrome, Edge, Brave, Opera, and Firefox. It removes player and page ads, opens Shorts in the normal player, and adds a focus mode. One switch, Protection, turns the rest off without deleting what you had checked."
+summary: "A Manifest V3 extension for Chrome, Edge, Brave, Opera, and Firefox. It removes ads, skips sponsor segments with SponsorBlock, opens Shorts as normal videos, brings the dislike count back, and hides distractions. The panel credits its sources and links to notnomoro."
 category: "software"
 tech: ["JavaScript", "Manifest V3", "HTML", "CSS"]
 status: "completed"
 featured: true
 order: 3
 repo: "https://github.com/notnomoro/youtube-clean"
-problem: "YouTube puts an ad in the player, banners on the page, and Shorts on the home feed. The work needed one panel that removes that on Chromium and on Firefox, with no account and nothing sent out of the browser."
-stack: ["JavaScript", "Manifest V3", "HTML", "CSS", "storage.sync"]
-execution: "Load the chrome/ folder in Chrome, Edge, Brave, or Opera, or firefox/manifest.json in Firefox 121+. Releases has a zip for each family. The panel reads and writes the youtubeClean object. The content script runs at document_start, only on youtube.com, and sets classes on html. CSS hides the blocks. JavaScript marks shelves YouTube inserts after load."
-architecture: "Two copies, chrome/ and firefox/, because storage is not named the same way. Each has manifest.json, shared/defaults.js, popup/, content/content.js, content/youtube.css, icons, and the fonts Inter, Barlow Semi Condensed, and JetBrains Mono. One permission: storage. No service worker, no extra host permissions, no remote code. Firefox uses browser.storage, with chrome.storage as a fallback, the id youtube-clean@extension.local, and data_collection_permissions required none."
-results: "Version 1.0.0, MIT license. The repository docs cover install, architecture, every setting with its default, and privacy."
+problem: "YouTube puts an ad in the player, a sponsor read inside the video, and Shorts on the home feed, and it hides the dislike count. The work needed one panel on Chromium and on Firefox, with no account."
+stack: ["JavaScript", "Manifest V3", "HTML", "CSS", "storage.sync", "SponsorBlock", "Return YouTube Dislike"]
+execution: "Load the chrome/ folder in Chrome, Edge, Brave, or Opera, or firefox/manifest.json in Firefox 121+. Releases has a zip for each family. The panel reads and writes the youtubeClean object. The content script runs at document_start, only on youtube.com. The background script asks SponsorBlock for segments and, when the counter is on, Return YouTube Dislike for the count."
+architecture: "Two copies, chrome/ and firefox/, because the background entry is not declared the same way. Each has manifest.json, shared/defaults.js, background.js, popup/, content/content.js, and content/youtube.css. Permissions: storage, sponsor.ajay.app, and returnyoutubedislikeapi.com. Firefox uses the id youtube-clean@extension.local and declares websiteActivity, because the video-id prefix and, with the counter on, the video id come from the tab you are watching."
+results: "Version 1.2.0, MIT license. The README covers install, dislikes, sponsors, credits, and social links. The repository docs cover settings, architecture, and privacy."
 date: 2026-12-06
 ---
 
-The behavior is written in `docs/ajustes.md`, `docs/arquitectura.md`, `docs/instalacion.md`, and `docs/privacidad.md`.
+The behavior is written in `docs/ajustes.md`, `docs/arquitectura.md`, `docs/instalacion.md`, and `docs/privacidad.md`. The repository is [notnomoro/youtube-clean](https://github.com/notnomoro/youtube-clean).
 
-## What it stores
+## What it stores, and what leaves the machine
 
-No account, no server, no analytics. Only the panel switches are stored, under the `youtubeClean` key in the browser's synced extension storage. If the browser syncs extensions, that object travels with the browser account, not with a service from this project. It does not read history, non-YouTube tabs, cookies, or passwords, and it adds no network requests. Nothing is injected outside `youtube.com`.
+No account and no analytics. The switches live under the `youtubeClean` key in the browser's synced extension storage. If the browser syncs extensions, that object travels with the browser account, not with a service from this project. It does not read history, cookies, or passwords. Nothing is injected outside `youtube.com`.
 
-## Settings
+Two requests, and both can be turned off:
 
-Protection is on by default. It applies Ads, Shorts, and Focus. Off, YouTube stays as it is and the other switches are kept.
+- Sponsors sends the first 4 characters of the SHA-256 of the video id to `sponsor.ajay.app`. It does not send the full id.
+- Dislikes, with **Show the count** on, sends the video id to `returnyoutubedislikeapi.com`. It does not send a vote or the account.
 
-Ads, both on at install: a player ad is muted and skipped as soon as the button exists, then volume and speed are restored. Page ads, banners, masthead, feed ads, and promo blocks are hidden.
+## What it does
 
-Shorts: opening them in the normal player is on, so `/shorts/ID` becomes `/watch?v=ID`. Hiding the Shorts tab is off. Hiding them in the feed is on. If the redirect is off and you are still inside a Short, the panel leaves a Player button.
+Protection is on by default. Off, YouTube stays as it is and the other switches are kept.
 
-Focus on the home page is off by default: feed, recommendations, trending, the subscriptions guide, and the bell, including the tab-title counter. On a video it can remove comments, chat, and the right column, and stop the next video from starting on its own.
+Ads, both on at install: a player ad is muted and skipped, then volume and speed come back. Page ads are hidden.
 
-`youtubeCleanMerge` fills any missing field with the default, so a new setting does not leave an old config half-applied.
+Sponsors uses timings from [SponsorBlock](https://github.com/ajayyy/SponsorBlock). At install it only skips the paid read. Intros, credits, self-promo, and the rest are chosen in the panel.
+
+Shorts: `/shorts/ID` becomes `/watch?v=ID`. The tab can be hidden. Cards on the home feed start hidden.
+
+Dislikes shows the count again on a normal video and on Shorts. The Shorts idea comes from [YouTube Shorts Dislike Returner](https://github.com/Kirakiller1547/Youtube-Shorts-Dislike-Returner-), by Kirakiller1547. The number is published by [Return YouTube Dislike](https://returnyoutubedislike.com). The YouTube Clean code is its own.
+
+Focus can clear the home feed, remove comments, chat, and the right column, and stop autoplay.
+
+## Credits and links
+
+The panel names SponsorBlock, Kirakiller1547, and Return YouTube Dislike. Under that are the links for the person who maintains it: [GitHub](https://github.com/notnomoro), [YouTube](https://www.youtube.com/@notnomoro), [X](https://x.com/nomorooo), and [notnomoro.github.io](https://notnomoro.github.io).
