@@ -21,6 +21,7 @@ const projects = defineCollection({
     architecture: z.string(),
     results: z.string(),
     date: z.coerce.date(),
+    clips: z.array(z.object({ src: z.string(), label: z.string() })).optional(),
   }),
 });
 

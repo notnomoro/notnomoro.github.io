@@ -98,9 +98,9 @@ body::before {
 
 .plate-name {
   display: grid;
-  grid-template-columns: minmax(9rem, 16rem) minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: end;
+  grid-template-columns: minmax(16rem, 28rem) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: center;
 }
 
 .eyes-frame {
@@ -113,7 +113,7 @@ body::before {
 .eyes-frame img {
   display: block;
   width: 100%;
-  height: 7.5rem;
+  height: clamp(11rem, 28vw, 18rem);
   object-fit: cover;
   object-position: center 42%;
 }
@@ -123,7 +123,7 @@ body::before {
   color: #f4f0e8;
   font-family: "Syne", sans-serif;
   font-weight: 700;
-  font-size: clamp(3.1rem, 7vw, 5.4rem);
+  font-size: clamp(4.6rem, 12vw, 8.5rem);
   line-height: 0.88;
   letter-spacing: -0.055em;
 }
@@ -197,6 +197,45 @@ body::before {
   text-decoration: none;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
+  transition: transform 0.2s ease;
+}
+
+.marks a:hover {
+  transform: translateY(-4px);
+  color: #f4f0e8;
+}
+
+.techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  grid-column: 1 / -1;
+}
+
+.tech {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid rgba(231, 226, 216, 0.35);
+  background: transparent;
+  color: #f4f0e8;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.tech:hover,
+.tech.is-on {
+  border-color: #c41515;
+  background: #c41515;
+  color: #fff;
+}
+
+.project-card.is-dim {
+  opacity: 0.28;
 }
 
 .plate-red {

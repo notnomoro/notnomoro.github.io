@@ -23,7 +23,8 @@ const mark = marks[slug];
 
 <a
   href={href}
-  class="group block cursor-crosshair border border-accent-yellow bg-black p-8 text-accent-yellow no-underline transition-all duration-200 hover:border-accent-red hover:bg-accent-yellow hover:text-black"
+  data-tech={tech.join(" ")}
+  class="project-card group block cursor-crosshair border border-accent-yellow bg-black p-8 text-accent-yellow no-underline transition duration-200 hover:-translate-y-1 hover:border-accent-red hover:bg-accent-yellow hover:text-black"
 >
   {mark && <img src={mark} alt="" class="mb-6 h-16 w-auto" />}
   <h3 class="font-display mb-4 text-3xl uppercase">{title}</h3>

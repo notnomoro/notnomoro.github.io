@@ -83,6 +83,21 @@ const backHref = getLocalizedPath(locale, "/#projects");
       )
     }
 
+    {
+      project.data.clips && project.data.clips.length > 0 && (
+        <div class="mb-12 grid gap-6 md:grid-cols-2">
+          {project.data.clips.map((clip) => (
+            <figure class="border border-grid bg-black">
+              <img src={clip.src} alt={clip.label} class="block w-full" />
+              <figcaption class="px-3 py-2 text-xs tracking-[0.14em] text-accent-yellow uppercase">
+                {clip.label}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )
+    }
+
     <div class="max-w-4xl">
       <CaseStudySection title={t.caseStudy.problem} content={project.data.problem} />
       <CaseStudySection

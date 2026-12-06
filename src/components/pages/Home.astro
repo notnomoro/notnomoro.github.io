@@ -4,6 +4,7 @@ import LiveTerminal from "../terminal/LiveTerminal";
 import ProjectGrid from "../projects/ProjectGrid.astro";
 import Footer from "../layout/Footer.astro";
 import TerminalBox from "../terminal/TerminalBox.astro";
+import TechIcon from "../ui/TechIcon.astro";
 import { getLocalizedPath, type Locale } from "../../i18n/locales";
 import { getTranslations } from "../../i18n/translations";
 
@@ -33,7 +34,6 @@ const t = getTranslations(locale);
           <img src="/marks/eyes.png" alt="" />
         </figure>
         <div class="name-lockup">
-          <p class="micro">// Ферран Ортега</p>
           <h1>Ferrán</h1>
           <p class="sub">Ortega</p>
         </div>
@@ -52,6 +52,15 @@ const t = getTranslations(locale);
           <img src="/marks/youtube-clean.png" alt="" width="96" height="96" />
           <span>youtube-clean</span>
         </a>
+      </div>
+
+      <div class="techs" id="tech-filters">
+        {["Python", "JavaScript", "Selenium", "SQLite", "HTML", "CSS"].map((name) => (
+          <button type="button" class="tech" data-tech-filter={name}>
+            <TechIcon name={name} />
+            {name}
+          </button>
+        ))}
       </div>
 
       <div class="plate-term">
@@ -75,4 +84,21 @@ const t = getTranslations(locale);
 
   <ProjectGrid locale={locale} />
   <Footer />
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-tech-filter]");
+    const cards = document.querySelectorAll<HTMLElement>("[data-tech]");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const tech = button.dataset.techFilter ?? "";
+        const turningOn = !button.classList.contains("is-on");
+        buttons.forEach((item) => item.classList.remove("is-on"));
+        button.classList.toggle("is-on", turningOn);
+        cards.forEach((card) => {
+          const has = (card.dataset.tech ?? "").toLowerCase().includes(tech.toLowerCase());
+          card.classList.toggle("is-dim", turningOn && !has);
+        });
+      });
+    });
+  </script>
 </BaseLayout>
