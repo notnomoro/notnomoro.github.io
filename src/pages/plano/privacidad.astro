@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../../components/layout/BaseLayout.astro";
+
+const locale = "es" as const;
+---
+
+<BaseLayout
+  locale={locale}
+  title="Privacidad de Plano"
+  description="Qué guarda Plano y qué sale del equipo al usar la extensión en YouTube."
+  currentPath="/plano/privacidad"
+>
+  <main class="mx-auto max-w-3xl px-[5vw] py-24 font-mono text-sm leading-7 text-[#ccc]">
+    <p class="mb-2 text-accent-yellow">plano</p>
+    <h1 class="font-display mb-8 text-5xl uppercase text-text-light">Privacidad</h1>
+    <p class="mb-6">
+      Plano no tiene cuenta, no tiene servidor propio y no tiene analítica.
+    </p>
+    <h2 class="mb-3 text-xl text-text-light">Qué se guarda</h2>
+    <p class="mb-6">
+      Los interruptores del panel. El navegador los guarda en su almacenamiento
+      sincronizado, en la clave <span class="text-text-light">plano</span>. Si el
+      navegador sincroniza extensiones, ese objeto viaja con la cuenta del
+      navegador, no con un servicio de este proyecto. Los tramos de un video se
+      recuerdan en memoria mientras la pestaña sigue abierta y no se escriben en disco.
+    </p>
+    <h2 class="mb-3 text-xl text-text-light">Qué sale del equipo</h2>
+    <p class="mb-4">
+      Con la protección encendida y al menos un interruptor de patrocinios activo,
+      al abrir un video se piden los tramos a
+      <span class="text-text-light">https://sponsor.ajay.app</span>. Esa petición
+      lleva los primeros 4 caracteres del SHA-256 del id del video (no el id ni la
+      URL), las categorías encendidas, los tipos skip y mute, y el nombre Plano con
+      la versión. Si apagas todos los patrocinios, o apagas la protección, esa
+      petición no se hace.
+    </p>
+    <p class="mb-4">
+      Con la protección encendida y el contador de dislikes activo, se pide el
+      número a
+      <span class="text-text-light">https://returnyoutubedislikeapi.com</span>. Esa
+      petición lleva el id completo del video, porque la API lo exige. No manda la
+      cuenta ni un voto. Si apagas el contador, o apagas la protección, esa petición
+      no se hace.
+    </p>
+    <p class="mb-6">
+      Si pulsas Guardar video, el archivo se baja desde
+      <span class="text-text-light">googlevideo.com</span> a tu equipo. Plano no
+      recibe una copia. Sin ese clic, esa descarga no ocurre.
+    </p>
+    <h2 class="mb-3 text-xl text-text-light">Qué no se lee</h2>
+    <p class="mb-6">
+      No se leen historial, pestañas ajenas a YouTube, cookies ni contraseñas. El
+      content script solo entra en youtube.com. No hay analítica.
+    </p>
+    <p>
+      Código y detalle:
+      <a class="text-accent-yellow no-underline hover:text-text-light" href="https://github.com/notnomoro/plano">github.com/notnomoro/plano</a>
+    </p>
+  </main>
+</BaseLayout>

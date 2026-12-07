@@ -10,7 +10,7 @@ repo: "https://github.com/notnomoro/plano"
 problem: "YouTube mete el anuncio en el reproductor, el patrocinio dentro del video, Shorts en el inicio y esconde el número de dislikes. Hacía falta un panel único en Chromium y en Firefox, sin cuenta."
 stack: ["JavaScript", "Manifest V3", "HTML", "CSS", "storage.sync", "SponsorBlock", "Return YouTube Dislike"]
 execution: "Se instala la carpeta chrome/ en Chrome, Edge, Brave u Opera, o firefox/manifest.json en Firefox 121+. En Releases hay un zip para cada familia. El panel lee y escribe el objeto youtubeClean. El content script entra en document_start, solo en youtube.com. El fondo pide los tramos de SponsorBlock y, si el contador está encendido, el número de dislikes."
-architecture: "Dos copias, chrome/ y firefox/, porque el fondo no se declara igual. Cada una trae manifest.json, shared/defaults.js, background.js, popup/, content/content.js y content/youtube.css. Permisos: storage, sponsor.ajay.app y returnyoutubedislikeapi.com. Firefox usa el id youtube-clean@extension.local y declara websiteActivity, porque el prefijo del video y, con el contador encendido, el id salen de la pestaña que estás viendo."
+architecture: "Dos copias, chrome/ y firefox/, porque el fondo no se declara igual. Cada una trae manifest.json, shared/defaults.js, background.js, popup/, content/content.js y content/youtube.css. Permisos: storage, sponsor.ajay.app y returnyoutubedislikeapi.com. Firefox usa el id plano@notnomoro.github.io y declara websiteActivity, porque el prefijo del video y, con el contador encendido, el id salen de la pestaña que estás viendo."
 results: "Versión 1.3.0, licencia MIT. El repositorio es notnomoro/plano. El mismo panel está en Chrome y en Firefox."
 date: 2026-12-06
 ---
