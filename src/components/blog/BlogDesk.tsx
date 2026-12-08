@@ -3,6 +3,7 @@ import type { SiteTranslations } from "../../i18n/translations";
 import { load, markRead, scream, write } from "../../lib/game";
 import { countFor, matches, norm, type FilterState } from "../../lib/filterPosts";
 import { commandVerb, complete, execute } from "../../lib/shell";
+import PublishPost from "./PublishPost";
 
 export type DeskPost = {
   slug: string;
@@ -439,6 +440,8 @@ export default function BlogDesk({
           </div>
           <pre className="desk-skull" aria-hidden="true">{SKULL}</pre>
         </header>
+
+        {import.meta.env.DEV && <PublishPost locale={locale} />}
 
         <form
           className="search-bar"
