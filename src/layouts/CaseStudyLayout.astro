@@ -48,7 +48,7 @@ const [leadClip, ...restClips] = clips;
           </h2>
           <figure class="border border-grid bg-black">
             <a href={leadClip.src} target="_blank" rel="noopener noreferrer">
-              <img src={leadClip.src} alt={leadClip.label} class="block w-full" />
+              <img src={leadClip.src} alt={leadClip.label} class="block w-full" loading="lazy" decoding="async" />
             </a>
             <figcaption class="px-3 py-2 text-xs tracking-[0.14em] text-accent-yellow uppercase">
               {leadClip.label}
@@ -60,7 +60,7 @@ const [leadClip, ...restClips] = clips;
                 {restClips.map((clip) => (
                   <figure class="border border-grid bg-black">
                     <a href={clip.src} target="_blank" rel="noopener noreferrer">
-                      <img src={clip.src} alt={clip.label} class="block w-full" />
+                      <img src={clip.src} alt={clip.label} class="block w-full" loading="lazy" decoding="async" />
                     </a>
                     <figcaption class="px-3 py-2 text-xs tracking-[0.14em] text-accent-yellow uppercase">
                       {clip.label}
@@ -80,6 +80,8 @@ const [leadClip, ...restClips] = clips;
           src={project.data.poster}
           alt={project.data.title}
           class="mb-10 max-h-[460px] w-auto border border-accent-yellow"
+          loading="lazy"
+          decoding="async"
         />
       )
     }

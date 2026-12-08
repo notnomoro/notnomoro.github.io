@@ -1,0 +1,206 @@
+<div id="skull-loader" hidden aria-hidden="true">
+  <canvas class="sl-grain"></canvas>
+  <div class="sl-box">
+    <pre class="sl-skull"></pre>
+    <p class="sl-status"><span class="sl-bar">[░░░░░░░░░░░░░░░░░░░░]</span> <span class="sl-pct">00%</span></p>
+    <p class="sl-hint">abriendo expedientes · clic para saltar</p>
+  </div>
+</div>
+
+<style is:global>
+  #skull-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(12px) grayscale(0.7) contrast(1.1);
+    backdrop-filter: blur(12px) grayscale(0.7) contrast(1.1);
+    cursor: pointer;
+    transition: opacity 0.55s ease, backdrop-filter 0.55s ease, -webkit-backdrop-filter 0.55s ease;
+  }
+  #skull-loader[hidden] { display: none; }
+  #skull-loader.sl-out {
+    opacity: 0;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+  }
+  #skull-loader .sl-grain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.22;
+    mix-blend-mode: screen;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+  #skull-loader .sl-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  #skull-loader .sl-skull {
+    margin: 0;
+    white-space: pre;
+    text-align: center;
+    font: clamp(7px, 1.15vw, 11px)/1 "IBM Plex Mono", ui-monospace, monospace;
+    color: #e7e2d8;
+    text-shadow: 0 0 6px rgba(231, 226, 216, 0.35);
+    animation: sl-jitter 2.4s steps(1) infinite;
+  }
+  #skull-loader .sl-skull b {
+    color: #c41515;
+    font-weight: 500;
+    text-shadow: 0 0 8px #c41515, 0 0 16px #c41515;
+  }
+  #skull-loader .sl-status {
+    margin: 0;
+    font: 12px "IBM Plex Mono", monospace;
+    color: #e7e2d8;
+    letter-spacing: 0.1em;
+  }
+  #skull-loader .sl-hint {
+    margin: 0;
+    font: 11px "IBM Plex Mono", monospace;
+    color: #8d877c;
+    letter-spacing: 0.08em;
+  }
+  @keyframes sl-jitter {
+    0%, 91%, 100% { transform: none; filter: none; }
+    92% { transform: translate(4px, -1px) skewX(6deg); filter: drop-shadow(-3px 0 #c41515); }
+    94% { transform: translate(-3px, 1px); filter: drop-shadow(3px 0 #e7e2d8); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #skull-loader .sl-skull { animation: none; }
+    #skull-loader { transition: none; }
+  }
+</style>
+
+<script is:inline>
+(() => {
+  const el = document.getElementById("skull-loader");
+  if (!el) return;
+  try {
+    if (sessionStorage.getItem("skull-seen")) { el.remove(); return; }
+    sessionStorage.setItem("skull-seen", "1");
+  } catch {}
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const MIN = 1400, MAX = 4000;
+  const t0 = performance.now();
+  const T = [
+    "                .____SI____,",
+    "             _d$$$$$$$$$$$$$SL_",
+    "          .d$$$$$$$$$$$$$$$$$SSSL,",
+    "        .d$$$$$$$$$$$$$$$$$$SiSSSIL",
+    "       .$$$$$$$$$$$$$$$$$$$$IiSSSSIi,",
+    "      .$$$$$$$$$$$$$$$$$$$$$$I7SSIIIi,",
+    "     .$$$$$$$$$$$$$$$$$$$$$$SiISSIIii:",
+    "     d$$$$$$$$$$$$$$$$$$$$$$SSSSIIIii:j",
+    "     $$$$$$$$$$$$$$$$$$$$$$SSSSIIIii:::",
+    "    l$$$$$$$$$$$$$$$$$$$$SSSSSIIIiii:::",
+    "    l$$$$$$$$$$$$$$$$$$SSSSSIIIIiii::::",
+    "    'SSSS$$$$$$$$$$$$SSSSSSIIIIii::::::",
+    "     7iiiS$$$$$$$$$$SSSSSSIIIIiii:::`'`",
+    "     ':iiiS$$S\"\"\"\"S$$$$SSI\"\"\"\"7ii::",
+    "      'iiiSS`      \"S$$S\"      '7:L",
+    "       iiI$j    *   l$$?    *   'i:",
+    "       iiS$L        S$$S,       di:,",
+    "       7S$$$$__,.__S$$$$S__  ._dii::,",
+    "       '7$$$$$$$$$$$$?7SSSSIIIiii::\"",
+    "         '$$SIIISS$S?  7SIIi::::::",
+    "          ISIiiiiIS?    7Ii:::::::",
+    "          'Ii::::iiL .,  ?\"\"\"\"\"::`",
+    "           :? SS SS SS IS IS IS::"
+  ];
+  const B = [
+    "           iS $$j$$j$$ $$ $$ SS::",
+    "           I$_$$L$$L$$L$$LSS_II::",
+    "           l$$$$$$$SSSSSSIIIiii:`",
+    "            7SSSSSSSSIIIIiiii::`",
+    "             \"7IIIIIiiiiii:::?\"",
+    "                \"7::::::::?\""
+  ];
+  const UP = "           :j SS SS SS SS SS SS7:";
+  const GAP = "           :j                  l:";
+  const LOW = "           :I __ __ __ __ __ __d:";
+  const F = [T.concat(["           :I $$ $$ SS SS SS SS::"], B)];
+  for (let g = 0; g < 4; g++) F.push(T.concat([UP], Array(g).fill(GAP), [LOW], B));
+  const H = Math.max(...F.map((f) => f.length));
+  const html = F.map((f) => f.concat(Array(H - f.length).fill("")).join("\n")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*/g, "<b>*</b>"));
+  const SEQ = [0, 1, 2, 3, 4, 4, 4, 4, 3, 2, 1, 0, 1, 0, 0, 0, 0, 0];
+  const pre = el.querySelector(".sl-skull");
+  const bar = el.querySelector(".sl-bar");
+  const pct = el.querySelector(".sl-pct");
+  const cv = el.querySelector(".sl-grain");
+  const cx = cv.getContext("2d", { alpha: false });
+  const size = () => { cv.width = Math.ceil(innerWidth / 4); cv.height = Math.ceil(innerHeight / 4); };
+  size();
+  addEventListener("resize", size);
+  const hail = Array.from({ length: 40 }, () => ({ x: Math.random(), y: Math.random(), v: 0.006 + Math.random() * 0.012 }));
+  function grain() {
+    if (!cx || document.hidden) return;
+    const { width: w, height: h } = cv;
+    const img = cx.createImageData(w, h), d = img.data;
+    for (let i = 0; i < d.length; i += 16) {
+      const v = (Math.random() * 255) | 0;
+      d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255;
+      d[i + 4] = d[i + 5] = d[i + 6] = v; d[i + 7] = 255;
+    }
+    cx.putImageData(img, 0, 0);
+    const ly = ((performance.now() / 12) % (h + 20)) - 10;
+    cx.fillStyle = "rgba(255,255,255,.35)";
+    cx.fillRect(0, ly, w, 2);
+    cx.fillStyle = "#fff";
+    for (const p of hail) {
+      p.y += p.v; p.x += p.v * 0.35;
+      if (p.y > 1) { p.y = -0.05; p.x = Math.random(); }
+      cx.fillRect((p.x * w) | 0, (p.y * h) | 0, 1, 3);
+    }
+  }
+  el.hidden = false;
+  const prevOverflow = document.documentElement.style.overflow;
+  document.documentElement.style.overflow = "hidden";
+  let k = 0, last = 0, progress = 0, loaded = document.readyState === "complete", raf;
+  pre.innerHTML = html[0];
+  if (reduced) grain();
+  function frame(now) {
+    if (document.hidden) { raf = requestAnimationFrame(frame); return; }
+    if (now - last > 70) {
+      last = now;
+      if (!reduced) { pre.innerHTML = html[SEQ[k++ % SEQ.length]]; grain(); }
+      const target = loaded ? 100 : 90;
+      progress += Math.max(0.6, (target - progress) * 0.08);
+      progress = Math.min(progress, target);
+      const n = Math.round(progress / 5);
+      bar.textContent = "[" + "█".repeat(n) + "░".repeat(20 - n) + "]";
+      pct.textContent = String(Math.round(progress)).padStart(2, "0") + "%";
+      const t = now - t0;
+      if ((loaded && progress >= 100 && t > MIN) || t > MAX) return done();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function done() {
+    cancelAnimationFrame(raf);
+    el.classList.add("sl-out");
+    document.documentElement.style.overflow = prevOverflow;
+    setTimeout(() => el.remove(), reduced ? 0 : 600);
+    removeEventListener("keydown", onKey);
+    removeEventListener("resize", size);
+    document.removeEventListener("visibilitychange", onHide);
+  }
+  const onKey = (e) => { if (e.key === "Escape") done(); };
+  addEventListener("load", () => { loaded = true; });
+  addEventListener("keydown", onKey);
+  el.addEventListener("click", done);
+  const onHide = () => { if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(frame); };
+  document.addEventListener("visibilitychange", onHide);
+  raf = requestAnimationFrame(frame);
+})();
+</script>

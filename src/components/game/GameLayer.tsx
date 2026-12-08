@@ -153,7 +153,10 @@ export default function GameLayer({ locale }: { locale: "es" | "en" }) {
     document.addEventListener("click", onClick);
     const fog = document.querySelector<HTMLCanvasElement>("#fog");
     let raf = 0;
-    if (fog) {
+    let lastDraw = 0;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stopFog = () => cancelAnimationFrame(raf);
+    if (fog && !reducedMotion) {
       const ctx = fog.getContext("2d");
       let mx = -999;
       let my = -999;
@@ -163,11 +166,16 @@ export default function GameLayer({ locale }: { locale: "es" | "en" }) {
       };
       window.addEventListener("pointermove", move);
       const draw = (time: number) => {
-        if (!ctx) return;
+        if (document.hidden) return;
+        raf = requestAnimationFrame(draw);
+        if (!ctx || time - lastDraw < 48) return;
+        lastDraw = time;
         const w = fog.clientWidth;
         const h = fog.clientHeight;
-        fog.width = w;
-        fog.height = h;
+        if (fog.width !== w || fog.height !== h) {
+          fog.width = w;
+          fog.height = h;
+        }
         ctx.clearRect(0, 0, w, h);
         ctx.fillStyle = "rgba(0,0,0,0.18)";
         ctx.fillRect(0, 0, w, h);
@@ -180,9 +188,19 @@ export default function GameLayer({ locale }: { locale: "es" | "en" }) {
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
         ctx.globalCompositeOperation = "source-over";
-        raf = requestAnimationFrame(draw);
       };
+      const onFog = () => {
+        stopFog();
+        if (!document.hidden) raf = requestAnimationFrame(draw);
+      };
+      document.addEventListener("visibilitychange", onFog);
       raf = requestAnimationFrame(draw);
+      const previousCleanup = () => {
+        window.removeEventListener("pointermove", move);
+        document.removeEventListener("visibilitychange", onFog);
+      };
+      fog.dataset.bound = "1";
+      (fog as HTMLCanvasElement & { release?: () => void }).release = previousCleanup;
     }
     return () => {
       off();
@@ -193,7 +211,8 @@ export default function GameLayer({ locale }: { locale: "es" | "en" }) {
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("click", onClick);
       window.clearInterval(favTimer);
-      cancelAnimationFrame(raf);
+      stopFog();
+      (fog as HTMLCanvasElement & { release?: () => void } | null)?.release?.();
     };
   }, [locale, start]);
 

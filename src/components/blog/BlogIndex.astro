@@ -26,13 +26,18 @@ const posts = catalog.map((item) => ({
   techniques: item.post.data.techniques,
   platform: item.post.data.platform,
   level: item.post.data.level,
+  excerpt: item.excerpt,
   date: item.post.data.date.toISOString().slice(0, 10),
   number: item.number,
   reading: item.reading,
+  seconds: item.seconds,
+  words: item.words,
+  series: item.series,
   seriesIndex: item.seriesIndex,
   seriesTotal: item.seriesTotal,
 }));
 const rssHref = locale === "es" ? "/rss.xml" : "/en/rss.xml";
+const glossaryHref = getLocalizedPath(locale, "/glosario");
 ---
 
 <BaseLayout
@@ -43,10 +48,11 @@ const rssHref = locale === "es" ? "/rss.xml" : "/en/rss.xml";
 >
   <main id="top" class="desk-page">
     <BlogDesk
-      client:load
+      client:idle
       posts={posts}
       labels={t.blog}
       rssHref={rssHref}
+      glossaryHref={glossaryHref}
       updated={newest?.post.data.date.toISOString().slice(0, 10) ?? ""}
       locale={locale}
     />

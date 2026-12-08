@@ -26,7 +26,7 @@ const posts = catalogPosts(filterByLocale(await getCollection("posts"), locale))
   <main class="desk-page">
     <p class="micro">{title}</p>
     <h1 class="font-display text-5xl uppercase">{title}</h1>
-    <ImmersionHub client:load page={page} locale={locale} posts={posts} />
+    <ImmersionHub client:idle page={page} locale={locale} posts={posts} />
     <p class="desk-end"><a href={getLocalizedPath(locale, "/blog")}>{locale === "es" ? "Volver al blog" : "Back to the blog"}</a></p>
   </main>
 </BaseLayout>

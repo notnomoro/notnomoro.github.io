@@ -11,7 +11,7 @@ const t = getTranslations(locale);
 <BaseLayout locale={locale} title={t.meta.notFoundTitle} noindex alternates={false}>
   <main class="flex min-h-screen flex-col justify-center px-[5vw]">
     <h1 class="font-display mb-6 text-4xl uppercase text-accent-red">ERROR 404 — EL CADÁVER NO ESTÁ AQUÍ</h1>
-    <AsciiSkull client:load trigger="loop" />
+    <AsciiSkull client:visible trigger="loop" />
     <TerminalPrompt command="cd /blog" />
     <a class="hit mt-8" href="/blog">{t.nav.blog}</a>
   </main>

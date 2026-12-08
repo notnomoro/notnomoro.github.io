@@ -9,6 +9,9 @@ import mdx from '@astrojs/mdx';
 // https://astro.build/config
 export default defineConfig({
   site: "https://notnomoro.github.io",
+  prefetch: {
+    defaultStrategy: "hover",
+  },
   integrations: [
     react(),
     mdx(),

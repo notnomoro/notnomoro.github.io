@@ -21,6 +21,7 @@ export type SiteTranslations = {
     ops: string;
     contact: string;
     langSwitch: string;
+    menu: string;
   };
   jump: {
     label: string;
@@ -73,6 +74,32 @@ export type SiteTranslations = {
     techniques: Record<"xss" | "ssrf" | "idor" | "sqli" | "recon" | "auth" | "privesc" | "privacy", string>;
     platforms: Record<"htb" | "tryhackme" | "portswigger" | "bounty" | "lab", string>;
     levels: Record<"intro" | "medio", string>;
+    searchPlaceholder: string;
+    where: string;
+    sort: string;
+    sortRecent: string;
+    sortOld: string;
+    sortShort: string;
+    sortIntro: string;
+    hideRead: string;
+    filtering: string;
+    progress: string;
+    randomUnread: string;
+    startHere: string;
+    startWhy: string;
+    techniquesAz: string;
+    seriesHeading: string;
+    seriesPhrase: string;
+    seriesPhraseBlurb: string;
+    seriesCriterion: string;
+    seriesCriterionBlurb: string;
+    closed: string;
+    glossary: string;
+    suggestions: readonly string[];
+    topicsWord: string;
+    techsWord: string;
+    lastWord: string;
+    shortcuts: string;
   };
   sections: {
     systems: { title: string; intro: string };
@@ -145,6 +172,7 @@ export const es: SiteTranslations = {
     ops: "ops",
     contact: "contacto",
     langSwitch: "EN",
+    menu: "Menú",
   },
   jump: {
     label: "Ir a",
@@ -162,7 +190,7 @@ export const es: SiteTranslations = {
     back: "Volver al blog",
     clear: "Limpiar",
     random: "Al azar",
-    empty: "0 resultados. Ni con OSINT.",
+    empty: "0 coincidencias. Ni con OSINT.",
     stamp: "Marcar",
     stampOn: "Leída ✓",
     prompt: "notnomoro:~$",
@@ -220,19 +248,45 @@ export const es: SiteTranslations = {
       recon: "Recon",
       auth: "Auth",
       privesc: "Privilegio",
-      privacy: "Privacidad",
+      privacy: "Datos locales",
     },
     platforms: {
-      htb: "Máquina HTB",
+      htb: "HTB",
       tryhackme: "TryHackMe",
       portswigger: "PortSwigger",
-      bounty: "Programa",
-      lab: "Laboratorio",
+      bounty: "Programa de bug bounty",
+      lab: "Laboratorio propio",
     },
     levels: {
       intro: "Intro",
       medio: "Medio",
     },
+    searchPlaceholder: "busca una técnica, una plataforma o una idea (p. ej. reporte, alcance, idor)",
+    where: "Dónde",
+    sort: "Orden",
+    sortRecent: "Más recientes",
+    sortOld: "Más antiguas",
+    sortShort: "Más cortas",
+    sortIntro: "Intro primero",
+    hideRead: "Ocultar leídas",
+    filtering: "Filtrando por",
+    progress: "Tu progreso",
+    randomUnread: "Al azar (no leída)",
+    startHere: "Empieza aquí",
+    startWhy: "Primero el alcance, luego mirar, luego la sesión, y al final cómo se escribe.",
+    techniquesAz: "Técnicas A–Z",
+    seriesHeading: "Series",
+    seriesPhrase: "En una frase",
+    seriesPhraseBlurb: "Una idea, sin el procedimiento.",
+    seriesCriterion: "Criterio",
+    seriesCriterionBlurb: "Cómo decidir, no cómo explotar.",
+    closed: "caso cerrado",
+    glossary: "Glosario",
+    suggestions: ["recon", "reporte", "alcance"],
+    topicsWord: "temas",
+    techsWord: "técnicas",
+    lastWord: "última",
+    shortcuts: "/ buscar · j k mover · enter abrir · ? chuleta",
   },
   sections: {
     systems: {
@@ -345,6 +399,7 @@ export const en: SiteTranslations = {
     ops: "ops",
     contact: "contact",
     langSwitch: "ES",
+    menu: "Menu",
   },
   jump: {
     label: "Jump to",
@@ -362,7 +417,7 @@ export const en: SiteTranslations = {
     back: "Back to the blog",
     clear: "Clear",
     random: "Random",
-    empty: "0 results. Not even with OSINT.",
+    empty: "0 matches. Not even with OSINT.",
     stamp: "Mark",
     stampOn: "Read ✓",
     prompt: "notnomoro:~$",
@@ -420,19 +475,45 @@ export const en: SiteTranslations = {
       recon: "Recon",
       auth: "Auth",
       privesc: "Privilege",
-      privacy: "Privacy",
+      privacy: "Local data",
     },
     platforms: {
-      htb: "HTB machine",
+      htb: "HTB",
       tryhackme: "TryHackMe",
       portswigger: "PortSwigger",
-      bounty: "Program",
-      lab: "Lab",
+      bounty: "Bug bounty program",
+      lab: "Own lab",
     },
     levels: {
       intro: "Intro",
       medio: "Medium",
     },
+    searchPlaceholder: "search a technique, a platform, or an idea (e.g. report, scope, idor)",
+    where: "Where",
+    sort: "Sort",
+    sortRecent: "Newest",
+    sortOld: "Oldest",
+    sortShort: "Shortest",
+    sortIntro: "Intro first",
+    hideRead: "Hide read",
+    filtering: "Filtering by",
+    progress: "Your progress",
+    randomUnread: "Random (unread)",
+    startHere: "Start here",
+    startWhy: "Scope first, then looking, then the session, and finally how a report is written.",
+    techniquesAz: "Techniques A–Z",
+    seriesHeading: "Series",
+    seriesPhrase: "In one sentence",
+    seriesPhraseBlurb: "One idea, without the procedure.",
+    seriesCriterion: "Judgment",
+    seriesCriterionBlurb: "How to decide, not how to exploit.",
+    closed: "case closed",
+    glossary: "Glossary",
+    suggestions: ["recon", "report", "scope"],
+    topicsWord: "topics",
+    techsWord: "techniques",
+    lastWord: "latest",
+    shortcuts: "/ search · j k move · enter open · ? cheat sheet",
   },
   sections: {
     systems: {

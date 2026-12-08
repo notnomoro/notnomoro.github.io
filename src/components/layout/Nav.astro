@@ -28,19 +28,38 @@ const langLabel = t.nav.langSwitch;
 ---
 
 <nav class="site-nav" aria-label={t.jump.label}>
-  <NavXp client:idle locale={locale} />
-  {
-    links.map((link) => (
-      <a class="hit" href={link.href}>
-        {link.label}
-      </a>
-    ))
-  }
-  {
-    showLang && (
-      <a class="hit" href={langHref} aria-label={`Switch language to ${langLabel}`}>
-        {langLabel}
-      </a>
-    )
-  }
+  <a class="nav-brand" href={home}>FERRAN.LOG</a>
+  <button type="button" class="hit nav-toggle" aria-expanded="false" aria-controls="nav-links">
+    {t.nav.menu}
+  </button>
+  <div id="nav-links" class="nav-links">
+    <NavXp client:idle locale={locale} />
+    {
+      links.map((link) => (
+        <a class="hit" href={link.href}>
+          {link.label}
+        </a>
+      ))
+    }
+    {
+      showLang && (
+        <a class="hit" href={langHref} aria-label={`Switch language to ${langLabel}`}>
+          {langLabel}
+        </a>
+      )
+    }
+  </div>
 </nav>
+<script>
+  const button = document.querySelector(".nav-toggle");
+  const links = document.getElementById("nav-links");
+  button?.addEventListener("click", () => {
+    const open = links?.classList.toggle("is-open") ?? false;
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  links?.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest("a")) return;
+    links.classList.remove("is-open");
+    button?.setAttribute("aria-expanded", "false");
+  });
+</script>
