@@ -187,8 +187,18 @@ export default function BlogDesk({ posts, labels }: { posts: DeskPost[]; labels:
   const shown = String(visible.length).padStart(2, "0");
   const total = String(posts.length).padStart(2, "0");
 
+  const clear = () => {
+    setQuery("");
+    setTopics([]);
+    setTechs([]);
+    setPlatforms([]);
+    setLevels([]);
+  };
+
   return (
     <div className="desk">
+      <div className="instrument">
+        <span className="instrument-stripe" aria-hidden="true" />
       <header className="desk-head">
         <SignalField density={density} label={mark || "43"} reduced={reduced} />
         <div className="desk-copy">
@@ -243,33 +253,36 @@ export default function BlogDesk({ posts, labels }: { posts: DeskPost[]; labels:
           active={levels}
           onToggle={(id) => toggle(levels, id, setLevels)}
         />
-        <div className="bank-actions">
-          <button type="button" className="hit" onClick={() => { setQuery(""); setTopics([]); setTechs([]); setPlatforms([]); setLevels([]); }}>
-            {labels.clear}
-          </button>
-          <button
-            type="button"
-            className="hit hit-fill"
-            onClick={() => {
-              const pool = visible.length ? visible : posts;
-              const pick = pool[Math.floor(Math.random() * pool.length)];
-              if (pick) window.location.href = pick.href;
-            }}
-          >
-            {labels.random}
-          </button>
+        <div className="bank bank-actions">
+          <p>{labels.results}</p>
+          <div>
+            <button type="button" className="hit" onClick={clear}>{labels.clear}</button>
+            <button
+              type="button"
+              className="hit hit-fill"
+              onClick={() => {
+                const pool = visible.length ? visible : posts;
+                const pick = pool[Math.floor(Math.random() * pool.length)];
+                if (pick) window.location.href = pick.href;
+              }}
+            >
+              {labels.random}
+            </button>
+          </div>
         </div>
       </div>
 
       <p className="legend">{labels.legend}</p>
 
       {visible.length === 0 ? (
-        <p className="desk-empty">
-          {labels.empty}{" "}
-          <button type="button" className="hit" onClick={() => { setQuery(""); setTopics([]); setTechs([]); setPlatforms([]); setLevels([]); }}>
-            {labels.clear}
-          </button>
-        </p>
+        <div className="note-card desk-empty">
+          <span className="x c-tl" aria-hidden="true" />
+          <span className="x c-tr" aria-hidden="true" />
+          <span className="x c-bl" aria-hidden="true" />
+          <span className="x c-br" aria-hidden="true" />
+          <p>{labels.empty}</p>
+          <button type="button" className="hit" onClick={clear}>{labels.clear}</button>
+        </div>
       ) : (
         <div className="desk-grid">
           {visible.map((post, index) => (
@@ -282,26 +295,33 @@ export default function BlogDesk({ posts, labels }: { posts: DeskPost[]; labels:
                 setHoverTech(labels.techniques[post.techniques[0]] ?? "");
               }}
             >
+              <span className="x c-tl" aria-hidden="true" />
+              <span className="x c-tr" aria-hidden="true" />
+              <span className="x c-bl" aria-hidden="true" />
+              <span className="x c-br" aria-hidden="true" />
               <a href={post.href}>
                 <p className="note-meta">
                   <span>{String(index + 1).padStart(2, "0")}</span>
-                  <span>{labels.topics[post.topic]}</span>
+                  <span>{labels.techniques[post.techniques[0]]}</span>
                   <span>{post.date}</span>
                 </p>
                 <h2>{post.title}</h2>
                 <p>{post.summary}</p>
                 <p className="note-tags">
-                  {post.techniques.map((item) => labels.techniques[item]).join(" · ")} · {labels.platforms[post.platform]} · {post.minutes} {labels.minutes}
+                  {labels.platforms[post.platform]} · {post.minutes} {labels.minutes}
                 </p>
-                <span className="note-go">{labels.read}</span>
               </a>
-              <button type="button" className={read.includes(post.slug) ? "stamp on" : "stamp"} onClick={() => stamp(post.slug)}>
-                {labels.stamp}
-              </button>
+              <div className="note-foot">
+                <a className="note-go" href={post.href}>{labels.read}</a>
+                <button type="button" className={read.includes(post.slug) ? "stamp on" : "stamp"} onClick={() => stamp(post.slug)}>
+                  {labels.stamp}
+                </button>
+              </div>
             </article>
           ))}
         </div>
       )}
+      </div>
     </div>
   );
 }
@@ -387,8 +407,19 @@ function SignalField({ density, label, reduced }: { density: number; label: stri
         ctx.strokeStyle = "#c41515";
         ctx.lineWidth = 1;
         ctx.strokeRect(mouse.current.x - 14, mouse.current.y - 14, 28, 28);
+        ctx.font = "12px 'IBM Plex Mono', ui-monospace, monospace";
+        const text = label;
+        const width = ctx.measureText(text).width;
+        const pad = 8;
+        let lx = mouse.current.x + 22;
+        let ly = mouse.current.y - 22;
+        if (lx + width + pad * 2 > w) lx = Math.max(6, mouse.current.x - width - 36);
+        if (ly < 18) ly = mouse.current.y + 32;
+        ctx.fillStyle = "#000";
+        ctx.fillRect(lx - pad, ly - 14, width + pad * 2, 22);
+        ctx.strokeRect(lx - pad, ly - 14, width + pad * 2, 22);
         ctx.fillStyle = "#e7e2d8";
-        ctx.fillText(label.slice(0, 8), mouse.current.x + 18, mouse.current.y - 8);
+        ctx.fillText(text, lx, ly);
       }
       if (!reduced) {
         frame += 1;
