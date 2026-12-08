@@ -52,6 +52,7 @@ export type SiteTranslations = {
     architecture: string;
     results: string;
     extendedNotes: string;
+    gallery: string;
   };
   opsStatus: Record<"active" | "completed" | "research", string>;
   opsUpdated: string;
@@ -150,6 +151,7 @@ export const es: SiteTranslations = {
     architecture: "Arquitectura",
     results: "Resultados",
     extendedNotes: "Notas Extendidas",
+    gallery: "Capturas",
   },
   opsStatus: {
     active: "activo",
@@ -252,6 +254,7 @@ export const en: SiteTranslations = {
     architecture: "Architecture",
     results: "Results",
     extendedNotes: "Extended Notes",
+    gallery: "Screens",
   },
   opsStatus: {
     active: "active",

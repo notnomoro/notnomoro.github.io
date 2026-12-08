@@ -1,48 +1,59 @@
 ---
 title: "Plano"
-summary: "Plano, la extensión Manifest V3 para Chrome y Firefox. Quita anuncios, cierra el aviso que bloquea el reproductor, salta patrocinios, abre los Shorts como video, devuelve los dislikes y puede guardar el video."
+summary: "Extensión para Firefox que quita anuncios, marcas y Shorts de YouTube. Un panel, y el video se puede guardar."
 category: "software"
 tech: ["JavaScript", "Manifest V3", "HTML", "CSS"]
 status: "completed"
 featured: true
 order: 3
 repo: "https://github.com/notnomoro/plano"
-problem: "YouTube mete el anuncio en el reproductor, el patrocinio dentro del video, Shorts en el inicio y esconde el número de dislikes. Hacía falta un panel único en Chromium y en Firefox, sin cuenta."
+problem: "YouTube mete el anuncio en el reproductor, la marca dentro del video, Shorts en el inicio y esconde el número de dislikes. Hacía falta un solo panel, sin cuenta."
 stack: ["JavaScript", "Manifest V3", "HTML", "CSS", "storage.sync", "SponsorBlock", "Return YouTube Dislike"]
-execution: "Se instala la carpeta chrome/ en Chrome, Edge, Brave u Opera, o firefox/manifest.json en Firefox 121+. En Releases hay un zip para cada familia. El panel lee y escribe el objeto youtubeClean. El content script entra en document_start, solo en youtube.com. El fondo pide los tramos de SponsorBlock y, si el contador está encendido, el número de dislikes."
-architecture: "Dos copias, chrome/ y firefox/, porque el fondo no se declara igual. Cada una trae manifest.json, shared/defaults.js, background.js, popup/, content/content.js y content/youtube.css. Permisos: storage, sponsor.ajay.app y returnyoutubedislikeapi.com. Firefox usa el id plano-youtube@notnomoro.github.io y declara websiteActivity, porque el prefijo del video y, con el contador encendido, el id salen de la pestaña que estás viendo."
-results: "Versión 1.3.0, licencia MIT. El repositorio es notnomoro/plano. El mismo panel está en Chrome y en Firefox."
-date: 2026-12-06
+execution: "El panel tiene tres modos. Recomendado quita anuncios, salta la marca de pago, abre los Shorts como video, oculta sugeridos y deja guardar el video. Sin distracciones vacía lo que estorba al ver. Todo activado enciende el resto. Firefox 121+ carga firefox/manifest.json. El id es plano-youtube@notnomoro.github.io."
+architecture: "La copia de Firefox trae manifest.json, shared/defaults.js, shared/mux.js, background.js, popup/ y content/. El content script entra en document_start, solo en youtube.com, y quita los anuncios de la respuesta del reproductor antes de que el video los lea. Los ajustes viven en la clave plano. Guardar video pide la altura y el audio, y une las dos pistas en un MP4."
+results: "Versión 1.3.5, licencia MIT. El repositorio es notnomoro/plano. La privacidad está en notnomoro.github.io/plano/privacidad. La versión está enviada a Firefox Add-ons y sale a la ficha pública cuando termina la revisión."
+date: 2026-12-07
+clips:
+  - src: /media/plano-panel.png
+    label: Un solo panel
+  - src: /media/plano-anuncios.png
+    label: Anuncios
+  - src: /media/plano-marcas.png
+    label: Marcas dentro del video
+  - src: /media/plano-shorts.png
+    label: Shorts
+  - src: /media/plano-enfoque.png
+    label: Distracciones
+  - src: /media/plano-guardar.png
+    label: Guardar el video
 ---
 
-El comportamiento está escrito en `docs/ajustes.md`, `docs/arquitectura.md`, `docs/instalacion.md` y `docs/privacidad.md`. El repo es [notnomoro/plano](https://github.com/notnomoro/plano).
+Las capturas de esta ficha son el panel de la extensión. Cada una abre el archivo completo. El comportamiento está en el repositorio [notnomoro/plano](https://github.com/notnomoro/plano) y la privacidad en [notnomoro.github.io/plano/privacidad](https://notnomoro.github.io/plano/privacidad).
 
 ## Qué guarda y qué sale
 
-No hay cuenta ni analítica. Los interruptores viven en la clave `youtubeClean` del almacenamiento sincronizado del navegador. Si el navegador sincroniza extensiones, ese objeto viaja con la cuenta del navegador, no con un servicio de este proyecto. No lee historial, cookies ni contraseñas. Fuera de `youtube.com` no se inyecta nada.
+No hay cuenta ni analítica. Los interruptores viven en la clave `plano` del almacenamiento sincronizado del navegador. Si el navegador sincroniza extensiones, ese objeto viaja con la cuenta del navegador, no con un servicio de este proyecto. No lee historial, cookies ni contraseñas. Fuera de `youtube.com` no se inyecta nada.
 
 Hay dos peticiones, y las dos se pueden apagar:
 
 - Patrocinios manda los primeros 4 caracteres del SHA-256 del id a `sponsor.ajay.app`. No manda el id completo.
-- Dislikes, con **Mostrar el contador** encendido, manda el id del video a `returnyoutubedislikeapi.com`. No manda un voto ni la cuenta.
+- Dislikes, con el contador encendido, manda el id del video a `returnyoutubedislikeapi.com`. No manda un voto ni la cuenta.
 
 ## Qué hace
 
-Protección viene encendida. Apagada, YouTube queda como está y los demás interruptores se conservan.
+La protección viene encendida. Apagada, YouTube queda como está y los demás interruptores se conservan.
 
-Anuncios, los dos encendidos al instalar: el del reproductor se silencia y se salta, y al terminar vuelven el volumen y la velocidad. Los de la página se ocultan.
+Anuncios: el del video se salta en cuanto empieza, y los de la página desaparecen, incluida la tarjeta de la derecha.
 
-Patrocinios usa los tiempos de [SponsorBlock](https://github.com/ajayyy/SponsorBlock). Al instalar solo salta el de pago. Intro, créditos, autopromo y el resto se eligen en el panel.
+Marcas usa los tiempos de [SponsorBlock](https://github.com/ajayyy/SponsorBlock). Al instalar solo salta la de pago. Intro, créditos, autopromo y el resto se eligen en el panel.
 
 Shorts: `/shorts/ID` pasa a `/watch?v=ID`. La pestaña se puede esconder. Las tarjetas del inicio vienen escondidas.
 
-Dislikes vuelve a mostrar el número en el video y en Shorts. La idea en Shorts es de [YouTube Shorts Dislike Returner](https://github.com/Kirakiller1547/Youtube-Shorts-Dislike-Returner-), de Kirakiller1547. El número lo publica [Return YouTube Dislike](https://returnyoutubedislike.com). El código es propio.
+Dislikes vuelve a mostrar el número. La idea en Shorts es de [YouTube Shorts Dislike Returner](https://github.com/Kirakiller1547/Youtube-Shorts-Dislike-Returner-), de Kirakiller1547. El número lo publica [Return YouTube Dislike](https://returnyoutubedislike.com). El código es propio.
 
-Si YouTube muestra el aviso de que va a bloquear el reproductor por usar un bloqueador, Plano lo quita y sigue el video.
+Guardar video pone un botón en la ficha del video. Antes de bajar, se elige la altura y el audio. Si YouTube separa las pistas, Plano las une en un MP4.
 
-Guardar video añade un botón en el reproductor y baja una copia del video a tu equipo, cuando YouTube entrega un archivo directo.
-
-Enfoque puede vaciar el inicio, quitar comentarios, chat y la columna derecha, y cortar la reproducción automática.
+Distracciones puede vaciar el inicio, quitar comentarios, chat y la columna derecha, y cortar la reproducción automática.
 
 ## Créditos y redes
 

@@ -1,46 +1,57 @@
 ---
 title: "Plano"
-summary: "Plano, the Manifest V3 extension for Chrome and Firefox. It removes ads, closes the playback block warning, skips sponsors, opens Shorts as videos, brings dislikes back, and can save the video."
+summary: "A Firefox extension that removes YouTube ads, sponsor reads, and Shorts. One panel, and the video can be saved."
 category: "software"
 tech: ["JavaScript", "Manifest V3", "HTML", "CSS"]
 status: "completed"
 featured: true
 order: 3
 repo: "https://github.com/notnomoro/plano"
-problem: "YouTube puts an ad in the player, a sponsor read inside the video, and Shorts on the home feed, and it hides the dislike count. The work needed one panel on Chromium and on Firefox, with no account."
+problem: "YouTube puts an ad in the player, a sponsor read inside the video, and Shorts on the home feed, and it hides the dislike count. The work needed one panel, with no account."
 stack: ["JavaScript", "Manifest V3", "HTML", "CSS", "storage.sync", "SponsorBlock", "Return YouTube Dislike"]
-execution: "Load the chrome/ folder in Chrome, Edge, Brave, or Opera, or firefox/manifest.json in Firefox 121+. Releases has a zip for each family. The panel reads and writes the youtubeClean object. The content script runs at document_start, only on youtube.com. The background script asks SponsorBlock for segments and, when the counter is on, Return YouTube Dislike for the count."
-architecture: "Two copies, chrome/ and firefox/, because the background entry is not declared the same way. Each has manifest.json, shared/defaults.js, background.js, popup/, content/content.js, and content/youtube.css. Permissions: storage, sponsor.ajay.app, and returnyoutubedislikeapi.com. Firefox uses the id plano-youtube@notnomoro.github.io and declares websiteActivity, because the video-id prefix and, with the counter on, the video id come from the tab you are watching."
-results: "Version 1.3.0, MIT license. The repository is notnomoro/plano. The same panel ships for Chrome and Firefox."
-date: 2026-12-06
+execution: "The panel has three modes. Recommended removes ads, skips the paid read, opens Shorts as a normal video, hides suggestions, and leaves save-video on. Focus clears what gets in the way while watching. Everything on turns the rest on. Firefox 121+ loads firefox/manifest.json. The id is plano-youtube@notnomoro.github.io."
+architecture: "The Firefox copy has manifest.json, shared/defaults.js, shared/mux.js, background.js, popup/, and content/. The content script runs at document_start, only on youtube.com, and removes ads from the player response before the video reads them. Settings live under the plano key. Save video asks for height and audio, then joins the two tracks into an MP4."
+results: "Version 1.3.5, MIT license. The repository is notnomoro/plano. Privacy is at notnomoro.github.io/plano/privacidad. The version is submitted to Firefox Add-ons and appears on the public listing when review finishes."
+date: 2026-12-07
+clips:
+  - src: /media/plano-panel.png
+    label: One panel
+  - src: /media/plano-anuncios.png
+    label: Ads
+  - src: /media/plano-marcas.png
+    label: In-video sponsors
+  - src: /media/plano-shorts.png
+    label: Shorts
+  - src: /media/plano-enfoque.png
+    label: Distractions
+  - src: /media/plano-guardar.png
+    label: Save the video
 ---
 
-The behavior is written in `docs/ajustes.md`, `docs/arquitectura.md`, `docs/instalacion.md`, and `docs/privacidad.md`. The repository is [notnomoro/plano](https://github.com/notnomoro/plano).
+The screens on this page are the extension panel. Each one opens the full file. The panel copy is in Spanish. Behavior is in the repository [notnomoro/plano](https://github.com/notnomoro/plano), and privacy is at [notnomoro.github.io/plano/privacidad](https://notnomoro.github.io/plano/privacidad).
 
 ## What it stores, and what leaves the machine
 
-No account and no analytics. The switches live under the `youtubeClean` key in the browser's synced extension storage. If the browser syncs extensions, that object travels with the browser account, not with a service from this project. It does not read history, cookies, or passwords. Nothing is injected outside `youtube.com`.
+No account and no analytics. The switches live under the `plano` key in the browser's synced extension storage. If the browser syncs extensions, that object travels with the browser account, not with a service from this project. It does not read history, cookies, or passwords. Nothing is injected outside `youtube.com`.
 
 Two requests, and both can be turned off:
 
 - Sponsors sends the first 4 characters of the SHA-256 of the video id to `sponsor.ajay.app`. It does not send the full id.
-- Dislikes, with **Show the count** on, sends the video id to `returnyoutubedislikeapi.com`. It does not send a vote or the account.
+- Dislikes, with the counter on, sends the video id to `returnyoutubedislikeapi.com`. It does not send a vote or the account.
 
 ## What it does
 
 Protection is on by default. Off, YouTube stays as it is and the other switches are kept.
 
-Ads, both on at install: a player ad is muted and skipped, then volume and speed come back. Page ads are hidden.
+Ads: a player ad is skipped as soon as it starts, and page ads disappear, including the card on the right.
 
 Sponsors uses timings from [SponsorBlock](https://github.com/ajayyy/SponsorBlock). At install it only skips the paid read. Intros, credits, self-promo, and the rest are chosen in the panel.
 
 Shorts: `/shorts/ID` becomes `/watch?v=ID`. The tab can be hidden. Cards on the home feed start hidden.
 
-Dislikes shows the count again on a normal video and on Shorts. The Shorts idea comes from [YouTube Shorts Dislike Returner](https://github.com/Kirakiller1547/Youtube-Shorts-Dislike-Returner-), by Kirakiller1547. The number is published by [Return YouTube Dislike](https://returnyoutubedislike.com). The code is its own.
+Dislikes shows the count again. The Shorts idea comes from [YouTube Shorts Dislike Returner](https://github.com/Kirakiller1547/Youtube-Shorts-Dislike-Returner-), by Kirakiller1547. The number is published by [Return YouTube Dislike](https://returnyoutubedislike.com). The code is its own.
 
-If YouTube warns that it will block the player because an ad blocker is on, Plano removes that warning and keeps the video playing.
-
-Save video adds a button on the player and stores a copy on your computer when YouTube provides a direct file.
+Save video adds a button on the video page. Height and audio are chosen first. When YouTube splits the tracks, Plano joins them into an MP4.
 
 Focus can clear the home feed, remove comments, chat, and the right column, and stop autoplay.
 

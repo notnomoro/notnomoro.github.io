@@ -16,6 +16,8 @@ const { project, locale } = Astro.props;
 const t = getTranslations(locale);
 const { Content } = await render(project);
 const backHref = getLocalizedPath(locale, "/#projects");
+const clips = project.data.clips ?? [];
+const [leadClip, ...restClips] = clips;
 ---
 
 <BaseLayout
@@ -38,9 +40,43 @@ const backHref = getLocalizedPath(locale, "/#projects");
     <h1 class="font-display mb-6 text-5xl uppercase leading-none md:text-7xl">
       {project.data.title}
     </h1>
-    <p class="mb-8 max-w-3xl font-serif text-xl leading-relaxed text-accent-yellow">
+    <p class="mb-10 max-w-3xl font-serif text-xl leading-relaxed text-accent-yellow">
       {project.data.summary}
     </p>
+
+    {
+      leadClip && (
+        <section class="mb-12">
+          <h2 class="mb-4 font-display text-2xl uppercase text-accent-yellow">
+            {t.caseStudy.gallery}
+          </h2>
+          <figure class="border border-grid bg-black">
+            <a href={leadClip.src} target="_blank" rel="noopener noreferrer">
+              <img src={leadClip.src} alt={leadClip.label} class="block w-full" />
+            </a>
+            <figcaption class="px-3 py-2 text-xs tracking-[0.14em] text-accent-yellow uppercase">
+              {leadClip.label}
+            </figcaption>
+          </figure>
+          {
+            restClips.length > 0 && (
+              <div class="mt-6 grid gap-6 md:grid-cols-2">
+                {restClips.map((clip) => (
+                  <figure class="border border-grid bg-black">
+                    <a href={clip.src} target="_blank" rel="noopener noreferrer">
+                      <img src={clip.src} alt={clip.label} class="block w-full" />
+                    </a>
+                    <figcaption class="px-3 py-2 text-xs tracking-[0.14em] text-accent-yellow uppercase">
+                      {clip.label}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )
+          }
+        </section>
+      )
+    }
 
     {
       project.data.poster && (
@@ -79,21 +115,6 @@ const backHref = getLocalizedPath(locale, "/#projects");
               {t.caseStudy.liveDemo}
             </a>
           )}
-        </div>
-      )
-    }
-
-    {
-      project.data.clips && project.data.clips.length > 0 && (
-        <div class="mb-12 grid gap-6 md:grid-cols-2">
-          {project.data.clips.map((clip) => (
-            <figure class="border border-grid bg-black">
-              <img src={clip.src} alt={clip.label} class="block w-full" />
-              <figcaption class="px-3 py-2 text-xs tracking-[0.14em] text-accent-yellow uppercase">
-                {clip.label}
-              </figcaption>
-            </figure>
-          ))}
         </div>
       )
     }
