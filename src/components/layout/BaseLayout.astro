@@ -11,12 +11,22 @@ interface Props {
   description?: string;
   currentPath?: string;
   alternates?: boolean;
+  noindex?: boolean;
+  ogType?: "website" | "article";
 }
 
-const { locale, currentPath = "/", title, description, alternates = true } = Astro.props;
+const {
+  locale,
+  currentPath = "/",
+  title,
+  description,
+  alternates = true,
+  noindex = false,
+  ogType = "website",
+} = Astro.props;
 const t = getTranslations(locale);
 const pageTitle = title ?? t.meta.title;
-const pageDescription = description ?? t.meta.description;
+const pageDescription = clipDescription(description ?? t.meta.description);
 const barePath = currentPath.replace(/^\/(es|en)(?=\/|$)/, "") || "/";
 const withSlash = (path: string) => (path === "/" || path.endsWith("/") ? path : `${path}/`);
 const canonicalPath = withSlash(getLocalizedPath(locale, barePath));
@@ -24,6 +34,66 @@ const canonicalUrl = new URL(canonicalPath, siteConfig.url).href;
 const esUrl = new URL(withSlash(getLocalizedPath("es", barePath)), siteConfig.url).href;
 const enUrl = new URL(withSlash(getLocalizedPath("en", barePath)), siteConfig.url).href;
 const imageUrl = new URL("/og-image.png", siteConfig.url).href;
+const personId = new URL("/#person", siteConfig.url).href;
+const websiteId = new URL("/#website", siteConfig.url).href;
+const showAlternates = alternates && !noindex;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: siteConfig.name,
+      alternateName: "notnomoro",
+      url: siteConfig.url,
+      image: imageUrl,
+      jobTitle: t.whoami.role,
+      description: t.meta.description,
+      email: siteConfig.email.replace("mailto:", ""),
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Instituto Tecnológico de La Paz",
+      },
+      knowsAbout: [
+        "Offensive security",
+        "Python",
+        "Browser extensions",
+        "Linux",
+      ],
+      sameAs: siteConfig.social.map((item) => item.href),
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: siteConfig.url,
+      name: siteConfig.name,
+      inLanguage: ["es", "en"],
+      publisher: { "@id": personId },
+    },
+    ...(ogType === "article"
+      ? [
+          {
+            "@type": "TechArticle",
+            headline: pageTitle,
+            description: pageDescription,
+            inLanguage: locale,
+            url: canonicalUrl,
+            image: imageUrl,
+            author: { "@id": personId },
+          },
+        ]
+      : []),
+  ],
+};
+
+const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
+function clipDescription(value: string) {
+  const trimmed = value.replace(/\s+/g, " ").trim();
+  if (trimmed.length <= 160) return trimmed;
+  return `${trimmed.slice(0, 157).replace(/\s+\S*$/, "")}…`;
+}
 ---
 
 <!doctype html>
@@ -31,40 +101,45 @@ const imageUrl = new URL("/og-image.png", siteConfig.url).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    <link rel="canonical" href={canonicalUrl} />
-    {alternates && <link rel="alternate" hreflang="es" href={esUrl} />}
-    {alternates && <link rel="alternate" hreflang="en" href={enUrl} />}
-    {alternates && <link rel="alternate" hreflang="x-default" href={esUrl} />}
+    <meta name="author" content={siteConfig.name} />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"}
+    />
+    <meta name="theme-color" content="#000000" />
     <meta name="generator" content={Astro.generator} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {showAlternates && <link rel="alternate" hreflang="es" href={esUrl} />}
+    {showAlternates && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {showAlternates && <link rel="alternate" hreflang="x-default" href={esUrl} />}
+    {siteConfig.social.map((item) => <link rel="me" href={item.href} />)}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content={ogType === "article" ? "article" : "website"} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:locale" content={locale === "es" ? "es_ES" : "en_US"} />
     <meta property="og:locale:alternate" content={locale === "es" ? "en_US" : "es_ES"} />
     <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={t.meta.ogImageAlt} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@500;700&display=swap"
       rel="stylesheet"
     />
-    <title>{pageTitle}</title>
-    <script is:inline type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      name: siteConfig.name,
-      url: siteConfig.url,
-      sameAs: siteConfig.social.map((item) => item.href),
-      jobTitle: t.whoami.role,
-      description: pageDescription,
-    })} />
+    <script is:inline type="application/ld+json" set:html={jsonLdHtml} />
   </head>
   <body>
     <Nav locale={locale} currentPath={currentPath} showLang={alternates} />

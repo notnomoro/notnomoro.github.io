@@ -12,7 +12,12 @@ const t = getTranslations(locale);
 const projects = sortByOrder(filterByLocale(await getCollection("projects"), locale));
 ---
 
-<BaseLayout locale={locale} title={t.meta.projectsTitle} currentPath="/projects">
+<BaseLayout
+  locale={locale}
+  title={t.meta.projectsTitle}
+  description={t.meta.projectsDescription}
+  currentPath="/projects"
+>
   <main class="min-h-screen bg-black px-[5vw] py-[120px] text-accent-yellow">
     <a
       href="/"

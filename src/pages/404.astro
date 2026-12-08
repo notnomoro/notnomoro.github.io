@@ -7,7 +7,7 @@ const locale = "es" as const;
 const t = getTranslations(locale);
 ---
 
-<BaseLayout locale={locale} title={t.meta.notFoundTitle}>
+<BaseLayout locale={locale} title={t.meta.notFoundTitle} noindex alternates={false}>
   <main class="flex min-h-screen flex-col justify-center px-[5vw]">
     <h1 class="font-display mb-6 text-6xl uppercase text-accent-red">404</h1>
     <p class="mb-4 font-mono text-[#888]">{t.notFound.error}</p>

@@ -4,6 +4,8 @@ export type SiteTranslations = {
   meta: {
     title: string;
     description: string;
+    projectsDescription: string;
+    ogImageAlt: string;
     projectsTitle: string;
     caseStudySuffix: string;
     notFoundTitle: string;
@@ -65,9 +67,12 @@ export type SiteTranslations = {
 
 export const es: SiteTranslations = {
   meta: {
-    title: "Ferrán Ortega",
+    title: "Ferrán Ortega | Ciberseguridad ofensiva",
     description:
       "Ferrán Ortega. Ciberseguridad ofensiva, phpwn (php2shell), Teams Scraper y Plano, la extensión para quitar anuncios de YouTube.",
+    projectsDescription:
+      "phpwn, Teams Scraper y Plano: las herramientas públicas de Ferrán Ortega.",
+    ogImageAlt: "Ferrán Ortega, ciberseguridad ofensiva",
     projectsTitle: "Proyectos | Ferrán Ortega",
     caseStudySuffix: "Estudio de caso",
     notFoundTitle: "404 | Comando no encontrado",
@@ -168,9 +173,12 @@ export const es: SiteTranslations = {
 
 export const en: SiteTranslations = {
   meta: {
-    title: "Ferrán Ortega",
+    title: "Ferrán Ortega | Offensive security",
     description:
       "Ferrán Ortega. Offensive security, phpwn (php2shell), Teams Scraper, and Plano, the extension that removes YouTube ads.",
+    projectsDescription:
+      "phpwn, Teams Scraper, and Plano: public tools by Ferrán Ortega.",
+    ogImageAlt: "Ferrán Ortega, offensive security",
     projectsTitle: "Projects | Ferrán Ortega",
     caseStudySuffix: "Case Study",
     notFoundTitle: "404 | Command Not Found",

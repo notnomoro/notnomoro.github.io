@@ -16,7 +16,7 @@ export default defineConfig({
       filter: (page) => !page.includes("/404"),
       i18n: {
         defaultLocale: "es",
-        locales: { es: "es", en: "en" },
+        locales: { es: "es-ES", en: "en-US" },
       },
     }),
   ],
