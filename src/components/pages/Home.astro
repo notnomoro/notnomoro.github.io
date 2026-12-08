@@ -3,6 +3,7 @@ import BaseLayout from "../layout/BaseLayout.astro";
 import LiveTerminal from "../terminal/LiveTerminal";
 import ProjectGrid from "../projects/ProjectGrid.astro";
 import Footer from "../layout/Footer.astro";
+import { DialLock, Fingerprint } from "../ascii/AsciiBits";
 import TerminalBox from "../terminal/TerminalBox.astro";
 import type { Locale } from "../../i18n/locales";
 import { getLocalizedPath } from "../../i18n/locales";
@@ -20,6 +21,7 @@ const blog = getLocalizedPath(locale, "/blog");
 ---
 
 <BaseLayout locale={locale} currentPath="/">
+  <!-- FERRAN{view_source_es_un_superpoder} trozo-1: p -->
   <section class="archive-hero">
     <span class="xhair tl" aria-hidden="true"></span>
     <span class="xhair tr" aria-hidden="true"></span>
@@ -37,7 +39,11 @@ const blog = getLocalizedPath(locale, "/blog");
           <span>Ferrán</span>
           <span>Ortega</span>
         </h1>
-        <img src="/marks/eyes-face.png" alt="" />
+        <img
+          src="/marks/eyes-face.png"
+          alt="RkVSUkFOe2VsX2FsdF90YW1iaWVuX2hhYmxhfQ== trozo-5: l"
+          title="FERRAN{la_imagen_tiene_memoria} trozo-8: _"
+        />
       </div>
 
       <div class="plate-term">
@@ -76,6 +82,9 @@ const blog = getLocalizedPath(locale, "/blog");
   </section>
 
   <section id="about" class="border-t border-grid bg-bg-dark px-[5vw] py-24">
+    <Fingerprint client:visible />
+    <DialLock client:visible />
+    <p class="micro">FRZVANP</p>
     <div class="grid grid-cols-3 gap-10 max-[900px]:grid-cols-1">
       <div class="font-serif text-2xl leading-relaxed text-accent-yellow">
         <p>{t.bio}</p>

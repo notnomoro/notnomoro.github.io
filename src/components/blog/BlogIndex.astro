@@ -3,6 +3,7 @@ import BaseLayout from "../layout/BaseLayout.astro";
 import BlogDesk from "./BlogDesk";
 import { getCollection } from "astro:content";
 import { filterByLocale } from "../../lib/content";
+import { catalogPosts, comparePostsDesc } from "../../lib/posts";
 import { getEntrySlug, getLocalizedPath, type Locale } from "../../i18n/locales";
 import { getTranslations } from "../../i18n/translations";
 
@@ -12,20 +13,26 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
-const posts = filterByLocale(await getCollection("posts"), locale)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .map((post) => ({
-    slug: getEntrySlug(post.id),
-    href: getLocalizedPath(locale, `/blog/${getEntrySlug(post.id)}`),
-    title: post.data.title,
-    summary: post.data.summary,
-    topic: post.data.topic,
-    techniques: post.data.techniques,
-    platform: post.data.platform,
-    level: post.data.level,
-    minutes: post.data.minutes,
-    date: post.data.date.toISOString().slice(0, 10),
-  }));
+const catalog = catalogPosts(filterByLocale(await getCollection("posts"), locale)).sort((a, b) =>
+  comparePostsDesc(a.post, b.post),
+);
+const newest = [...catalog].sort((a, b) => comparePostsDesc(a.post, b.post))[0];
+const posts = catalog.map((item) => ({
+  slug: getEntrySlug(item.post.id),
+  href: getLocalizedPath(locale, `/blog/${getEntrySlug(item.post.id)}`),
+  title: item.post.data.title,
+  summary: item.post.data.summary,
+  topic: item.post.data.topic,
+  techniques: item.post.data.techniques,
+  platform: item.post.data.platform,
+  level: item.post.data.level,
+  date: item.post.data.date.toISOString().slice(0, 10),
+  number: item.number,
+  reading: item.reading,
+  seriesIndex: item.seriesIndex,
+  seriesTotal: item.seriesTotal,
+}));
+const rssHref = locale === "es" ? "/rss.xml" : "/en/rss.xml";
 ---
 
 <BaseLayout
@@ -34,7 +41,14 @@ const posts = filterByLocale(await getCollection("posts"), locale)
   description={t.meta.blogDescription}
   currentPath="/blog"
 >
-  <main class="desk-page">
-    <BlogDesk client:load posts={posts} labels={t.blog} />
+  <main id="top" class="desk-page">
+    <BlogDesk
+      client:load
+      posts={posts}
+      labels={t.blog}
+      rssHref={rssHref}
+      updated={newest?.post.data.date.toISOString().slice(0, 10) ?? ""}
+      locale={locale}
+    />
   </main>
 </BaseLayout>

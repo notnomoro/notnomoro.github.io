@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layout/BaseLayout.astro";
+import ImmersionHub from "./ImmersionHub";
+import { getCollection } from "astro:content";
+import { filterByLocale } from "../../lib/content";
+import { catalogPosts } from "../../lib/posts";
+import { getEntrySlug, getLocalizedPath, type Locale } from "../../i18n/locales";
+
+interface Props {
+  locale: Locale;
+  page: string;
+  title: string;
+}
+
+const { locale, page, title } = Astro.props;
+const posts = catalogPosts(filterByLocale(await getCollection("posts"), locale)).map((item) => ({
+  slug: getEntrySlug(item.post.id),
+  title: item.post.data.title,
+  href: getLocalizedPath(locale, `/blog/${getEntrySlug(item.post.id)}`),
+  techniques: item.post.data.techniques,
+  series: item.post.data.series === "en-una-frase",
+}));
+---
+
+<BaseLayout locale={locale} title={`${title} | Ferrán Ortega`} currentPath={`/${page}`}>
+  <main class="desk-page">
+    <p class="micro">{title}</p>
+    <h1 class="font-display text-5xl uppercase">{title}</h1>
+    <ImmersionHub client:load page={page} locale={locale} posts={posts} />
+    <p class="desk-end"><a href={getLocalizedPath(locale, "/blog")}>{locale === "es" ? "Volver al blog" : "Back to the blog"}</a></p>
+  </main>
+</BaseLayout>

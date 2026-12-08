@@ -1,6 +1,7 @@
 ---
 import "../../styles/global.css";
 import Nav from "./Nav.astro";
+import GameLayer from "../game/GameLayer";
 import { siteConfig } from "../../data/site.config";
 import { getLocalizedPath, type Locale } from "../../i18n/locales";
 import { getTranslations } from "../../i18n/translations";
@@ -13,6 +14,7 @@ interface Props {
   alternates?: boolean;
   noindex?: boolean;
   ogType?: "website" | "article";
+  ogImage?: string;
 }
 
 const {
@@ -23,6 +25,7 @@ const {
   alternates = true,
   noindex = false,
   ogType = "website",
+  ogImage,
 } = Astro.props;
 const t = getTranslations(locale);
 const pageTitle = title ?? t.meta.title;
@@ -33,7 +36,8 @@ const canonicalPath = withSlash(getLocalizedPath(locale, barePath));
 const canonicalUrl = new URL(canonicalPath, siteConfig.url).href;
 const esUrl = new URL(withSlash(getLocalizedPath("es", barePath)), siteConfig.url).href;
 const enUrl = new URL(withSlash(getLocalizedPath("en", barePath)), siteConfig.url).href;
-const imageUrl = new URL("/og-image.png", siteConfig.url).href;
+const imageUrl = new URL(ogImage ?? "/og-image.png", siteConfig.url).href;
+const rssHref = new URL(locale === "es" ? "/rss.xml" : "/en/rss.xml", siteConfig.url).href;
 const personId = new URL("/#person", siteConfig.url).href;
 const websiteId = new URL("/#website", siteConfig.url).href;
 const showAlternates = alternates && !noindex;
@@ -114,6 +118,7 @@ function clipDescription(value: string) {
     {showAlternates && <link rel="alternate" hreflang="es" href={esUrl} />}
     {showAlternates && <link rel="alternate" hreflang="en" href={enUrl} />}
     {showAlternates && <link rel="alternate" hreflang="x-default" href={esUrl} />}
+    <link rel="alternate" type="application/rss+xml" title={t.meta.blogTitle} href={rssHref} />
     {siteConfig.social.map((item) => <link rel="me" href={item.href} />)}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
@@ -143,6 +148,7 @@ function clipDescription(value: string) {
   </head>
   <body>
     <Nav locale={locale} currentPath={currentPath} showLang={alternates} />
+    <GameLayer client:idle locale={locale} />
     <slot />
   </body>
 </html>

@@ -5,11 +5,13 @@ topic: privacy
 techniques: ["privacy"]
 platform: lab
 level: intro
-minutes: 3
+order: 3
 date: 2026-11-28
 ---
 
 Plano removes ads, hides Shorts, and has a focus mode. That fits in the browser. A switch does not need an account to be remembered, and a button does not need a server to decide if it is visible.
+
+<span class="sidenote">A remote counter does not improve the button. It makes it more talkative.</span>
 
 The switches live in extension storage. If the browser syncs extensions, that data travels with the browser account, not with a service of mine. A video's segments stay in memory while the tab is open. I do not write them to disk.
 

@@ -39,9 +39,8 @@ export type SiteTranslations = {
     random: string;
     empty: string;
     stamp: string;
-    minutes: string;
+    stampOn: string;
     prompt: string;
-    legend: string;
     copy: string;
     copied: string;
     related: string;
@@ -49,6 +48,26 @@ export type SiteTranslations = {
     prev: string;
     toc: string;
     results: string;
+    filters: string;
+    filesRead: string;
+    footerEnd: string;
+    footerUp: string;
+    footerUpdated: string;
+    rss: string;
+    signal: string;
+    seriesName: string;
+    cheats: string;
+    cheatTitle: string;
+    cheatItems: readonly { keys: string; text: string }[];
+    commands: {
+      help: string;
+      sudo: string;
+      exit: string;
+      crashed: string;
+      catMiss: string;
+      unknown: string;
+    };
+    whoami: string;
     topics: Record<"bug-bounty" | "pentest" | "hackthebox" | "privacy", string>;
     banks: Record<"topic" | "technique" | "platform" | "level", string>;
     techniques: Record<"xss" | "ssrf" | "idor" | "sqli" | "recon" | "auth" | "privesc" | "privacy", string>;
@@ -143,18 +162,44 @@ export const es: SiteTranslations = {
     back: "Volver al blog",
     clear: "Limpiar",
     random: "Al azar",
-    empty: "0 coincidencias",
-    stamp: "Leída",
-    minutes: "min",
+    empty: "0 resultados. Ni con OSINT.",
+    stamp: "Marcar",
+    stampOn: "Leída ✓",
     prompt: "notnomoro:~$",
-    legend: "/ buscar · j k mover · enter abrir · esc limpiar",
     copy: "Copiar enlace",
-    copied: "Copiado",
+    copied: "ENLACE COPIADO ✓",
     related: "Relacionadas",
     next: "Siguiente",
     prev: "Anterior",
     toc: "Índice",
     results: "notas",
+    filters: "Filtros",
+    filesRead: "expedientes leídos",
+    footerEnd: "FIN DE TRANSMISIÓN",
+    footerUp: "Volver arriba",
+    footerUpdated: "Actualizado",
+    rss: "RSS",
+    signal: "SEÑAL",
+    seriesName: "EN UNA FRASE",
+    cheats: "?",
+    cheatTitle: "Chuleta",
+    cheatItems: [
+      { keys: "/", text: "buscar" },
+      { keys: "j k", text: "mover la selección" },
+      { keys: "↑ ↓", text: "mover, solo con el foco en la lista" },
+      { keys: "enter", text: "abrir la nota" },
+      { keys: "esc", text: "cerrar la chuleta, o limpiar" },
+      { keys: "?", text: "esta chuleta" },
+    ],
+    commands: {
+      help: "help      lista de comandos\nls        lista de notas\ncat idor  abre la nota\nrandom    una no leída\nclear     limpia filtros\nwhoami    quién escribe",
+      sudo: "nice try",
+      exit: "no hay salida, solo writeups",
+      crashed: "señal perdida",
+      catMiss: "no hay nota para eso",
+      unknown: "no existe",
+    },
+    whoami: "Ciberseguridad ofensiva. Busco colaborar en proyectos nuevos.",
     topics: {
       "bug-bounty": "Bug bounty",
       pentest: "Pentest",
@@ -178,10 +223,10 @@ export const es: SiteTranslations = {
       privacy: "Privacidad",
     },
     platforms: {
-      htb: "Hack The Box",
+      htb: "Máquina HTB",
       tryhackme: "TryHackMe",
       portswigger: "PortSwigger",
-      bounty: "Bug bounty",
+      bounty: "Programa",
       lab: "Laboratorio",
     },
     levels: {
@@ -317,18 +362,44 @@ export const en: SiteTranslations = {
     back: "Back to the blog",
     clear: "Clear",
     random: "Random",
-    empty: "0 matches",
-    stamp: "Read",
-    minutes: "min",
+    empty: "0 results. Not even with OSINT.",
+    stamp: "Mark",
+    stampOn: "Read ✓",
     prompt: "notnomoro:~$",
-    legend: "/ search · j k move · enter open · esc clear",
     copy: "Copy link",
-    copied: "Copied",
+    copied: "LINK COPIED ✓",
     related: "Related",
     next: "Next",
     prev: "Previous",
     toc: "Index",
     results: "notes",
+    filters: "Filters",
+    filesRead: "files read",
+    footerEnd: "END OF TRANSMISSION",
+    footerUp: "Back to top",
+    footerUpdated: "Updated",
+    rss: "RSS",
+    signal: "SIGNAL",
+    seriesName: "IN ONE SENTENCE",
+    cheats: "?",
+    cheatTitle: "Cheat sheet",
+    cheatItems: [
+      { keys: "/", text: "search" },
+      { keys: "j k", text: "move the selection" },
+      { keys: "↑ ↓", text: "move, only while focus is in the list" },
+      { keys: "enter", text: "open the note" },
+      { keys: "esc", text: "close the sheet, or clear" },
+      { keys: "?", text: "this sheet" },
+    ],
+    commands: {
+      help: "help      list commands\nls        list notes\ncat idor  open the note\nrandom    an unread one\nclear     clear filters\nwhoami    who writes",
+      sudo: "nice try",
+      exit: "there is no exit, only writeups",
+      crashed: "signal lost",
+      catMiss: "no note for that",
+      unknown: "not found",
+    },
+    whoami: "Offensive security. Looking to collaborate on new projects.",
     topics: {
       "bug-bounty": "Bug bounty",
       pentest: "Pentest",
@@ -352,10 +423,10 @@ export const en: SiteTranslations = {
       privacy: "Privacy",
     },
     platforms: {
-      htb: "Hack The Box",
+      htb: "HTB machine",
       tryhackme: "TryHackMe",
       portswigger: "PortSwigger",
-      bounty: "Bug bounty",
+      bounty: "Program",
       lab: "Lab",
     },
     levels: {

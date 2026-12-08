@@ -2,6 +2,7 @@
 import type { Locale } from "../../i18n/locales";
 import { getLocalizedPath, switchLocalePath } from "../../i18n/locales";
 import { getTranslations } from "../../i18n/translations";
+import NavXp from "../game/NavXp";
 
 interface Props {
   locale: Locale;
@@ -27,6 +28,7 @@ const langLabel = t.nav.langSwitch;
 ---
 
 <nav class="site-nav" aria-label={t.jump.label}>
+  <NavXp client:idle locale={locale} />
   {
     links.map((link) => (
       <a class="hit" href={link.href}>

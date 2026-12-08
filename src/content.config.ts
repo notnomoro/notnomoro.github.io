@@ -36,7 +36,8 @@ const posts = defineCollection({
     ),
     platform: z.enum(["htb", "tryhackme", "portswigger", "bounty", "lab"]),
     level: z.enum(["intro", "medio"]),
-    minutes: z.number(),
+    order: z.number(),
+    series: z.enum(["en-una-frase"]).optional(),
     date: z.coerce.date(),
   }),
 });

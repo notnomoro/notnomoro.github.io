@@ -5,11 +5,13 @@ topic: pentest
 techniques: ["auth"]
 platform: lab
 level: intro
-minutes: 3
+order: 4
 date: 2026-12-02
 ---
 
 phpwn is written for a red team with a closed scope, for a blue team studying the same class of bug in a lab, and for a classroom. If the target does not meet the vulnerable condition, it stops. It does not continue "to see what else is there".
+
+<span class="sidenote">I write the list before I turn anything on. After that it is too late to negotiate.</span>
 
 That stop is not a script detail. It is the rule. A scope is a list of what is in and what is out: hosts, hours, data that is not touched, and the action that stays forbidden even if it looks small. Credential stuffing, databases, and configuration changes are on the forbidden side of that project.
 

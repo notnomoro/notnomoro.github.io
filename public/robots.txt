@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /archivo-muerto/
 
 Sitemap: https://notnomoro.github.io/sitemap-index.xml

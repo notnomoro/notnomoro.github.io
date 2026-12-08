@@ -1,7 +1,10 @@
 ---
 import BaseLayout from "../layout/BaseLayout.astro";
+import PostPlay from "./PostPlay";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { filterByLocale } from "../../lib/content";
+import { glossary } from "../../lib/glossary";
+import { catalogPosts } from "../../lib/posts";
 import { getEntrySlug, getLocalizedPath, type Locale } from "../../i18n/locales";
 import { getTranslations } from "../../i18n/translations";
 
@@ -14,18 +17,28 @@ interface Props {
 const { locale, post, slug } = Astro.props;
 const t = getTranslations(locale);
 const { Content } = await render(post);
-const posts = filterByLocale(await getCollection("posts"), locale).sort(
-  (a, b) => a.data.date.getTime() - b.data.date.getTime(),
-);
-const index = posts.findIndex((item) => getEntrySlug(item.id) === slug);
-const prev = index > 0 ? posts[index - 1] : undefined;
-const next = index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined;
-const related = posts
-  .filter((item) => item.id !== post.id && item.data.techniques.some((tech) => post.data.techniques.includes(tech)))
+const catalog = catalogPosts(filterByLocale(await getCollection("posts"), locale));
+const index = catalog.findIndex((item) => getEntrySlug(item.post.id) === slug);
+const current = catalog[index];
+const prev = index > 0 ? catalog[index - 1] : undefined;
+const next = index >= 0 && index < catalog.length - 1 ? catalog[index + 1] : undefined;
+const seriesMates = catalog.filter((item) => item.post.data.series === "en-una-frase");
+const related = catalog
+  .filter(
+    (item) =>
+      item.post.id !== post.id &&
+      item.post.data.techniques.some((tech) => post.data.techniques.includes(tech)),
+  )
   .slice(0, 3);
 const blogHref = getLocalizedPath(locale, "/blog");
 const date = post.data.date.toISOString().slice(0, 10);
 const hrefFor = (id: string) => getLocalizedPath(locale, `/blog/${getEntrySlug(id)}`);
+const number = String(current?.number ?? 0).padStart(2, "0");
+const seriesIndex = String(current?.seriesIndex ?? 0).padStart(2, "0");
+const seriesTotal = String(current?.seriesTotal ?? 0).padStart(2, "0");
+const updated = catalog[catalog.length - 1]?.post.data.date.toISOString().slice(0, 10) ?? date;
+const rssHref = locale === "es" ? "/rss.xml" : "/en/rss.xml";
+const gloss = glossary[locale];
 ---
 
 <BaseLayout
@@ -33,28 +46,53 @@ const hrefFor = (id: string) => getLocalizedPath(locale, `/blog/${getEntrySlug(i
   title={`${post.data.title} | Ferrán Ortega`}
   description={post.data.summary}
   ogType="article"
+  ogImage={`/og/${locale}/${slug}.png`}
   currentPath={`/blog/${slug}`}
 >
   <div class="read-bar" aria-hidden="true"></div>
-  <main class="desk-page">
+  <main id="top" class="desk-page">
     <div class="instrument note-frame">
       <span class="instrument-stripe" aria-hidden="true"></span>
       <p class="note-status">
         <span class="rec" aria-hidden="true"></span>
-        <span>CH-01</span>
+        <span>#{number}</span>
         <strong>{post.data.title}</strong>
         <span>{t.blog.topics[post.data.topic]}</span>
         <span>{date}</span>
-        <span>{post.data.minutes} {t.blog.minutes}</span>
+        <span>{current?.reading}</span>
+        <span id="signal">{t.blog.signal} 0%</span>
       </p>
       <div class="post-layout">
         <aside class="post-toc" id="toc">
           <p class="micro">{t.blog.toc}</p>
         </aside>
         <div>
+          {
+            current && current.seriesIndex > 0 && (
+              <p class="series-row">
+                <span>
+                  {t.blog.seriesName} · {seriesIndex}/{seriesTotal}
+                </span>
+                <span class="series-dots">
+                  {seriesMates.map((mate) =>
+                    mate.post.id === post.id ? (
+                      <span class="is-on" aria-current="page">
+                        ●
+                      </span>
+                    ) : (
+                      <a href={hrefFor(mate.post.id)} aria-label={mate.post.data.title}>
+                        ○
+                      </a>
+                    ),
+                  )}
+                </span>
+              </p>
+            )
+          }
           <h1 class="font-display mb-4 max-w-4xl text-5xl uppercase leading-none md:text-7xl">
             {post.data.title}
           </h1>
+          <PostPlay client:load slug={slug} title={post.data.title} locale={locale} estimate={current?.reading ?? ""} />
           <p class="note-lead mb-8 max-w-3xl text-xl leading-relaxed text-accent-yellow">{post.data.summary}</p>
           <article class="case-copy note-body max-w-3xl text-sm leading-7 text-[#d7efe4]">
             <Content />
@@ -72,20 +110,29 @@ const hrefFor = (id: string) => getLocalizedPath(locale, `/blog/${getEntrySlug(i
         <button type="button" class="hit" id="copy-link" data-label={t.blog.copy} data-copied={t.blog.copied}>
           {t.blog.copy}
         </button>
-        {prev && <a class="hit" href={hrefFor(prev.id)}>{t.blog.prev}</a>}
-        {next && <a class="hit" href={hrefFor(next.id)}>{t.blog.next}</a>}
+        {prev && <a class="hit" href={hrefFor(prev.post.id)}>← {prev.post.data.title}</a>}
+        {next && <a class="hit" href={hrefFor(next.post.id)}>{next.post.data.title} →</a>}
         <a class="hit" href={blogHref}>{t.blog.back}</a>
         {
           related.map((item) => (
-            <a class="hit" href={hrefFor(item.id)}>
-              {item.data.title}
+            <a class="hit" href={hrefFor(item.post.id)}>
+              {item.post.data.title}
             </a>
           ))
         }
       </div>
+      <footer class="desk-end">
+        <p>— {t.blog.footerEnd} —</p>
+        <p>
+          <a href={rssHref}>{t.blog.rss}</a>
+          <a href="#top">{t.blog.footerUp}</a>
+          <span>{t.blog.footerUpdated} {updated}</span>
+          <span class="ghost-text">FERRAN&#123;seleccionar_es_mirar&#125; trozo-6: l</span>
+        </p>
+      </footer>
     </div>
   </main>
-  <script>
+  <script is:inline define:vars={{ gloss, signalLabel: t.blog.signal }}>
     const copy = document.querySelector("#copy-link");
     const label = copy?.getAttribute("data-label") ?? "";
     copy?.addEventListener("click", async () => {
@@ -94,7 +141,7 @@ const hrefFor = (id: string) => getLocalizedPath(locale, `/blog/${getEntrySlug(i
       copy.textContent = copy.getAttribute("data-copied");
       window.setTimeout(() => {
         copy.textContent = label;
-      }, 1200);
+      }, 1500);
     });
 
     const article = document.querySelector(".note-body");
@@ -108,14 +155,65 @@ const hrefFor = (id: string) => getLocalizedPath(locale, `/blog/${getEntrySlug(i
       toc?.append(link);
     });
 
+    if (article) {
+      const terms = [...gloss].sort((a, b) => b.term.length - a.term.length);
+      const used = new Set();
+      const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          if (!parent || parent.closest("code, pre, a, button, .sidenote, .gloss")) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      });
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      for (const term of terms) {
+        const escaped = term.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp(`(?<![\\p{L}\\p{N}])(${escaped})(?![\\p{L}\\p{N}])`, "iu");
+        for (const node of textNodes) {
+          if (used.has(term.term) || !node.parentElement) continue;
+          const value = node.nodeValue || "";
+          const match = re.exec(value);
+          if (!match || match.index === undefined) continue;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "gloss";
+          button.append(match[1]);
+          const tip = document.createElement("span");
+          tip.className = "gloss-tip";
+          tip.setAttribute("role", "tooltip");
+          tip.textContent = term.def;
+          button.append(tip);
+          const fragment = document.createDocumentFragment();
+          if (match.index > 0) fragment.append(value.slice(0, match.index));
+          fragment.append(button);
+          if (match.index + match[1].length < value.length) fragment.append(value.slice(match.index + match[1].length));
+          node.parentElement.replaceChild(fragment, node);
+          used.add(term.term);
+          break;
+        }
+      }
+
+      article.querySelectorAll(".sidenote").forEach((note) => {
+        const clone = note.cloneNode(true);
+        clone.classList.add("sidenote-toc");
+        toc?.append(clone);
+      });
+    }
+
     const bar = document.querySelector(".read-bar");
+    const signal = document.querySelector("#signal");
     const links = [...(toc?.querySelectorAll("a") ?? [])];
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const paint = () => {
       const root = document.documentElement;
       const max = root.scrollHeight - root.clientHeight;
       const progress = max > 0 ? root.scrollTop / max : 0;
       if (bar instanceof HTMLElement) bar.style.transform = `scaleX(${progress})`;
+      const cells = "▂▃▅▆▇";
+      const count = Math.max(1, Math.round(progress * 5));
+      if (signal) signal.textContent = `${signalLabel} ${cells.slice(0, count)} ${Math.round(progress * 100)}%`;
       if (!heads.length) return;
       let current = 0;
       heads.forEach((head, index) => {
@@ -124,6 +222,6 @@ const hrefFor = (id: string) => getLocalizedPath(locale, `/blog/${getEntrySlug(i
       links.forEach((link, index) => link.classList.toggle("is-on", index === current));
     };
     paint();
-    if (!reduced) document.addEventListener("scroll", paint, { passive: true });
+    window.addEventListener("scroll", paint, { passive: true });
   </script>
 </BaseLayout>
