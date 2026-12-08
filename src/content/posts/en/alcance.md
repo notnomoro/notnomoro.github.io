@@ -2,6 +2,10 @@
 title: "Stopping is part of the work"
 summary: "If the target does not meet the scope condition, the test stops."
 topic: pentest
+techniques: ["auth"]
+platform: lab
+level: intro
+minutes: 3
 date: 2026-12-02
 ---
 

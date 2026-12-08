@@ -2,6 +2,10 @@
 title: "Parar es parte del trabajo"
 summary: "Si el objetivo no cumple la condición del alcance, la prueba se detiene."
 topic: pentest
+techniques: ["auth"]
+platform: lab
+level: intro
+minutes: 3
 date: 2026-12-02
 ---
 

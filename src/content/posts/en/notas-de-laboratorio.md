@@ -2,6 +2,10 @@
 title: "How I file a lab"
 summary: "What I write down after a Hack The Box machine, and what never leaves that note."
 topic: hackthebox
+techniques: ["recon"]
+platform: htb
+level: intro
+minutes: 3
 date: 2026-11-12
 ---
 

@@ -2,6 +2,10 @@
 title: "El navegador no es un cuaderno"
 summary: "Por qué una extensión para YouTube no necesita cuenta, servidor ni analítica."
 topic: privacy
+techniques: ["privacy"]
+platform: lab
+level: intro
+minutes: 3
 date: 2026-11-28
 ---
 

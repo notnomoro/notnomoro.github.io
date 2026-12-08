@@ -2,6 +2,10 @@
 title: "The browser is not a notebook"
 summary: "Why a YouTube extension needs no account, no server, and no analytics."
 topic: privacy
+techniques: ["privacy"]
+platform: lab
+level: intro
+minutes: 3
 date: 2026-11-28
 ---
 

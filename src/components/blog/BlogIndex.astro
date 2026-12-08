@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layout/BaseLayout.astro";
+import BlogDesk from "./BlogDesk";
 import { getCollection } from "astro:content";
 import { filterByLocale } from "../../lib/content";
 import { getEntrySlug, getLocalizedPath, type Locale } from "../../i18n/locales";
@@ -11,11 +12,20 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
-const posts = filterByLocale(await getCollection("posts"), locale).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
-const topics = ["bug-bounty", "pentest", "hackthebox", "privacy"] as const;
-const home = getLocalizedPath(locale, "/");
+const posts = filterByLocale(await getCollection("posts"), locale)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .map((post) => ({
+    slug: getEntrySlug(post.id),
+    href: getLocalizedPath(locale, `/blog/${getEntrySlug(post.id)}`),
+    title: post.data.title,
+    summary: post.data.summary,
+    topic: post.data.topic,
+    techniques: post.data.techniques,
+    platform: post.data.platform,
+    level: post.data.level,
+    minutes: post.data.minutes,
+    date: post.data.date.toISOString().slice(0, 10),
+  }));
 ---
 
 <BaseLayout
@@ -24,56 +34,7 @@ const home = getLocalizedPath(locale, "/");
   description={t.meta.blogDescription}
   currentPath="/blog"
 >
-  <main class="min-h-screen bg-black px-[5vw] pb-24 pt-28 text-accent-yellow">
-    <a class="hit mb-8" href={home}>{t.nav.home}</a>
-    <p class="micro mb-3">{t.blog.kicker}</p>
-    <h1 class="font-display mb-4 text-5xl uppercase leading-none md:text-7xl">Blog</h1>
-    <p class="mb-8 max-w-2xl text-sm leading-relaxed">{t.blog.intro}</p>
-
-    <div class="mb-10 flex flex-wrap gap-3" data-filters>
-      <button type="button" class="hit hit-fill" data-topic="all">{t.blog.all}</button>
-      {
-        topics.map((topic) => (
-          <button type="button" class="hit" data-topic={topic}>
-            {t.blog.topics[topic]}
-          </button>
-        ))
-      }
-    </div>
-
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-      {
-        posts.map((post) => {
-          const slug = getEntrySlug(post.id);
-          const href = getLocalizedPath(locale, `/blog/${slug}`);
-          const date = post.data.date.toISOString().slice(0, 10);
-          return (
-            <a class="project-card group block border border-accent-yellow bg-black p-8 text-accent-yellow no-underline transition duration-200 hover:-translate-y-1 hover:border-accent-red hover:bg-accent-yellow hover:text-black" href={href} data-post={post.data.topic}>
-              <p class="mb-3 text-xs tracking-[0.16em] uppercase">
-                {t.blog.topics[post.data.topic]} · {date}
-              </p>
-              <h2 class="font-display mb-4 text-3xl uppercase">{post.data.title}</h2>
-              <p class="mb-6 text-sm leading-normal">{post.data.summary}</p>
-              <span class="inline-block border border-current px-3 py-2 text-xs tracking-[0.14em] uppercase">{t.blog.read}</span>
-            </a>
-          );
-        })
-      }
-    </div>
+  <main class="desk-page">
+    <BlogDesk client:load posts={posts} labels={t.blog} />
   </main>
-  <script>
-    const bar = document.querySelector("[data-filters]");
-    bar?.addEventListener("click", (event) => {
-      const button = (event.target as Element | null)?.closest("button[data-topic]");
-      if (!button || !bar.contains(button)) return;
-      const topic = button.getAttribute("data-topic");
-      bar.querySelectorAll("button[data-topic]").forEach((item) => {
-        item.classList.toggle("hit-fill", item === button);
-      });
-      document.querySelectorAll("[data-post]").forEach((post) => {
-        const match = topic === "all" || post.getAttribute("data-post") === topic;
-        post.toggleAttribute("hidden", !match);
-      });
-    });
-  </script>
 </BaseLayout>

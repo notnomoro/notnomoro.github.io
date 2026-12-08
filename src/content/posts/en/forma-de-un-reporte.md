@@ -2,6 +2,10 @@
 title: "The shape of a report"
 summary: "What a bug bounty program needs to read before anyone talks about impact."
 topic: bug-bounty
+techniques: ["recon"]
+platform: bounty
+level: intro
+minutes: 4
 date: 2026-11-20
 ---
 

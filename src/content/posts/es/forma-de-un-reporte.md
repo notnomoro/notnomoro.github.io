@@ -2,6 +2,10 @@
 title: "La forma de un reporte"
 summary: "Lo que un programa de bug bounty necesita leer antes de hablar de impacto."
 topic: bug-bounty
+techniques: ["recon"]
+platform: bounty
+level: intro
+minutes: 4
 date: 2026-11-20
 ---
 

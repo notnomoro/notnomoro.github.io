@@ -31,6 +31,12 @@ const posts = defineCollection({
     title: z.string(),
     summary: z.string(),
     topic: z.enum(["bug-bounty", "pentest", "hackthebox", "privacy"]),
+    techniques: z.array(
+      z.enum(["xss", "ssrf", "idor", "sqli", "recon", "auth", "privesc", "privacy"]),
+    ),
+    platform: z.enum(["htb", "tryhackme", "portswigger", "bounty", "lab"]),
+    level: z.enum(["intro", "medio"]),
+    minutes: z.number(),
     date: z.coerce.date(),
   }),
 });

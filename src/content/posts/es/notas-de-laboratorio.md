@@ -2,6 +2,10 @@
 title: "Cómo archivo un laboratorio"
 summary: "Qué anoto al cerrar una máquina de Hack The Box, y qué no sale de esa nota."
 topic: hackthebox
+techniques: ["recon"]
+platform: htb
+level: intro
+minutes: 3
 date: 2026-11-12
 ---
 

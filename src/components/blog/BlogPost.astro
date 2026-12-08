@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layout/BaseLayout.astro";
-import { render, type CollectionEntry } from "astro:content";
-import { getLocalizedPath, type Locale } from "../../i18n/locales";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { filterByLocale } from "../../lib/content";
+import { getEntrySlug, getLocalizedPath, type Locale } from "../../i18n/locales";
 import { getTranslations } from "../../i18n/translations";
 
 interface Props {
@@ -13,8 +14,18 @@ interface Props {
 const { locale, post, slug } = Astro.props;
 const t = getTranslations(locale);
 const { Content } = await render(post);
+const posts = filterByLocale(await getCollection("posts"), locale).sort(
+  (a, b) => a.data.date.getTime() - b.data.date.getTime(),
+);
+const index = posts.findIndex((item) => getEntrySlug(item.id) === slug);
+const prev = index > 0 ? posts[index - 1] : undefined;
+const next = index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined;
+const related = posts
+  .filter((item) => item.id !== post.id && item.data.techniques.some((tech) => post.data.techniques.includes(tech)))
+  .slice(0, 3);
 const blogHref = getLocalizedPath(locale, "/blog");
 const date = post.data.date.toISOString().slice(0, 10);
+const hrefFor = (id: string) => getLocalizedPath(locale, `/blog/${getEntrySlug(id)}`);
 ---
 
 <BaseLayout
@@ -24,18 +35,95 @@ const date = post.data.date.toISOString().slice(0, 10);
   ogType="article"
   currentPath={`/blog/${slug}`}
 >
+  <div class="read-bar" aria-hidden="true"></div>
   <main class="min-h-screen bg-bg-dark px-[5vw] py-[120px] text-text-light">
     <a class="hit mb-8" href={blogHref}>{t.blog.back}</a>
-    <p class="mb-3 text-xs tracking-[0.16em] text-accent-red uppercase">
-      {t.blog.topics[post.data.topic]} · {date}
-    </p>
-    <h1 class="font-display mb-6 max-w-4xl text-5xl uppercase leading-none md:text-7xl">
-      {post.data.title}
-    </h1>
-    <p class="mb-10 max-w-3xl text-xl leading-relaxed text-accent-yellow">{post.data.summary}</p>
-    <article class="case-copy max-w-3xl text-sm leading-7 text-[#d7efe4]">
-      <Content />
-    </article>
-    <a class="hit mt-12" href={blogHref}>{t.blog.back}</a>
+    <div class="post-layout">
+      <aside class="post-toc" id="toc">
+        <p class="micro">{t.blog.toc}</p>
+      </aside>
+      <div>
+        <p class="mb-3 text-xs tracking-[0.16em] text-accent-red uppercase">
+          {t.blog.topics[post.data.topic]} · {date} · {post.data.minutes} {t.blog.minutes}
+        </p>
+        <h1 class="font-display mb-6 max-w-4xl text-5xl uppercase leading-none md:text-7xl">
+          {post.data.title}
+        </h1>
+        <p class="mb-6 max-w-3xl text-xl leading-relaxed text-accent-yellow">{post.data.summary}</p>
+        <div class="post-actions">
+          {
+            post.data.techniques.map((tech) => (
+              <a class="hit" href={`${blogHref}?tech=${tech}`}>
+                {t.blog.techniques[tech]}
+              </a>
+            ))
+          }
+          <button type="button" class="hit" id="copy-link" data-label={t.blog.copy} data-copied={t.blog.copied}>
+            {t.blog.copy}
+          </button>
+        </div>
+        <article class="case-copy note-body max-w-3xl text-sm leading-7 text-[#d7efe4]">
+          <Content />
+        </article>
+        <div class="post-actions">
+          {prev && <a class="hit" href={hrefFor(prev.id)}>{t.blog.prev}</a>}
+          {next && <a class="hit" href={hrefFor(next.id)}>{t.blog.next}</a>}
+          <a class="hit" href={blogHref}>{t.blog.back}</a>
+        </div>
+        {
+          related.length > 0 && (
+            <section class="related">
+              <p class="micro w-full">{t.blog.related}</p>
+              {related.map((item) => (
+                <a class="hit" href={hrefFor(item.id)}>
+                  {item.data.title}
+                </a>
+              ))}
+            </section>
+          )
+        }
+      </div>
+    </div>
   </main>
+  <script>
+    const copy = document.querySelector("#copy-link");
+    const label = copy?.getAttribute("data-label") ?? "";
+    copy?.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(window.location.href);
+      if (!copy) return;
+      copy.textContent = copy.getAttribute("data-copied");
+      window.setTimeout(() => {
+        copy.textContent = label;
+      }, 1200);
+    });
+
+    const article = document.querySelector(".note-body");
+    const toc = document.querySelector("#toc");
+    const heads = [...(article?.querySelectorAll("h2") ?? [])];
+    heads.forEach((head, index) => {
+      head.id = head.id || `parte-${index + 1}`;
+      const link = document.createElement("a");
+      link.href = `#${head.id}`;
+      link.textContent = head.textContent;
+      toc?.append(link);
+    });
+
+    const bar = document.querySelector(".read-bar");
+    const links = [...(toc?.querySelectorAll("a") ?? [])];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const paint = () => {
+      const root = document.documentElement;
+      const max = root.scrollHeight - root.clientHeight;
+      const progress = max > 0 ? root.scrollTop / max : 0;
+      if (bar instanceof HTMLElement) bar.style.transform = `scaleX(${progress})`;
+      if (!heads.length) return;
+      let current = 0;
+      heads.forEach((head, index) => {
+        if (head.getBoundingClientRect().top < 140) current = index;
+      });
+      links.forEach((link, index) => link.classList.toggle("is-on", index === current));
+    };
+    paint();
+    if (!reduced) document.addEventListener("scroll", paint, { passive: true });
+  </script>
 </BaseLayout>

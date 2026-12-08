@@ -35,7 +35,25 @@ export type SiteTranslations = {
     all: string;
     read: string;
     back: string;
+    clear: string;
+    random: string;
+    empty: string;
+    stamp: string;
+    minutes: string;
+    prompt: string;
+    legend: string;
+    copy: string;
+    copied: string;
+    related: string;
+    next: string;
+    prev: string;
+    toc: string;
+    results: string;
     topics: Record<"bug-bounty" | "pentest" | "hackthebox" | "privacy", string>;
+    banks: Record<"topic" | "technique" | "platform" | "level", string>;
+    techniques: Record<"xss" | "ssrf" | "idor" | "sqli" | "recon" | "auth" | "privesc" | "privacy", string>;
+    platforms: Record<"htb" | "tryhackme" | "portswigger" | "bounty" | "lab", string>;
+    levels: Record<"intro" | "medio", string>;
   };
   sections: {
     systems: { title: string; intro: string };
@@ -123,11 +141,52 @@ export const es: SiteTranslations = {
     all: "Todo",
     read: "Leer",
     back: "Volver al blog",
+    clear: "Limpiar",
+    random: "Al azar",
+    empty: "0 coincidencias",
+    stamp: "Leída",
+    minutes: "min",
+    prompt: "notnomoro:~$",
+    legend: "/ buscar · j k mover · enter abrir · esc limpiar",
+    copy: "Copiar enlace",
+    copied: "Copiado",
+    related: "Relacionadas",
+    next: "Siguiente",
+    prev: "Anterior",
+    toc: "Índice",
+    results: "notas",
     topics: {
       "bug-bounty": "Bug bounty",
       pentest: "Pentest",
       hackthebox: "Hack The Box",
       privacy: "Privacidad",
+    },
+    banks: {
+      topic: "Tema",
+      technique: "Técnica",
+      platform: "Plataforma",
+      level: "Nivel",
+    },
+    techniques: {
+      xss: "XSS",
+      ssrf: "SSRF",
+      idor: "IDOR",
+      sqli: "SQLi",
+      recon: "Recon",
+      auth: "Auth",
+      privesc: "Privilegio",
+      privacy: "Privacidad",
+    },
+    platforms: {
+      htb: "Hack The Box",
+      tryhackme: "TryHackMe",
+      portswigger: "PortSwigger",
+      bounty: "Bug bounty",
+      lab: "Laboratorio",
+    },
+    levels: {
+      intro: "Intro",
+      medio: "Medio",
     },
   },
   sections: {
@@ -256,11 +315,52 @@ export const en: SiteTranslations = {
     all: "All",
     read: "Read",
     back: "Back to the blog",
+    clear: "Clear",
+    random: "Random",
+    empty: "0 matches",
+    stamp: "Read",
+    minutes: "min",
+    prompt: "notnomoro:~$",
+    legend: "/ search · j k move · enter open · esc clear",
+    copy: "Copy link",
+    copied: "Copied",
+    related: "Related",
+    next: "Next",
+    prev: "Previous",
+    toc: "Index",
+    results: "notes",
     topics: {
       "bug-bounty": "Bug bounty",
       pentest: "Pentest",
       hackthebox: "Hack The Box",
       privacy: "Privacy",
+    },
+    banks: {
+      topic: "Topic",
+      technique: "Technique",
+      platform: "Platform",
+      level: "Level",
+    },
+    techniques: {
+      xss: "XSS",
+      ssrf: "SSRF",
+      idor: "IDOR",
+      sqli: "SQLi",
+      recon: "Recon",
+      auth: "Auth",
+      privesc: "Privilege",
+      privacy: "Privacy",
+    },
+    platforms: {
+      htb: "Hack The Box",
+      tryhackme: "TryHackMe",
+      portswigger: "PortSwigger",
+      bounty: "Bug bounty",
+      lab: "Lab",
+    },
+    levels: {
+      intro: "Intro",
+      medio: "Medium",
     },
   },
   sections: {
