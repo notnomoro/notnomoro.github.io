@@ -66,7 +66,7 @@ export const es: SiteTranslations = {
   meta: {
     title: "Ferrán Ortega",
     description:
-      "Ciberseguridad ofensiva. phpwn (php2shell), Teams Scraper y Plano.",
+      "Ferrán Ortega. Ciberseguridad ofensiva, phpwn (php2shell), Teams Scraper y Plano, la extensión para quitar anuncios de YouTube.",
     projectsTitle: "Proyectos | Ferrán Ortega",
     caseStudySuffix: "Estudio de caso",
     notFoundTitle: "404 | Comando no encontrado",
@@ -168,7 +168,7 @@ export const en: SiteTranslations = {
   meta: {
     title: "Ferrán Ortega",
     description:
-      "Offensive security. phpwn (php2shell), Teams Scraper, and Plano.",
+      "Ferrán Ortega. Offensive security, phpwn (php2shell), Teams Scraper, and Plano, the extension that removes YouTube ads.",
     projectsTitle: "Projects | Ferrán Ortega",
     caseStudySuffix: "Case Study",
     notFoundTitle: "404 | Command Not Found",
