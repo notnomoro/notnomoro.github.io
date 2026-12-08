@@ -110,17 +110,22 @@ const gloss = glossary[locale];
         <button type="button" class="hit" id="copy-link" data-label={t.blog.copy} data-copied={t.blog.copied}>
           {t.blog.copy}
         </button>
-        {prev && <a class="hit" href={hrefFor(prev.post.id)}>← {prev.post.data.title}</a>}
-        {next && <a class="hit" href={hrefFor(next.post.id)}>{next.post.data.title} →</a>}
         <a class="hit" href={blogHref}>{t.blog.back}</a>
-        {
-          related.map((item) => (
-            <a class="hit" href={hrefFor(item.post.id)}>
-              {item.post.data.title}
-            </a>
-          ))
-        }
       </div>
+      {
+        (prev || next || related.length > 0) && (
+          <section class="other-posts">
+            <p>{t.blog.otherPosts}</p>
+            <div>
+              {prev && <a href={hrefFor(prev.post.id)}>← {prev.post.data.title}</a>}
+              {next && <a href={hrefFor(next.post.id)}>{next.post.data.title} →</a>}
+              {related.map((item) => (
+                <a href={hrefFor(item.post.id)}>{item.post.data.title}</a>
+              ))}
+            </div>
+          </section>
+        )
+      }
       <footer class="desk-end">
         <p>— {t.blog.footerEnd} —</p>
         <p>

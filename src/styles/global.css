@@ -914,6 +914,38 @@ button.hit {
   border-top: 1px solid rgba(231, 226, 216, 0.35);
 }
 
+.other-posts {
+  padding: 0.2rem 1rem 1rem;
+}
+
+.other-posts > p {
+  margin: 0 0 0.55rem;
+  color: #ff6a5f;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.other-posts div {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.other-posts a {
+  color: #e7e2d8;
+  text-decoration: none;
+}
+
+.other-posts a:hover,
+.other-posts a:focus-visible {
+  color: #fff;
+}
+
+.other-posts a:focus-visible {
+  outline: 2px solid #ff6a5f;
+  outline-offset: 3px;
+}
+
 .post-toc a {
   color: #8d877c;
   font-size: 0.72rem;

@@ -45,6 +45,7 @@ export type SiteTranslations = {
     copy: string;
     copied: string;
     related: string;
+    otherPosts: string;
     next: string;
     prev: string;
     toc: string;
@@ -197,6 +198,7 @@ export const es: SiteTranslations = {
     copy: "Copiar enlace",
     copied: "ENLACE COPIADO ✓",
     related: "Relacionadas",
+    otherPosts: "Otros posts",
     next: "Siguiente",
     prev: "Anterior",
     toc: "Índice",
@@ -424,6 +426,7 @@ export const en: SiteTranslations = {
     copy: "Copy link",
     copied: "LINK COPIED ✓",
     related: "Related",
+    otherPosts: "Other posts",
     next: "Next",
     prev: "Previous",
     toc: "Index",
