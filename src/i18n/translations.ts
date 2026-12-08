@@ -214,7 +214,7 @@ export const es: SiteTranslations = {
     cheatItems: [
       { keys: "/", text: "buscar" },
       { keys: "j k", text: "mover la selección" },
-      { keys: "↑ ↓", text: "mover, solo con el foco en la lista" },
+      { keys: "↑ ↓", text: "sugerencias al escribir; historial si es un comando" },
       { keys: "enter", text: "abrir la nota" },
       { keys: "esc", text: "cerrar la chuleta, o limpiar" },
       { keys: "?", text: "esta chuleta" },
@@ -441,7 +441,7 @@ export const en: SiteTranslations = {
     cheatItems: [
       { keys: "/", text: "search" },
       { keys: "j k", text: "move the selection" },
-      { keys: "↑ ↓", text: "move, only while focus is in the list" },
+      { keys: "↑ ↓", text: "suggestions while typing; history if it is a command" },
       { keys: "enter", text: "open the note" },
       { keys: "esc", text: "close the sheet, or clear" },
       { keys: "?", text: "this sheet" },

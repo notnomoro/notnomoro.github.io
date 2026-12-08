@@ -31,7 +31,8 @@ export function matches(post: FilterPost, state: FilterState, skip?: Facet): boo
   if (state.hideRead && state.read.includes(post.slug)) return false;
   const q = norm(state.q.trim());
   if (!q) return true;
-  return q.split(/\s+/).every((word) => post.hay.includes(word));
+  const tokens = post.hay.split(/[^a-z0-9+#]+/).filter(Boolean);
+  return q.split(/\s+/).every((word) => tokens.some((token) => token === word || token.startsWith(word)));
 }
 
 export function countFor(posts: FilterPost[], state: FilterState, facet: Facet, value: string): number {

@@ -75,6 +75,20 @@ function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function relevance(post: DeskPost, q: string) {
+  const words = q.split(/\s+/).filter(Boolean);
+  return words.reduce((sum, word) => {
+    const title = norm(post.title);
+    let next = sum;
+    if (title.startsWith(word) || title.split(/\s+/).includes(word)) next += 8;
+    else if (title.includes(word)) next += 4;
+    if (norm(post.slug).includes(word)) next += 3;
+    if (post.techniques.some((tech) => tech.includes(word))) next += 3;
+    if (norm(post.summary).includes(word) || norm(post.excerpt).includes(word)) next += 1;
+    return next;
+  }, 0);
+}
+
 function splitTitle(title: string) {
   const suffixes = [", en una frase", ", in one sentence"];
   const suffix = suffixes.find((item) => title.toLowerCase().endsWith(item));
@@ -132,6 +146,7 @@ export default function BlogDesk({
   const historyAt = useRef(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const [hydrated, setHydrated] = useState(false);
+  const [searchFocus, setSearchFocus] = useState(false);
   const skipScroll = useRef(true);
   const command = commandVerb(query);
   const isCommand = Boolean(command);
@@ -212,8 +227,16 @@ export default function BlogDesk({
         return level || byDate(a, b);
       });
     } else list = [...list].sort(byDate);
+    const q = norm(state.q.trim());
+    if (q && sort === "recientes") {
+      list = [...list].sort((a, b) => relevance(b, q) - relevance(a, q) || byDate(a, b));
+    }
     return list;
   }, [indexed, state, series, sort]);
+
+  useEffect(() => {
+    setCursor(0);
+  }, [query]);
 
   useEffect(() => {
     setCursor((value) => Math.min(value, Math.max(visible.length - 1, 0)));
@@ -391,6 +414,15 @@ export default function BlogDesk({
   ];
 
   const startPosts = START.map((slug) => posts.find((post) => post.slug === slug)).filter((post): post is DeskPost => Boolean(post));
+  const suggestOpen = searchFocus && !isCommand && query.trim().length > 0 && visible.length > 0;
+  const suggestFrom = Math.max(0, Math.min(Math.max(cursor - 2, 0), Math.max(visible.length - 6, 0)));
+  const suggestions = visible.slice(suggestFrom, suggestFrom + 6);
+  const matchRatio = posts.length ? visible.length / posts.length : 0;
+
+  function openCurrent() {
+    if (command) run(command);
+    else if (visible[cursor]) window.location.href = visible[cursor].href;
+  }
 
   return (
     <div className="desk">
@@ -408,46 +440,129 @@ export default function BlogDesk({
           <pre className="desk-skull" aria-hidden="true">{SKULL}</pre>
         </header>
 
-        <div className="search-bar">
-          <label className="console">
-            <span>{labels.prompt}</span>
-            <input
-              ref={inputRef}
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Tab") {
-                  event.preventDefault();
-                  setQuery(complete(query, posts));
-                  return;
-                }
-                if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-                  event.preventDefault();
-                  const history = load().history;
-                  if (!history.length) return;
-                  const next = event.key === "ArrowUp"
-                    ? Math.min(history.length - 1, historyAt.current + 1)
-                    : Math.max(-1, historyAt.current - 1);
-                  historyAt.current = next;
-                  setQuery(next < 0 ? "" : history[history.length - 1 - next] ?? "");
-                  return;
-                }
-                if (event.key !== "Enter") return;
-                event.preventDefault();
-                if (command) run(command);
-                else if (visible[cursor]) window.location.href = visible[cursor].href;
-              }}
-              placeholder={labels.searchPlaceholder}
-              aria-label={labels.prompt}
-              autoCapitalize="off"
-              autoCorrect="off"
-              spellCheck={false}
-            />
-          </label>
-          <p className="desk-count" aria-live="polite">
-            {visible.length} / {posts.length}
-          </p>
-        </div>
+        <form
+          className="search-bar"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            openCurrent();
+          }}
+        >
+          <div className={searchFocus ? "console is-hot" : "console"}>
+            <div className="console-top">
+              <span className="console-prompt">{labels.prompt}</span>
+              {isCommand && <em className="console-mode">{locale === "es" ? "comando" : "command"}</em>}
+              <span className="match-meter" aria-hidden="true">
+                <i style={{ transform: `scaleX(${matchRatio})` }} />
+              </span>
+              <p className="desk-count" aria-live="polite">
+                {visible.length} / {posts.length}
+              </p>
+            </div>
+            <div className="console-line">
+              <span className="console-gt" aria-hidden="true">&gt;</span>
+              <input
+                ref={inputRef}
+                value={query}
+                role="combobox"
+                aria-expanded={suggestOpen}
+                aria-controls="search-suggest"
+                aria-autocomplete="list"
+                aria-activedescendant={suggestOpen && visible[cursor] ? `suggest-${visible[cursor].slug}` : undefined}
+                onChange={(event) => setQuery(event.target.value)}
+                onFocus={() => setSearchFocus(true)}
+                onBlur={() => setSearchFocus(false)}
+                onKeyDown={(event) => {
+                  if (event.key === "Tab") {
+                    event.preventDefault();
+                    setQuery(complete(query, posts));
+                    return;
+                  }
+                  if (event.key === "Escape" && query && !command) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    setQuery("");
+                    return;
+                  }
+                  if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+                    event.preventDefault();
+                    if (query.trim() && !command && visible.length) {
+                      setCursor((value) => (
+                        event.key === "ArrowDown"
+                          ? Math.min(value + 1, visible.length - 1)
+                          : Math.max(value - 1, 0)
+                      ));
+                      return;
+                    }
+                    const history = load().history;
+                    if (!history.length) return;
+                    const next = event.key === "ArrowUp"
+                      ? Math.min(history.length - 1, historyAt.current + 1)
+                      : Math.max(-1, historyAt.current - 1);
+                    historyAt.current = next;
+                    setQuery(next < 0 ? "" : history[history.length - 1 - next] ?? "");
+                  }
+                }}
+                placeholder={labels.searchPlaceholder}
+                aria-label={labels.prompt}
+                enterKeyHint="search"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+              />
+              {query && (
+                <button
+                  type="button"
+                  className="console-clear"
+                  aria-label={labels.clear}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => {
+                    setQuery("");
+                    inputRef.current?.focus();
+                  }}
+                >
+                  ×
+                </button>
+              )}
+            </div>
+            {isCommand && <p className="console-hint">tab · enter</p>}
+            {suggestOpen && (
+              <ul id="search-suggest" className="suggest" role="listbox">
+                {suggestions.map((post, index) => {
+                  const at = suggestFrom + index;
+                  const title = splitTitle(post.title);
+                  return (
+                    <li key={post.slug} role="presentation">
+                      <button
+                        type="button"
+                        id={`suggest-${post.slug}`}
+                        role="option"
+                        aria-selected={at === cursor}
+                        className={at === cursor ? "suggest-row is-current" : "suggest-row"}
+                        onMouseEnter={() => setCursor(at)}
+                        onMouseDown={(event) => {
+                          event.preventDefault();
+                          window.location.href = post.href;
+                        }}
+                      >
+                        <span className="note-num">#{pad(post.number)}</span>
+                        <span className="suggest-title">
+                          <Highlight text={title.head} query={state.q} />
+                          {title.tail && <span className="note-tail">{title.tail}</span>}
+                        </span>
+                        <span className="suggest-meta">
+                          {post.techniques.slice(0, 2).map((item) => named(labels.techniques, item)).join(" · ")}
+                          {post.techniques.length > 0 ? " · " : ""}
+                          {post.reading}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </form>
         {output && <pre className="console-out">{output}</pre>}
         <p className="shortcut-legend">{labels.shortcuts}</p>
 
