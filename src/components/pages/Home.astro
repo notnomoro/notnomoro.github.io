@@ -5,7 +5,9 @@ import ProjectGrid from "../projects/ProjectGrid.astro";
 import Footer from "../layout/Footer.astro";
 import TerminalBox from "../terminal/TerminalBox.astro";
 import type { Locale } from "../../i18n/locales";
+import { getLocalizedPath } from "../../i18n/locales";
 import { getTranslations } from "../../i18n/translations";
+import { siteConfig } from "../../data/site.config";
 
 interface Props {
   locale: Locale;
@@ -13,6 +15,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
+const home = getLocalizedPath(locale, "/");
+const blog = getLocalizedPath(locale, "/blog");
 ---
 
 <BaseLayout locale={locale} currentPath="/">
@@ -24,7 +28,7 @@ const t = getTranslations(locale);
 
     <div class="archive-bar">
       <span>notnomoro</span>
-      <a href="https://github.com/notnomoro" class="text-accent-yellow no-underline">github.com/notnomoro</a>
+      <a class="hit" href="https://github.com/notnomoro" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
 
     <div class="collage">
@@ -45,6 +49,14 @@ const t = getTranslations(locale);
       </div>
     </div>
   </section>
+
+  <nav class="jump" aria-label={t.jump.label}>
+    <a class="hit hit-fill" href={`${home}#projects`}>{t.jump.projects}</a>
+    <a class="hit" href={blog}>{t.jump.blog}</a>
+    <a class="hit" href={`${home}#about`}>{t.jump.about}</a>
+    <a class="hit" href={`${home}#contact`}>{t.jump.contact}</a>
+    <a class="hit" href={siteConfig.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
 
   <section id="stack" class="border-t border-grid bg-black px-[5vw] py-24">
     {

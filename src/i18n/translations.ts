@@ -7,16 +7,35 @@ export type SiteTranslations = {
     projectsDescription: string;
     ogImageAlt: string;
     projectsTitle: string;
+    blogTitle: string;
+    blogDescription: string;
     caseStudySuffix: string;
     notFoundTitle: string;
   };
   nav: {
+    home: string;
     about: string;
     systems: string;
     projects: string;
+    blog: string;
     ops: string;
     contact: string;
     langSwitch: string;
+  };
+  jump: {
+    label: string;
+    projects: string;
+    blog: string;
+    about: string;
+    contact: string;
+  };
+  blog: {
+    kicker: string;
+    intro: string;
+    all: string;
+    read: string;
+    back: string;
+    topics: Record<"bug-bounty" | "pentest" | "hackthebox" | "privacy", string>;
   };
   sections: {
     systems: { title: string; intro: string };
@@ -74,16 +93,42 @@ export const es: SiteTranslations = {
       "phpwn, Teams Scraper y Plano: las herramientas públicas de Ferrán Ortega.",
     ogImageAlt: "Ferrán Ortega, ciberseguridad ofensiva",
     projectsTitle: "Proyectos | Ferrán Ortega",
+    blogTitle: "Blog | Ferrán Ortega",
+    blogDescription:
+      "Notas de Ferrán Ortega sobre bug bounty, pentest, Hack The Box y privacidad. Sin procedimientos de ataque.",
     caseStudySuffix: "Estudio de caso",
     notFoundTitle: "404 | Comando no encontrado",
   },
   nav: {
+    home: "inicio",
     about: "sobre mí",
     systems: "sistemas",
     projects: "proyectos",
+    blog: "blog",
     ops: "ops",
     contact: "contacto",
     langSwitch: "EN",
+  },
+  jump: {
+    label: "Ir a",
+    projects: "Proyectos",
+    blog: "Blog",
+    about: "Sobre mí",
+    contact: "Contacto",
+  },
+  blog: {
+    kicker: "Notas",
+    intro:
+      "Bug bounty, pentest, Hack The Box y privacidad. Aquí va el criterio. El procedimiento de un fallo se queda en el reporte privado o en el laboratorio.",
+    all: "Todo",
+    read: "Leer",
+    back: "Volver al blog",
+    topics: {
+      "bug-bounty": "Bug bounty",
+      pentest: "Pentest",
+      hackthebox: "Hack The Box",
+      privacy: "Privacidad",
+    },
   },
   sections: {
     systems: {
@@ -115,6 +160,7 @@ export const es: SiteTranslations = {
       "  whoami    — nombre y enfoque",
       "  skills    — habilidades técnicas agrupadas",
       "  projects  — estudios de caso destacados",
+      "  blog      — notas de práctica",
       "  clear     — limpiar terminal",
     ],
     projectsList: [
@@ -180,16 +226,42 @@ export const en: SiteTranslations = {
       "phpwn, Teams Scraper, and Plano: public tools by Ferrán Ortega.",
     ogImageAlt: "Ferrán Ortega, offensive security",
     projectsTitle: "Projects | Ferrán Ortega",
+    blogTitle: "Blog | Ferrán Ortega",
+    blogDescription:
+      "Notes by Ferrán Ortega on bug bounty, pentesting, Hack The Box, and privacy. No attack procedures.",
     caseStudySuffix: "Case Study",
     notFoundTitle: "404 | Command Not Found",
   },
   nav: {
+    home: "home",
     about: "about",
     systems: "systems",
     projects: "projects",
+    blog: "blog",
     ops: "ops",
     contact: "contact",
     langSwitch: "ES",
+  },
+  jump: {
+    label: "Jump to",
+    projects: "Projects",
+    blog: "Blog",
+    about: "About",
+    contact: "Contact",
+  },
+  blog: {
+    kicker: "Notes",
+    intro:
+      "Bug bounty, pentesting, Hack The Box, and privacy. This is the judgment. An exploit procedure stays in the private report or in the lab.",
+    all: "All",
+    read: "Read",
+    back: "Back to the blog",
+    topics: {
+      "bug-bounty": "Bug bounty",
+      pentest: "Pentest",
+      hackthebox: "Hack The Box",
+      privacy: "Privacy",
+    },
   },
   sections: {
     systems: {
@@ -221,6 +293,7 @@ export const en: SiteTranslations = {
       "  whoami    — name and focus",
       "  skills    — grouped technical skills",
       "  projects  — featured case studies",
+      "  blog      — practice notes",
       "  clear     — clear terminal output",
     ],
     projectsList: [

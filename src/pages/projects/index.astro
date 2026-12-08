@@ -4,7 +4,7 @@ import ProjectCard from "../../components/projects/ProjectCard.astro";
 import SectionHeader from "../../components/ui/SectionHeader.astro";
 import { getCollection } from "astro:content";
 import { filterByLocale, sortByOrder } from "../../lib/content";
-import { getEntrySlug } from "../../i18n/locales";
+import { getEntrySlug, getLocalizedPath } from "../../i18n/locales";
 import { getTranslations } from "../../i18n/translations";
 
 const locale = "es" as const;
@@ -19,12 +19,7 @@ const projects = sortByOrder(filterByLocale(await getCollection("projects"), loc
   currentPath="/projects"
 >
   <main class="min-h-screen bg-black px-[5vw] py-[120px] text-accent-yellow">
-    <a
-      href="/"
-      class="mb-8 inline-block text-sm text-accent-yellow no-underline hover:text-text-light"
-    >
-      {t.homeLink}
-    </a>
+    <a class="hit mb-8" href={getLocalizedPath(locale, "/")}>{t.nav.home}</a>
     <SectionHeader title={t.sections.projects.title} dark />
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
       {

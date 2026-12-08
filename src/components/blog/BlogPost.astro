@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layout/BaseLayout.astro";
+import { render, type CollectionEntry } from "astro:content";
+import { getLocalizedPath, type Locale } from "../../i18n/locales";
+import { getTranslations } from "../../i18n/translations";
+
+interface Props {
+  locale: Locale;
+  post: CollectionEntry<"posts">;
+  slug: string;
+}
+
+const { locale, post, slug } = Astro.props;
+const t = getTranslations(locale);
+const { Content } = await render(post);
+const blogHref = getLocalizedPath(locale, "/blog");
+const date = post.data.date.toISOString().slice(0, 10);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${post.data.title} | Ferrán Ortega`}
+  description={post.data.summary}
+  ogType="article"
+  currentPath={`/blog/${slug}`}
+>
+  <main class="min-h-screen bg-bg-dark px-[5vw] py-[120px] text-text-light">
+    <a class="hit mb-8" href={blogHref}>{t.blog.back}</a>
+    <p class="mb-3 text-xs tracking-[0.16em] text-accent-red uppercase">
+      {t.blog.topics[post.data.topic]} · {date}
+    </p>
+    <h1 class="font-display mb-6 max-w-4xl text-5xl uppercase leading-none md:text-7xl">
+      {post.data.title}
+    </h1>
+    <p class="mb-10 max-w-3xl text-xl leading-relaxed text-accent-yellow">{post.data.summary}</p>
+    <article class="case-copy max-w-3xl text-sm leading-7 text-[#d7efe4]">
+      <Content />
+    </article>
+    <a class="hit mt-12" href={blogHref}>{t.blog.back}</a>
+  </main>
+</BaseLayout>

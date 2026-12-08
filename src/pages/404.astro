@@ -12,11 +12,6 @@ const t = getTranslations(locale);
     <h1 class="font-display mb-6 text-6xl uppercase text-accent-red">404</h1>
     <p class="mb-4 font-mono text-[#888]">{t.notFound.error}</p>
     <TerminalPrompt command="cd /" />
-    <a
-      href="/"
-      class="mt-8 inline-block text-accent-yellow no-underline hover:text-text-light"
-    >
-      {t.notFound.home}
-    </a>
+    <a class="hit mt-8" href="/">{t.nav.home}</a>
   </main>
 </BaseLayout>

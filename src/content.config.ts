@@ -25,4 +25,14 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+const posts = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/posts" }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    topic: z.enum(["bug-bounty", "pentest", "hackthebox", "privacy"]),
+    date: z.coerce.date(),
+  }),
+});
+
+export const collections = { projects, posts };

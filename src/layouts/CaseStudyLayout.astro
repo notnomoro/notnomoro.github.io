@@ -28,12 +28,7 @@ const [leadClip, ...restClips] = clips;
   currentPath={`/projects/${project.id.split("/").pop()}`}
 >
   <main class="min-h-screen bg-bg-dark px-[5vw] py-[120px] text-text-light">
-    <a
-      href={backHref}
-      class="mb-8 inline-block text-sm text-accent-yellow no-underline hover:text-text-light"
-    >
-      {t.caseStudy.back}
-    </a>
+    <a class="hit mb-8" href={backHref}>{t.caseStudy.back}</a>
 
     <p class="mb-2 text-xs uppercase tracking-widest text-accent-red">
       {project.data.category} · {project.data.status}
@@ -95,24 +90,14 @@ const [leadClip, ...restClips] = clips;
 
     {
       (project.data.repo || project.data.demo) && (
-        <div class="mb-12 flex flex-wrap gap-4 text-sm">
+        <div class="mb-12 flex flex-wrap gap-3">
           {project.data.repo && (
-            <a
-              href={project.data.repo}
-              class="text-accent-yellow no-underline hover:text-text-light"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a class="hit hit-fill" href={project.data.repo} target="_blank" rel="noopener noreferrer">
               {t.caseStudy.viewRepo}
             </a>
           )}
           {project.data.demo && (
-            <a
-              href={project.data.demo}
-              class="text-accent-yellow no-underline hover:text-text-light"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a class="hit" href={project.data.demo} target="_blank" rel="noopener noreferrer">
               {t.caseStudy.liveDemo}
             </a>
           )}

@@ -1,0 +1,19 @@
+---
+import BlogPost from "../../../components/blog/BlogPost.astro";
+import { getCollection } from "astro:content";
+import { filterByLocale } from "../../../lib/content";
+import { getEntrySlug, type Locale } from "../../../i18n/locales";
+
+export async function getStaticPaths() {
+  const locale: Locale = "en";
+  const posts = filterByLocale(await getCollection("posts"), locale);
+  return posts.map((post) => ({
+    params: { slug: getEntrySlug(post.id) },
+    props: { post, locale, slug: getEntrySlug(post.id) },
+  }));
+}
+
+const { post, locale, slug } = Astro.props;
+---
+
+<BlogPost post={post} locale={locale} slug={slug} />
