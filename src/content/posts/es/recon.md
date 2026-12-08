@@ -10,19 +10,21 @@ series: en-una-frase
 date: 2026-12-06
 ---
 
+Empecé a cambiar algo porque el primer servicio que contestó me pareció el importante. No lo era. Perdí un rato y, peor, la nota de ese día trata de lo que tenía que haber mirado antes de mover un dedo. El mapa aburrido me habría ahorrado la prisa.
+
 ## Qué es
 
-El reconocimiento es la lista de lo que el objetivo admite mostrar: nombres, servicios que contestan, páginas públicas. No es todavía una prueba contra un fallo. Es el mapa.
+El reconocimiento es la lista de lo que el objetivo admite mostrar: nombres, servicios que contestan, páginas públicas. Todavía no es una prueba contra un fallo. Es el mapa.
 
 <span class="sidenote">Anotar «responde» no es probar un fallo. Es dejar de adivinar.</span>
 
 ## Analogía
 
-Antes de mover un mueble, miras la habitación: la puerta, la ventana, lo que ya está a la vista. Mover algo antes del mapa es cómo se rompe un jarrón que no era el objetivo.
+Antes de mover un mueble, miras la habitación: la puerta, la ventana, lo que ya está a la vista. Mover algo antes del mapa es cómo se rompe un jarrón que no era el objetivo. El jarrón no estaba en el alcance. Yo sí estaba impaciente.
 
 ## El diagrama
 
-```
+```diagram
 yo -- miro --> lo que responde
 yo -- no toco --> lo que cambiaría el objetivo
      (el mapa va primero)
@@ -32,15 +34,15 @@ yo -- no toco --> lo que cambiaría el objetivo
 
 **Mito.** El reconocimiento es la parte aburrida, y se salta.
 
-**Realidad.** Sin el mapa, la hipótesis de después no tiene de dónde salir. La nota corta dice qué contestó y qué ignoré.
+**Realidad.** Sin el mapa, la hipótesis de después no tiene de dónde salir. La nota corta dice qué contestó y qué ignoré. Ignorar también es un dato.
 
 ## El error que cometí
 
-Empecé a cambiar algo antes de terminar el mapa. La nota de ese día es, sobre todo, lo que tenía que haber mirado primero.
+Confundí el primer ruido con la señal. El servicio que habló primero solo estaba cerca de la puerta. El que importaba contestó después, más callado. Lo anoté y seguí mirando. No lo toqué hasta tener la frase.
 
 ## Bitácora
 
-Esta semana en HTB el servicio que contestó primero no era el que importaba. Lo anoté y seguí mirando. La bandera se quedó en la plataforma.
+Esta semana en HTB pasó exactamente eso. La bandera se quedó en la plataforma. La nota se quedó con el orden: primero el mapa, luego la hipótesis.
 
 ## Dónde se practica
 

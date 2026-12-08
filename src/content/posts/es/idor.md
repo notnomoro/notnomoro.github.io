@@ -10,6 +10,8 @@ series: en-una-frase
 date: 2026-12-05
 ---
 
+Tenía dos cuentas que yo mismo había creado. La segunda vio el objeto de la primera. En el cuaderno escribí el tipo de objeto y me fui a dormir contento. A la mañana siguiente el texto parecía la descripción de una función, no de un fallo. Faltaba la frase tonta: la segunda cuenta no era la dueña.
+
 ## Qué es
 
 Insecure direct object reference: la aplicación confía en un número o una clave que viaja con la petición, y no comprueba si esa cuenta puede ver ese objeto. El efecto es leer, y a veces cambiar, algo ajeno.
@@ -18,11 +20,11 @@ Insecure direct object reference: la aplicación confía en un número o una cla
 
 ## Analogía
 
-Un guardarropa te da cualquier abrigo si le enseñas cualquier ficha. La ficha existe. El abrigo existe. Lo que falta es mirar el nombre que va con la ficha.
+Un guardarropa te da cualquier abrigo si le enseñas cualquier ficha. La ficha existe. El abrigo existe. Lo que falta es mirar el nombre que va con la ficha. El sistema no está roto por fuera. Está educado de más.
 
 ## El diagrama
 
-```
+```diagram
 cuenta A -- ficha --> guardarropa -- abrigo --> cuenta A
 cuenta B -- la misma ficha --> guardarropa -- el mismo abrigo --> cuenta B
                                (nadie mira el nombre)
@@ -36,7 +38,7 @@ cuenta B -- la misma ficha --> guardarropa -- el mismo abrigo --> cuenta B
 
 ## El error que cometí
 
-En el laboratorio anoté el tipo de objeto y olvidé escribir que la segunda cuenta no era la dueña. El texto parecía una función. El fallo era la frase que faltaba.
+Me enamoré del identificador y olvidé a las personas. Sin la segunda cuenta, y sin decir que no era dueña, el párrafo no prueba nada. Lo reescribí en tres líneas. Esas tres líneas eran el reporte.
 
 ## Dónde se practica
 

@@ -10,6 +10,8 @@ series: en-una-frase
 date: 2026-12-06
 ---
 
+Junté dos ideas en una frase porque en mi cabeza eran la misma escena: alguien entra, y luego puede hacer de más. El programa me preguntó dos veces. A la segunda entendí que no era una escena. Eran dos fallos, y yo los había mezclado para ahorrarme una línea.
+
 ## Qué es
 
 Un fallo de autenticación confunde la identidad: entra quien no debía, o una sesión sigue viva cuando ya no. Un fallo de autorización es el siguiente paso: la identidad es correcta y aun así alcanza una acción de otro rol.
@@ -18,11 +20,11 @@ Un fallo de autenticación confunde la identidad: entra quien no debía, o una s
 
 ## Analogía
 
-La puerta se abre con un nombre. Al rato, la puerta sigue abierta y entra quien pasaba. No hace falta forzar nada: nadie la cerró.
+La puerta se abre con un nombre. Al rato, la puerta sigue abierta y entra quien pasaba. No hace falta forzar nada. Nadie la cerró al salir, y el edificio confía en que quien está dentro ya demostró quién es.
 
 ## El diagrama
 
-```
+```diagram
 persona -- nombre --> puerta
 sesión -- sigue abierta --> quien pasa después
           (nadie giró la llave al salir)
@@ -36,7 +38,7 @@ sesión -- sigue abierta --> quien pasa después
 
 ## El error que cometí
 
-Junté «quién entró» y «qué pudo hacer después» en una sola frase. El programa preguntó dos veces. A la segunda ya tenía las frases separadas.
+Quise sonar fluido. «El usuario entró y pudo hacer X» cabe en una oración y miente un poco, porque esconde si el problema fue la puerta o lo que había detrás. Las separé. El texto quedó más feo y más cierto.
 
 ## Dónde se practica
 

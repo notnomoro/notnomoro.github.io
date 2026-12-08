@@ -10,41 +10,43 @@ series: en-una-frase
 date: 2026-12-05
 ---
 
+I had two accounts I had created myself. The second one saw the first one's object. I wrote down the kind of object and went to sleep pleased. The next morning the text read like a feature, not a bug. The plain sentence was missing: the second account was not the owner.
+
 ## What it is
 
-Insecure direct object reference: the application trusts a number or a key that travels with the request, and never checks whether that account may see that object. The effect is reading, and sometimes changing, something that belongs to someone else.
+Insecure direct object reference: the application trusts a number or a key that travels with the request, and does not check whether that account may see that object. The effect is reading, and sometimes changing, something that is not yours.
 
 <span class="sidenote">The number is not the secret. The secret is that nobody asked whose it was.</span>
 
 ## Analogy
 
-A coat check hands you any coat if you show any ticket. The ticket exists. The coat exists. What is missing is a look at the name that belongs with the ticket.
+A coat check hands you any coat if you show any ticket. The ticket exists. The coat exists. What is missing is a look at the name that belongs with the ticket. The system is not broken on the outside. It is too polite.
 
 ## The diagram
 
-```
+```diagram
 account A -- ticket --> coat check -- coat --> account A
 account B -- the same ticket --> coat check -- the same coat --> account B
-                                  (nobody looks at the name)
+                                 (nobody looks at the name)
 ```
 
 ## Myth and reality
 
 **Myth.** If the number is long, it is already protected.
 
-**Reality.** Length does not say who owns the object. The check does, and it is either there or it is not.
+**Reality.** Length does not say whose object it is. The check does, and the check is either there or it is not.
 
 ## The mistake I made
 
-In the lab I wrote down the kind of object and forgot to write that the second account was not the owner. The note looked like a feature. The bug was the missing sentence.
+I fell for the identifier and forgot the people. Without the second account, and without saying it was not the owner, the paragraph proves nothing. I rewrote it in three lines. Those three lines were the report.
 
-## Where it is practiced
+## Where to practice
 
-In a program, only inside the test accounts the scope allows. In a lab, with two users you created. Nobody's identifier gets published.
+In a program, only inside the test accounts the scope allows. In a lab, with two users you created. Nobody's real identifier gets published.
 
-## How it is reported
+## How to report it
 
-Object (invoice, file, profile), action (read or modify), and that the second account was not the owner. Without the raw request.
+Object (invoice, file, profile), action (read or change), and that the second account was not the owner. Without the raw request.
 
 ## Question
 

@@ -10,19 +10,21 @@ series: en-una-frase
 date: 2026-12-07
 ---
 
+Escribí el usuario de llegada y me pareció suficiente. «Terminé como admin.» Suena a cierre. No lo es. Sin el usuario de partida, la frase no dice desde dónde se saltó. La reescribí antes de cerrar la máquina, un poco molesto conmigo, porque el dato ya lo tenía y lo había dejado fuera por flojera.
+
 ## Qué es
 
-La escalada de privilegios es el salto: lo que empezó como un usuario limitado termina pudiendo hacer lo que solo debía un administrador, en la máquina o en la aplicación.
+La escalada de privilegios es el salto. Lo que empezó como un usuario limitado termina pudiendo hacer lo que solo debía un administrador, en la máquina o en la aplicación.
 
 <span class="sidenote">Un salto con un solo nombre no es un salto. Hacen falta el de salida y el de llegada.</span>
 
 ## Analogía
 
-El becario abre el despacho del director porque el llavero no pregunta el cargo. La puerta no está rota. La pregunta que faltaba es «¿esta llave es de quién?».
+El becario abre el despacho del director porque el llavero no pregunta el cargo. La puerta no está rota. La pregunta que faltaba es «¿esta llave es de quién?». El becario no se volvió director. Se volvió alguien con una llave que no le correspondía.
 
 ## El diagrama
 
-```
+```diagram
 becario -- llave de director --> puerta del despacho
           (la cerradura no preguntó el cargo)
 ```
@@ -35,7 +37,7 @@ becario -- llave de director --> puerta del despacho
 
 ## El error que cometí
 
-Escribí el usuario de llegada y no el de partida. Sin el primero, la frase no dice desde dónde se saltó. La reescribí antes de cerrar la máquina.
+Quise la frase corta y me comí el origen. Un salto contado solo por el final parece un poder, no un fallo. Con los dos nombres vuelve a ser un fallo: alguien bajo alcanzó una acción alta, y el control que debía impedirlo no estaba.
 
 ## Bitácora
 

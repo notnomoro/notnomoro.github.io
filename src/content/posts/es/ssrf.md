@@ -10,19 +10,21 @@ series: en-una-frase
 date: 2026-12-04
 ---
 
+Seguí un destino que no estaba en mi lista, «solo para ver». A los dos minutos ya sabía que me había pasado. Paré. La nota de ese día no habla del destino. Habla de por qué no debí seguir.
+
 ## Qué es
 
-Server-side request forgery: una función que debía traer un recurso público acepta un destino elegido por quien llama. El efecto es que el servidor mira sitios que el usuario no podría abrir solo.
+Server-side request forgery: una función que debía traer un recurso público acepta un destino elegido por quien llama. El servidor mira sitios que esa persona no podría abrir sola.
 
 <span class="sidenote">El servidor sale. Tú te quedas en la puerta. Esa es toda la historia.</span>
 
 ## Analogía
 
-Le pides a un conserje que recoja un paquete. Si acepta cualquier dirección, un día el paquete está en un cuarto al que tú no tienes llave, y el conserje entra igual.
+Le pides a un conserje que recoja un paquete. Si acepta cualquier dirección, un día el paquete está en un cuarto al que tú no tienes llave, y el conserje entra igual. Tú no forzaste la puerta. Mandaste a alguien que sí tiene las llaves del edificio.
 
 ## El diagrama
 
-```
+```diagram
 visitante -- destino --> servidor -- recado --> sitio que el visitante no abre
                          (el servidor sale a donde le dicen)
 ```
@@ -35,11 +37,11 @@ visitante -- destino --> servidor -- recado --> sitio que el visitante no abre
 
 ## El error que cometí
 
-En un laboratorio seguí un destino que no estaba en la lista «solo para ver». Paré. La nota de ese día es sobre parar, no sobre el destino.
+La curiosidad se disfrazó de rigor. «Solo para ver» no es un alcance. Cuando dudé, ya había mirado de más. Parar fue la parte útil del día. El resto no merece una página.
 
 ## Dónde se practica
 
-Los laboratorios de PortSwigger sobre esta clase enseñan a distinguir un destino interno de uno público. Hack The Box, cuando la máquina ya está retirada, sirve para ver la misma idea dentro de un alcance cerrado. Aquí no va la dirección ni la petición.
+Los laboratorios de PortSwigger sobre esta clase enseñan a distinguir un destino interno de uno público, dentro de un objetivo que se borra. Hack The Box, con la máquina retirada y el alcance de la plataforma, sirve para la misma idea. Aquí no va la dirección ni la petición.
 
 ## Cómo se reporta
 

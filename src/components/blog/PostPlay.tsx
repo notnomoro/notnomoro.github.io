@@ -21,16 +21,13 @@ function clock(seconds: number) {
 
 export default function PostPlay({
   slug,
-  title,
   locale,
   estimate,
 }: {
   slug: string;
-  title: string;
   locale: "es" | "en";
   estimate: string;
 }) {
-  const [typed, setTyped] = useState("");
   const [elapsed, setElapsed] = useState(0);
   const [closed, setClosed] = useState(false);
   const [shut, setShut] = useState(false);
@@ -44,17 +41,6 @@ export default function PostPlay({
     setShut(sessionStorage.getItem(FLOAT_KEY) === "1");
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     setReduced(motion.matches);
-    let typer = 0;
-    if (motion.matches) {
-      setTyped(title);
-    } else {
-      let i = 0;
-      typer = window.setInterval(() => {
-        i += 1;
-        setTyped(title.slice(0, i));
-        if (i >= title.length) window.clearInterval(typer);
-      }, 28);
-    }
     const started = Date.now();
     const tick = window.setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
     let done = false;
@@ -74,12 +60,11 @@ export default function PostPlay({
     document.addEventListener("scroll", onScroll, { passive: true });
     const patient = window.setTimeout(() => unlock("patient"), 5 * 60 * 1000);
     return () => {
-      window.clearInterval(typer);
       window.clearInterval(tick);
       document.removeEventListener("scroll", onScroll);
       window.clearTimeout(patient);
     };
-  }, [slug, title, estimate]);
+  }, [slug, estimate]);
 
   function toggleShut() {
     setShut((value) => {
@@ -91,12 +76,6 @@ export default function PostPlay({
 
   return (
     <>
-      <div className="post-play">
-        <p className="type-title" aria-hidden="true">{typed}<span className="caret">▌</span></p>
-        <p className="lens" aria-hidden="true">( O )--</p>
-        {closed && <p className="case-line">CASO CERRADO</p>}
-        <p className="moth-thread">{es ? "La polilla del relé dejó una miga en este expediente." : "The relay moth left a crumb in this file."}</p>
-      </div>
       <aside className={shut ? "read-float is-shut" : "read-float"} aria-label={es ? "Tiempo de lectura" : "Reading time"}>
         <span className="read-float-stripe" aria-hidden="true" />
         <PixelMoth reduced={reduced} />

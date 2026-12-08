@@ -92,7 +92,7 @@ const gloss = glossary[locale];
           <h1 class="font-display mb-4 max-w-4xl text-5xl uppercase leading-none md:text-7xl">
             {post.data.title}
           </h1>
-          <PostPlay client:idle slug={slug} title={post.data.title} locale={locale} estimate={current?.reading ?? ""} />
+          <PostPlay client:idle slug={slug} locale={locale} estimate={current?.reading ?? ""} />
           <p class="note-lead mb-8 max-w-3xl text-xl leading-relaxed text-accent-yellow">{post.data.summary}</p>
           <article class="case-copy note-body max-w-3xl text-sm leading-7 text-[#d7efe4]">
             <Content />
@@ -201,11 +201,6 @@ const gloss = glossary[locale];
         }
       }
 
-      article.querySelectorAll(".sidenote").forEach((note) => {
-        const clone = note.cloneNode(true);
-        clone.classList.add("sidenote-toc");
-        toc?.append(clone);
-      });
     }
 
     const bar = document.querySelector(".read-bar");

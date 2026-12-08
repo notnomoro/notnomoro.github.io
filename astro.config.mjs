@@ -34,6 +34,11 @@ export default defineConfig({
     },
   },
 
+  markdown: {
+    syntaxHighlight: false,
+    gfm: true,
+  },
+
   vite: {
     plugins: [tailwindcss()]
   }

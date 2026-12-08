@@ -10,41 +10,43 @@ series: en-una-frase
 date: 2026-12-05
 ---
 
+I stared at the query as if the bug lived there. It did not. It lived in what that sentence revealed beyond itself. It took me a while to write that down, because the query feels like the interesting part and the impact feels like paperwork. It is the other way around.
+
 ## What it is
 
-SQL injection is a class of bug: a value that was supposed to be data gets mixed into the query. The effect can be reading extra rows, or changing the result of an access check.
+SQL injection is a class of bug. A value that was supposed to be data gets mixed into the query. The effect can be reading extra rows, or changing the result of an access check.
 
-<span class="sidenote">The value sits down inside the sentence. From there, the sentence is no longer only yours.</span>
+<span class="sidenote">The data sits down inside the sentence. From then on, the sentence is not only yours.</span>
 
 ## Analogy
 
-You fill in a form and the filing cabinet copies it into the question, not into the answer box. One mark too many and the question changes meaning.
+You fill in a form and the file copies your answer into the question, not into the answer box. One extra mark and the question changes meaning. The file did not turn mean. It turned gullible.
 
 ## The diagram
 
-```
-person -- value --> form -- query --> filing cabinet
+```diagram
+person -- value --> form -- query --> file
                     (the value sits in the sentence
-                     instead of staying a value)
+                     instead of staying data)
 ```
 
 ## Myth and reality
 
-**Myth.** If the field is a search box, the worst that happens is a strange search.
+**Myth.** If the field is a search box, the worst that happens is a weird search.
 
-**Reality.** The effect is measured by what ends up out of place: a row, an account, an access check. The field's name does not decide that.
+**Reality.** The effect is measured by what ends up out of place: a row, an account, an access check. The field's name does not decide it.
 
 ## The mistake I made
 
-I stayed on the query and did not write which data ended up out of place. The impact sentence was empty. Without that sentence, the report says nothing.
+I handed in a note that explained the mix and stayed quiet about the harm. The impact sentence was empty. Without that sentence, triage has nothing to use. I reread it the next day and it looked like class notes.
 
-## Where it is practiced
+## Where to practice
 
-PortSwigger Academy splits this class into labs with a database that belongs to nobody. A retired Hack The Box machine, if the scope is the platform's, is the same study. The query is not pasted here.
+PortSwigger Academy splits this class into labs with a database that belongs to no one. A retired Hack The Box machine, if the scope is the platform's, is the same study. The query is not pasted here.
 
-## How it is reported
+## How to report it
 
-Name the parameter and whether the effect was a read or a change of access. The impact is which table or which account came into reach.
+Name the parameter, and whether the effect was a read or a change in access. The impact is which table or account came within reach. The how stays in the private report.
 
 ## Question
 

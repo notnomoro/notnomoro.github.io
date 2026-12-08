@@ -10,40 +10,42 @@ series: en-una-frase
 date: 2026-12-04
 ---
 
+I followed a destination that was not on my list, "just to see." Two minutes later I knew I had gone too far. I stopped. That day's note is not about the destination. It is about why I should not have kept going.
+
 ## What it is
 
-Server-side request forgery: a function that was supposed to fetch a public resource accepts a destination chosen by the caller. The effect is that the server looks at places the user could not open alone.
+Server-side request forgery: a feature that was supposed to fetch a public resource accepts a destination chosen by the caller. The server looks at places that person could not open alone.
 
 <span class="sidenote">The server goes out. You stay at the door. That is the whole story.</span>
 
 ## Analogy
 
-You ask a doorman to pick up a package. If he accepts any address, one day the package is in a room you have no key for, and the doorman walks in anyway.
+You ask a doorman to pick up a package. If he accepts any address, one day the package is in a room you have no key to, and he walks in anyway. You did not force the door. You sent someone who already has the building keys.
 
 ## The diagram
 
-```
+```diagram
 visitor -- destination --> server -- errand --> a place the visitor cannot open
                            (the server goes where it is told)
 ```
 
 ## Myth and reality
 
-**Myth.** If the function is called "import" or "preview", the destination can only be public.
+**Myth.** If the feature is called "import" or "preview," the destination can only be public.
 
-**Reality.** The function's name does not choose the destination. The caller does, if nobody stops them.
+**Reality.** The feature's name does not choose the destination. The caller does, if nobody stops them.
 
 ## The mistake I made
 
-In a lab I followed a destination that was not on the list, "just to see". I stopped. The note from that day is about stopping, not about the destination.
+Curiosity dressed up as rigor. "Just to see" is not a scope. By the time I doubted, I had already looked too far. Stopping was the useful part of the day. The rest does not deserve a page.
 
-## Where it is practiced
+## Where to practice
 
-PortSwigger labs on this class teach you to tell an internal destination from a public one. Hack The Box, once a machine is retired, is the same idea inside a closed scope. The address and the request do not go here.
+PortSwigger's labs for this class teach you to tell an internal destination from a public one, on a target that gets wiped. Hack The Box, with a retired machine and the platform's scope, is the same idea. The address and the request do not go here.
 
-## How it is reported
+## How to report it
 
-Name the function (import, preview, webhook) and what kind of destination it accepted. The impact is the network or the service that came into reach, not the trick.
+Name the feature (import, preview, webhook) and what kind of destination it accepted. The impact is the network or service that came into view, not the trick.
 
 ## Question
 

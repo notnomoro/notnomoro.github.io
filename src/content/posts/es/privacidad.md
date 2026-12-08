@@ -10,19 +10,21 @@ series: en-una-frase
 date: 2026-12-07
 ---
 
+Casi añado un contador «solo para mí». Me justificaba con que era pequeño y con que yo era el único que lo iba a mirar. Seguía siendo un dato que salía de la máquina sin que nadie lo pidiera. Lo quité antes de tener que escribir una nota explicándolo. Esta es esa nota, por si me vuelve la tentación.
+
 ## Qué es
 
-Una herramienta privacy-first funciona sin una copia remota de lo que haces. Cuenta, analítica y servidor son excepciones, y cada una se justifica.
+Una herramienta privacy-first funciona sin una copia remota de lo que haces. Cuenta, analítica y servidor son excepciones, y cada una se justifica en voz alta. Si no puedes justificarla en una frase, no entra.
 
 <span class="sidenote">Si la función cabe aquí, una copia fuera sobra. Aunque sea «solo para mí».</span>
 
 ## Analogía
 
-Un cuaderno que vive en el cajón no necesita un doble en casa de otra persona para recordar en qué página te quedaste. El doble no mejora la página. La hace viajar.
+Un cuaderno que vive en el cajón no necesita un doble en casa de otra persona para recordar en qué página te quedaste. El doble no mejora la página. La hace viajar. Y una vez que viaja, ya no decides solo quién la lee.
 
 ## El diagrama
 
-```
+```diagram
 herramienta -- interruptor --> este equipo
 herramienta -- no copia --> un servidor
               (sale solo si tú lo pides)
@@ -32,11 +34,11 @@ herramienta -- no copia --> un servidor
 
 **Mito.** Un contador pequeño no cuenta como copia.
 
-**Realidad.** Si viaja solo y tú no lo pediste, es una copia. El tamaño no la convierte en local.
+**Realidad.** Si viaja solo y tú no lo pediste, es una copia. El tamaño no la convierte en local. «Pequeño» es cómo uno se miente.
 
 ## El error que cometí
 
-Casi añado un contador «solo para mí». Seguía siendo un dato que salía de la máquina. Lo quité antes de que la nota tuviera que explicarlo.
+Disfracé la curiosidad de producto. Quería saber si alguien usaba el interruptor. Esa gana es mía, no de la herramienta. Si quiero saberlo, lo miro en mi máquina. El visitante no me debe un evento.
 
 ## Dónde se mira
 
