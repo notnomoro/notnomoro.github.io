@@ -36,7 +36,7 @@ const posts = catalog.map((item) => ({
   seriesIndex: item.seriesIndex,
   seriesTotal: item.seriesTotal,
 }));
-const rssHref = locale === "es" ? "/rss.xml" : "/en/rss.xml";
+const rssHref = getLocalizedPath(locale, "/rss.xml");
 const glossaryHref = getLocalizedPath(locale, "/glosario");
 ---
 

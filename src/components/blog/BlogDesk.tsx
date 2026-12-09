@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { say, type Locale } from "../../i18n/locales";
 import type { SiteTranslations } from "../../i18n/translations";
 import { load, markRead, scream, write } from "../../lib/game";
 import { countFor, matches, norm, type FilterState } from "../../lib/filterPosts";
@@ -123,7 +124,7 @@ export default function BlogDesk({
   rssHref: string;
   glossaryHref: string;
   updated: string;
-  locale?: "es" | "en";
+  locale?: Locale;
 }) {
   const reduced = useMemo(
     () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -454,7 +455,7 @@ export default function BlogDesk({
           <div className={searchFocus ? "console is-hot" : "console"}>
             <div className="console-top">
               <span className="console-prompt">{labels.prompt}</span>
-              {isCommand && <em className="console-mode">{locale === "es" ? "comando" : "command"}</em>}
+              {isCommand && <em className="console-mode">{say(locale ?? "es", "comando", "command", "команда")}</em>}
               <span className="match-meter" aria-hidden="true">
                 <i style={{ transform: `scaleX(${matchRatio})` }} />
               </span>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { ACHIEVEMENTS, applySettings, load, onGame, setSetting, unlock, wipeSave, write, xpBar, rankOf, type Settings } from "../../lib/game";
+import { getLocalizedPath, say, type Locale } from "../../i18n/locales";
+import { ACHIEVEMENTS, achievementLabel, applySettings, load, onGame, rankLabel, setSetting, unlock, wipeSave, write, xpBar, rankOf, type Settings } from "../../lib/game";
 import { AsciiGhost, AsciiMoth, AsciiRaven, AsciiSpider } from "../ascii/AsciiBits";
 
 function beep() {
@@ -15,7 +16,7 @@ function beep() {
   osc.stop(ctx.currentTime + 0.05);
 }
 
-export default function GameLayer({ locale }: { locale: "es" | "en" }) {
+export default function GameLayer({ locale }: { locale: Locale }) {
   const [toast, setToast] = useState("");
   const [menu, setMenu] = useState(false);
   const [boot, setBoot] = useState("");
@@ -29,7 +30,7 @@ export default function GameLayer({ locale }: { locale: "es" | "en" }) {
     if (location.pathname.includes("404")) unlock("lost");
     const save = load();
     if (!save.booted) {
-      setBoot(locale === "es" ? "INICIALIZANDO EXPEDIENTES… [OK]" : "INITIALIZING FILES… [OK]");
+      setBoot(say(locale, "INICIALIZANDO EXPEDIENTES… [OK]", "INITIALIZING FILES… [OK]", "ИНИЦИАЛИЗАЦИЯ ДЕЛ… [OK]"));
       const skip = () => {
         const next = load();
         next.booted = true;
@@ -43,7 +44,7 @@ export default function GameLayer({ locale }: { locale: "es" | "en" }) {
     }
     if (!save.started) setStart(true);
     if (save.settings.narrator && save.read.length === 0) {
-      setNarrator(locale === "es" ? "Llegas tarde, becario. Hay 12 expedientes sobre la mesa." : "You are late, intern. Twelve files are on the desk.");
+      setNarrator(say(locale, "Llegas tarde, becario. Hay 12 expedientes sobre la mesa.", "You are late, intern. Twelve files are on the desk.", "Ты опоздал, стажёр. На столе двенадцать дел."));
     }
   }, [locale]);
 
@@ -52,7 +53,7 @@ export default function GameLayer({ locale }: { locale: "es" | "en" }) {
       const id = (detail as { id?: string })?.id;
       const item = ACHIEVEMENTS.find((entry) => entry.id === id);
       if (!item) return;
-      setToast(locale === "es" ? `LOGRO DESBLOQUEADO — ${item.es}` : `ACHIEVEMENT UNLOCKED — ${item.en}`);
+      setToast(say(locale, `LOGRO DESBLOQUEADO — ${achievementLabel(locale, item)}`, `ACHIEVEMENT UNLOCKED — ${achievementLabel(locale, item)}`, `ДОСТИЖЕНИЕ — ${achievementLabel(locale, item)}`));
       beep();
       const previous = document.title;
       document.title = `🏆 (1) FERRAN.LOG`;
@@ -76,7 +77,7 @@ export default function GameLayer({ locale }: { locale: "es" | "en" }) {
     const onShow = () => {
       if (document.hidden) return;
       const back = document.title;
-      document.title = locale === "es" ? "¡pulso detectado!" : "pulse detected!";
+      document.title = say(locale, "¡pulso detectado!", "pulse detected!", "пульс найден!");
       window.setTimeout(() => {
         if (document.title.startsWith("¡") || document.title.startsWith("pulse")) document.title = back.includes("señal") ? "FERRAN.LOG" : back;
       }, 2000);
@@ -102,7 +103,7 @@ export default function GameLayer({ locale }: { locale: "es" | "en" }) {
       console.log("help()  pista()  progreso()  secreto()");
     };
     host.pista = () => console.log("pie · alt · ls -la · :root · pista_9");
-    host.progreso = () => console.log(`${rankOf(load().xp).es}  ${load().xp} XP`);
+    host.progreso = () => console.log(`${rankLabel(locale, rankOf(load().xp))}  ${load().xp} XP`);
     host.secreto = () => console.log("03 · 13 · 43");
     const keys: string[] = [];
     const konami = "ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a";
@@ -124,12 +125,12 @@ export default function GameLayer({ locale }: { locale: "es" | "en" }) {
         setSettings(load().settings);
       }
       if (!typing && event.key === ".") {
-        window.location.href = locale === "en" ? "/en/blog" : "/blog";
+        window.location.href = getLocalizedPath(locale, "/blog");
       }
       if (!typing && (event.key === "g" || prefix === "g")) {
         if (event.key === "g") prefix = "g";
-        else if (event.key === "b") window.location.href = locale === "en" ? "/en/blog" : "/blog";
-        else if (event.key === "p") window.location.href = locale === "en" ? "/en/projects" : "/projects";
+        else if (event.key === "b") window.location.href = getLocalizedPath(locale, "/blog");
+        else if (event.key === "p") window.location.href = getLocalizedPath(locale, "/projects");
         else prefix = "";
       }
       keys.push(event.key);
@@ -267,7 +268,7 @@ export default function GameLayer({ locale }: { locale: "es" | "en" }) {
           </label>
           <label>TEXTO GRANDE <input type="checkbox" checked={settings.largeText} onChange={(event) => { setSetting("largeText", event.target.checked); setSettings(load().settings); }} /></label>
           <label>CONTRASTE <input type="checkbox" checked={settings.contrast} onChange={(event) => { setSetting("contrast", event.target.checked); setSettings(load().settings); }} /></label>
-          <p>{rankOf(saveNow.xp).es} [{xpBar(saveNow.xp)}]</p>
+          <p>{rankLabel(locale, rankOf(saveNow.xp))} [{xpBar(saveNow.xp)}]</p>
           {!wipeAsk ? <button type="button" onClick={() => setWipeAsk(true)}>BORRAR PROGRESO</button> : <button type="button" onClick={() => { wipeSave(); setWipeAsk(false); setMenu(false); }}>EXPEDIENTES INCINERADOS</button>}
           <button type="button" onClick={() => setMenu(false)}>esc</button>
         </div>

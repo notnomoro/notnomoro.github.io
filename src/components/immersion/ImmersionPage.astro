@@ -5,6 +5,7 @@ import { getCollection } from "astro:content";
 import { filterByLocale } from "../../lib/content";
 import { catalogPosts } from "../../lib/posts";
 import { getEntrySlug, getLocalizedPath, type Locale } from "../../i18n/locales";
+import { getTranslations } from "../../i18n/translations";
 
 interface Props {
   locale: Locale;
@@ -13,6 +14,7 @@ interface Props {
 }
 
 const { locale, page, title } = Astro.props;
+const t = getTranslations(locale);
 const posts = catalogPosts(filterByLocale(await getCollection("posts"), locale)).map((item) => ({
   slug: getEntrySlug(item.post.id),
   title: item.post.data.title,
@@ -27,6 +29,6 @@ const posts = catalogPosts(filterByLocale(await getCollection("posts"), locale))
     <p class="micro">{title}</p>
     <h1 class="font-display text-5xl uppercase">{title}</h1>
     <ImmersionHub client:idle page={page} locale={locale} posts={posts} />
-    <p class="desk-end"><a href={getLocalizedPath(locale, "/blog")}>{locale === "es" ? "Volver al blog" : "Back to the blog"}</a></p>
+    <p class="desk-end"><a href={getLocalizedPath(locale, "/blog")}>{t.blog.back}</a></p>
   </main>
 </BaseLayout>

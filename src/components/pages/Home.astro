@@ -71,7 +71,7 @@ const blog = getLocalizedPath(locale, "/blog");
   <section id="stack" class="border-t border-grid bg-black px-[5vw] py-24">
     {
       Object.entries(t.skills)
-        .filter(([group]) => group !== "Publicado" && group !== "Published")
+        .filter(([group]) => group !== "Publicado" && group !== "Published" && group !== "Опубликовано")
         .map(([group, items]) => (
           <div class="mb-8 last:mb-0">
             <p class="micro mb-3">{group}</p>
@@ -98,7 +98,7 @@ const blog = getLocalizedPath(locale, "/blog");
   </section>
 
   <ProjectGrid locale={locale} />
-  <Footer />
+  <Footer locale={locale} />
   <script>
     const fitName = () => {
       const title = document.querySelector(".identity h1");

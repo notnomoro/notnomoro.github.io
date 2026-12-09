@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { say, type Locale } from "../../i18n/locales";
 import { markRead, noteOpen, unlock } from "../../lib/game";
 import PixelMoth from "./PixelMoth";
 
@@ -25,14 +26,14 @@ export default function PostPlay({
   estimate,
 }: {
   slug: string;
-  locale: "es" | "en";
+  locale: Locale;
   estimate: string;
 }) {
   const [elapsed, setElapsed] = useState(0);
   const [closed, setClosed] = useState(false);
   const [shut, setShut] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const es = locale === "es";
+  const label = (es: string, en: string, ru: string) => say(locale, es, en, ru);
   const goal = estimateSeconds(estimate);
   const filled = goal > 0 ? Math.min(8, Math.round((elapsed / goal) * 8)) : 0;
 
@@ -76,11 +77,11 @@ export default function PostPlay({
 
   return (
     <>
-      <aside className={shut ? "read-float is-shut" : "read-float"} aria-label={es ? "Tiempo de lectura" : "Reading time"}>
+      <aside className={shut ? "read-float is-shut" : "read-float"} aria-label={label("Tiempo de lectura", "Reading time", "Время чтения")}>
         <span className="read-float-stripe" aria-hidden="true" />
         <PixelMoth reduced={reduced} />
         <div className="read-float-copy">
-          <p className="read-float-kicker">{es ? "Llevas" : "Spent"}</p>
+          <p className="read-float-kicker">{label("Llevas", "Spent", "Прошло")}</p>
           <p className="read-float-time">{clock(elapsed)}</p>
           <p className="read-float-est">{estimate}</p>
           <span className="read-meter" aria-hidden="true">
@@ -94,7 +95,7 @@ export default function PostPlay({
           type="button"
           className="read-float-min"
           aria-expanded={!shut}
-          aria-label={shut ? (es ? "Abrir el contador" : "Open the timer") : (es ? "Plegar el contador" : "Fold the timer")}
+          aria-label={shut ? label("Abrir el contador", "Open the timer", "Открыть счётчик") : label("Plegar el contador", "Fold the timer", "Свернуть счётчик")}
           onClick={toggleShut}
         >
           {shut ? "+" : "–"}

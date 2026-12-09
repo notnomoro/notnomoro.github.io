@@ -39,6 +39,7 @@ const posts = defineCollection({
     order: z.number(),
     series: z.enum(["en-una-frase"]).optional(),
     date: z.coerce.date(),
+    stamp: z.enum(["root", "revshell", "none"]).default("root"),
   }),
 });
 

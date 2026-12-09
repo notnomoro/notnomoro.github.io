@@ -6,7 +6,7 @@ import {
   type TerminalLine,
 } from "../../lib/terminal";
 import { siteConfig } from "../../data/site.config";
-import type { Locale } from "../../i18n/locales";
+import { say, type Locale } from "../../i18n/locales";
 
 interface LiveTerminalProps {
   locale: Locale;
@@ -141,10 +141,12 @@ export default function LiveTerminal({ locale, bootSequence }: LiveTerminalProps
     [appendOutput, input, locale],
   );
 
-  const hint =
-    locale === "es"
-      ? "Puedes escribir aquí. Prueba help y pulsa Enter."
-      : "You can type here. Try help and press Enter.";
+  const hint = say(
+    locale,
+    "Puedes escribir aquí. Prueba help y pulsa Enter.",
+    "You can type here. Try help and press Enter.",
+    "Можно писать здесь. Попробуй help и нажми Enter.",
+  );
 
   return (
     <div

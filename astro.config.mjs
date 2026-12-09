@@ -22,13 +22,13 @@ export default defineConfig({
       filter: (page) => !page.includes("/404"),
       i18n: {
         defaultLocale: "es",
-        locales: { es: "es-ES", en: "en-US" },
+        locales: { es: "es-ES", en: "en-US", ru: "ru-RU" },
       },
     }),
   ],
   i18n: {
     defaultLocale: "es",
-    locales: ["es", "en"],
+    locales: ["es", "en", "ru"],
     routing: {
       prefixDefaultLocale: false,
     },

@@ -4,7 +4,7 @@ import Nav from "./Nav.astro";
 import SkullLoader from "../blog/SkullLoader.astro";
 import GameLayer from "../game/GameLayer";
 import { siteConfig } from "../../data/site.config";
-import { getLocalizedPath, type Locale } from "../../i18n/locales";
+import { getLocalizedPath, locales, stripLocale, type Locale } from "../../i18n/locales";
 import { getTranslations } from "../../i18n/translations";
 
 interface Props {
@@ -31,14 +31,16 @@ const {
 const t = getTranslations(locale);
 const pageTitle = title ?? t.meta.title;
 const pageDescription = clipDescription(description ?? t.meta.description);
-const barePath = currentPath.replace(/^\/(es|en)(?=\/|$)/, "") || "/";
+const barePath = stripLocale(currentPath);
 const withSlash = (path: string) => (path === "/" || path.endsWith("/") ? path : `${path}/`);
 const canonicalPath = withSlash(getLocalizedPath(locale, barePath));
 const canonicalUrl = new URL(canonicalPath, siteConfig.url).href;
-const esUrl = new URL(withSlash(getLocalizedPath("es", barePath)), siteConfig.url).href;
-const enUrl = new URL(withSlash(getLocalizedPath("en", barePath)), siteConfig.url).href;
+const alternateUrls = Object.fromEntries(
+  locales.map((code) => [code, new URL(withSlash(getLocalizedPath(code, barePath)), siteConfig.url).href]),
+) as Record<Locale, string>;
 const imageUrl = new URL(ogImage ?? "/og-image.png", siteConfig.url).href;
-const rssHref = new URL(locale === "es" ? "/rss.xml" : "/en/rss.xml", siteConfig.url).href;
+const rssHref = new URL(getLocalizedPath(locale, "/rss.xml"), siteConfig.url).href;
+const ogLocales: Record<Locale, string> = { es: "es_ES", en: "en_US", ru: "ru_RU" };
 const personId = new URL("/#person", siteConfig.url).href;
 const websiteId = new URL("/#website", siteConfig.url).href;
 const showAlternates = alternates && !noindex;
@@ -73,7 +75,7 @@ const jsonLd = {
       "@id": websiteId,
       url: siteConfig.url,
       name: siteConfig.name,
-      inLanguage: ["es", "en"],
+      inLanguage: ["es", "en", "ru"],
       publisher: { "@id": personId },
     },
     ...(ogType === "article"
@@ -116,9 +118,10 @@ function clipDescription(value: string) {
     <meta name="theme-color" content="#000000" />
     <meta name="generator" content={Astro.generator} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
-    {showAlternates && <link rel="alternate" hreflang="es" href={esUrl} />}
-    {showAlternates && <link rel="alternate" hreflang="en" href={enUrl} />}
-    {showAlternates && <link rel="alternate" hreflang="x-default" href={esUrl} />}
+    {showAlternates && <link rel="alternate" hreflang="es" href={alternateUrls.es} />}
+    {showAlternates && <link rel="alternate" hreflang="en" href={alternateUrls.en} />}
+    {showAlternates && <link rel="alternate" hreflang="ru" href={alternateUrls.ru} />}
+    {showAlternates && <link rel="alternate" hreflang="x-default" href={alternateUrls.es} />}
     <link rel="alternate" type="application/rss+xml" title={t.meta.blogTitle} href={rssHref} />
     {siteConfig.social.map((item) => <link rel="me" href={item.href} />)}
     <meta property="og:title" content={pageTitle} />
@@ -126,8 +129,10 @@ function clipDescription(value: string) {
     <meta property="og:type" content={ogType === "article" ? "article" : "website"} />
     {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:site_name" content={siteConfig.name} />
-    <meta property="og:locale" content={locale === "es" ? "es_ES" : "en_US"} />
-    <meta property="og:locale:alternate" content={locale === "es" ? "en_US" : "es_ES"} />
+    <meta property="og:locale" content={ogLocales[locale]} />
+    {locales
+      .filter((code) => code !== locale)
+      .map((code) => <meta property="og:locale:alternate" content={ogLocales[code]} />)}
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />

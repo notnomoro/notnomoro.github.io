@@ -147,6 +147,7 @@ export type SiteTranslations = {
     home: string;
   };
   homeLink: string;
+  email: string;
 };
 
 export const es: SiteTranslations = {
@@ -375,6 +376,7 @@ export const es: SiteTranslations = {
     home: "[ ./return_home.sh ]",
   },
   homeLink: "[ ← inicio ]",
+  email: "Correo",
 };
 
 export const en: SiteTranslations = {
@@ -603,9 +605,239 @@ export const en: SiteTranslations = {
     home: "[ ./return_home.sh ]",
   },
   homeLink: "[ ← home ]",
+  email: "Email",
 };
 
-const dictionaries: Record<Locale, SiteTranslations> = { es, en };
+export const ru: SiteTranslations = {
+  meta: {
+    title: "Ferrán Ortega | Наступательная безопасность",
+    description:
+      "Ferrán Ortega. Наступательная безопасность, phpwn (php2shell), Teams Scraper и Plano — расширение, которое убирает рекламу YouTube.",
+    projectsDescription:
+      "phpwn, Teams Scraper и Plano: публичные инструменты Ferrán Ortega.",
+    ogImageAlt: "Ferrán Ortega, наступательная безопасность",
+    projectsTitle: "Проекты | Ferrán Ortega",
+    blogTitle: "Блог | Ferrán Ortega",
+    blogDescription:
+      "Заметки Ferrán Ortega о bug bounty, пентесте, Hack The Box и приватности. Без процедур атаки.",
+    caseStudySuffix: "Разбор",
+    notFoundTitle: "404 | Команда не найдена",
+  },
+  nav: {
+    home: "начало",
+    about: "обо мне",
+    systems: "системы",
+    projects: "проекты",
+    blog: "блог",
+    ops: "ops",
+    contact: "контакт",
+    langSwitch: "ES",
+    menu: "Меню",
+  },
+  jump: {
+    label: "Перейти",
+    projects: "Проекты",
+    blog: "Блог",
+    about: "Обо мне",
+    contact: "Контакт",
+  },
+  blog: {
+    kicker: "Заметки",
+    intro:
+      "Bug bounty, пентест, Hack The Box и приватность. Здесь — суждение. Процедура уязвимости остаётся в закрытом отчёте или в лаборатории.",
+    all: "Все",
+    read: "Читать",
+    back: "Назад в блог",
+    clear: "Очистить",
+    random: "Случайная",
+    empty: "0 совпадений. Даже с OSINT.",
+    stamp: "Отметить",
+    stampOn: "Прочитано ✓",
+    prompt: "notnomoro:~$",
+    copy: "Копировать ссылку",
+    copied: "ССЫЛКА СКОПИРОВАНА ✓",
+    related: "Связанные",
+    otherPosts: "Другие посты",
+    next: "Дальше",
+    prev: "Назад",
+    toc: "Содержание",
+    results: "заметок",
+    filters: "Фильтры",
+    filesRead: "дел прочитано",
+    footerEnd: "КОНЕЦ ПЕРЕДАЧИ",
+    footerUp: "Наверх",
+    footerUpdated: "Обновлено",
+    rss: "RSS",
+    signal: "СИГНАЛ",
+    seriesName: "ОДНОЙ ФРАЗОЙ",
+    cheats: "?",
+    cheatTitle: "Шпаргалка",
+    cheatItems: [
+      { keys: "/", text: "поиск" },
+      { keys: "j k", text: "двигать выбор" },
+      { keys: "↑ ↓", text: "подсказки при наборе; история, если это команда" },
+      { keys: "enter", text: "открыть заметку" },
+      { keys: "esc", text: "закрыть шпаргалку или очистить" },
+      { keys: "?", text: "эта шпаргалка" },
+    ],
+    commands: {
+      help: "help      список команд\nls        список заметок\ncat idor  открыть заметку\nrandom    непрочитанная\nclear     сбросить фильтры\nwhoami    кто пишет",
+      sudo: "nice try",
+      exit: "выхода нет, только разборы",
+      crashed: "сигнал потерян",
+      catMiss: "такой заметки нет",
+      unknown: "не существует",
+    },
+    whoami: "Наступательная безопасность. Ищу совместные проекты.",
+    topics: {
+      "bug-bounty": "Bug bounty",
+      pentest: "Пентест",
+      hackthebox: "Hack The Box",
+      privacy: "Приватность",
+    },
+    banks: {
+      topic: "Тема",
+      technique: "Техника",
+      platform: "Площадка",
+      level: "Уровень",
+    },
+    techniques: {
+      xss: "XSS",
+      ssrf: "SSRF",
+      idor: "IDOR",
+      sqli: "SQLi",
+      recon: "Разведка",
+      auth: "Аутентификация",
+      privesc: "Привилегии",
+      privacy: "Локальные данные",
+    },
+    platforms: {
+      htb: "HTB",
+      tryhackme: "TryHackMe",
+      portswigger: "PortSwigger",
+      bounty: "Программа bug bounty",
+      lab: "Своя лаборатория",
+    },
+    levels: {
+      intro: "Введение",
+      medio: "Средний",
+    },
+    searchPlaceholder: "техника, площадка или идея (например отчёт, скоуп, idor)",
+    where: "Где",
+    sort: "Порядок",
+    sortRecent: "Сначала новые",
+    sortOld: "Сначала старые",
+    sortShort: "Сначала короткие",
+    sortIntro: "Сначала введение",
+    hideRead: "Скрыть прочитанные",
+    filtering: "Фильтр",
+    progress: "Твой прогресс",
+    randomUnread: "Случайная (непрочитанная)",
+    startHere: "Начни здесь",
+    startWhy: "Сначала скоуп, потом наблюдение, потом сессия, и в конце — как пишется отчёт.",
+    techniquesAz: "Техники А–Я",
+    seriesHeading: "Серии",
+    seriesPhrase: "Одной фразой",
+    seriesPhraseBlurb: "Одна идея, без процедуры.",
+    seriesCriterion: "Суждение",
+    seriesCriterionBlurb: "Как решать, а не как эксплуатировать.",
+    closed: "дело закрыто",
+    glossary: "Глоссарий",
+    suggestions: ["recon", "отчёт", "скоуп"],
+    topicsWord: "темы",
+    techsWord: "техники",
+    lastWord: "последняя",
+    shortcuts: "/ поиск · j k движение · enter открыть · ? шпаргалка",
+  },
+  sections: {
+    systems: {
+      title: "Системы и потоки",
+      intro:
+        "Продакшен-инфраструктура, пайплайны автоматизации и рабочие потоки — слой, где сервисы встречаются с настоящими ограничениями деплоя.",
+    },
+    projects: {
+      title: "Проекты",
+    },
+    ops: {
+      title: "Текущие операции",
+      intro:
+        "Активные лаборатории, исследования по безопасности и непрерывное обучение — доказательство, что терминал всё ещё запущен.",
+    },
+  },
+  bio: "Наступательная безопасность. Ищу совместные проекты.",
+  terminal: {
+    bootSequence: [
+      "> Ferrán Ortega",
+      "> Наступательная безопасность",
+      "> phpwn (php2shell), teams-scraper, plano",
+    ],
+    logs: [],
+    help: [
+      "Доступные команды:",
+      "  help      — список команд",
+      "  status    — над чем я работаю",
+      "  whoami    — имя и фокус",
+      "  skills    — навыки по группам",
+      "  projects  — избранные разборы",
+      "  blog      — заметки с практики",
+      "  clear     — очистить терминал",
+    ],
+    projectsList: [
+      "Опубликовано:",
+      "  /ru/projects/phpwn",
+      "  https://github.com/notnomoro/phpwn",
+      "  /ru/projects/teams-scraper",
+      "  https://notnomoro.github.io/teams-scraper-wiki/",
+      "  /ru/projects/plano",
+      "  https://github.com/notnomoro/plano",
+    ],
+    unknownCommand: (input) =>
+      `команда не найдена: ${input}. Напиши help, чтобы увидеть команды.`,
+  },
+  whoami: {
+    role: "Наступательная безопасность",
+    location: "Ищу сотрудничество",
+  },
+  status: {
+    focus: "Наступательная безопасность",
+    activeLabs: ["phpwn", "teams-scraper", "plano"],
+    lastDeploy: "notnomoro.github.io",
+    focusLabel: "Фокус",
+    labsLabel: "Опубликовано",
+    deployLabel: "Последний деплой",
+  },
+  skills: {
+    Языки: ["C", "C#", "Python", "Rust", "Go", "JavaScript"],
+    Технологии: ["Selenium", "SQLite", "HTML", "CSS", "Manifest V3", "Docker", "Astro"],
+    Опубликовано: ["phpwn / php2shell", "Teams Scraper", "Plano"],
+  },
+  caseStudy: {
+    back: "[ ← назад к проектам ]",
+    viewRepo: "[ репозиторий ]",
+    liveDemo: "[ живое демо ]",
+    problem: "Проблема",
+    stack: "Стек",
+    execution: "Выполнение",
+    architecture: "Архитектура",
+    results: "Результаты",
+    extendedNotes: "Подробные заметки",
+    gallery: "Снимки",
+  },
+  opsStatus: {
+    active: "активно",
+    completed: "завершено",
+    research: "исследование",
+  },
+  opsUpdated: "обновлено",
+  notFound: {
+    error: "> Ошибка: команда не найдена",
+    home: "[ ./return_home.sh ]",
+  },
+  homeLink: "[ ← начало ]",
+  email: "Почта",
+};
+
+const dictionaries: Record<Locale, SiteTranslations> = { es, en, ru };
 
 export function getTranslations(locale: Locale): SiteTranslations {
   return dictionaries[locale];

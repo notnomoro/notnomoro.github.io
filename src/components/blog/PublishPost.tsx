@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { say, type Locale } from "../../i18n/locales";
 
 const MAX = 200_000;
 
@@ -6,8 +7,8 @@ function isMarkdown(file: File) {
   return /\.(md|markdown)$/i.test(file.name);
 }
 
-export default function PublishPost({ locale }: { locale: "es" | "en" }) {
-  const es = locale === "es";
+export default function PublishPost({ locale }: { locale: Locale }) {
+  const line = (es: string, en: string, ru: string) => say(locale, es, en, ru);
   const [drag, setDrag] = useState(false);
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
@@ -17,12 +18,12 @@ export default function PublishPost({ locale }: { locale: "es" | "en" }) {
     const list = [...files].filter(isMarkdown);
     if (!list.length) {
       setFailed(true);
-      setMessage(es ? "Solo entra un .md." : "Only a .md file gets in.");
+      setMessage(line("Solo entra un .md.", "Only a .md file gets in.", "Заходит только .md."));
       return;
     }
     if (list.some((file) => file.size > MAX)) {
       setFailed(true);
-      setMessage(es ? "Ese archivo pesa más de 200 KB." : "That file is over 200 KB.");
+      setMessage(line("Ese archivo pesa más de 200 KB.", "That file is over 200 KB.", "Этот файл тяжелее 200 КБ."));
       return;
     }
     setBusy(true);
@@ -39,7 +40,7 @@ export default function PublishPost({ locale }: { locale: "es" | "en" }) {
         const payload = (await response.json().catch(() => null)) as { error?: string; href?: string } | null;
         if (!response.ok) {
           setFailed(true);
-          setMessage(payload?.error || (es ? "No se guardó." : "It was not saved."));
+          setMessage(payload?.error || line("No se guardó.", "It was not saved.", "Не сохранилось."));
           setBusy(false);
           return;
         }
@@ -47,7 +48,7 @@ export default function PublishPost({ locale }: { locale: "es" | "en" }) {
       }
     } catch {
       setFailed(true);
-      setMessage(es ? "El servidor de desarrollo no contestó." : "The dev server did not answer.");
+      setMessage(line("El servidor de desarrollo no contestó.", "The dev server did not answer.", "Сервер разработки не ответил."));
       setBusy(false);
       return;
     }
@@ -70,16 +71,18 @@ export default function PublishPost({ locale }: { locale: "es" | "en" }) {
       }}
     >
       <div>
-        <p>{es ? "Publicar en el blog" : "Publish to the blog"}</p>
+        <p>{line("Publicar en el blog", "Publish to the blog", "Опубликовать в блоге")}</p>
         <p className="publish-hint">
-          {es
-            ? `El archivo se guarda en src/content/posts/${locale} y entra en esta lista.`
-            : `The file is saved in src/content/posts/${locale} and joins this list.`}
+          {line(
+            `El archivo se guarda en src/content/posts/${locale} y entra en esta lista.`,
+            `The file is saved in src/content/posts/${locale} and joins this list.`,
+            `Файл сохраняется в src/content/posts/${locale} и попадает в этот список.`,
+          )}
         </p>
         {message && <p className={failed ? "note-pad-error" : "publish-hint"} role={failed ? "alert" : "status"}>{message}</p>}
       </div>
       <label className={busy ? "hit is-busy" : "hit"}>
-        {busy ? (es ? "Guardando" : "Saving") : (es ? "Subir .md" : "Upload .md")}
+        {busy ? line("Guardando", "Saving", "Сохраняю") : line("Subir .md", "Upload .md", "Загрузить .md")}
         <input
           className="file-input"
           type="file"

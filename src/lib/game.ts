@@ -1,3 +1,5 @@
+import type { Locale } from "../i18n/locales";
+
 export const SAVE_KEY = "ferran.save.v1";
 export const READ_KEY = "notnomoro-blog-read";
 
@@ -50,36 +52,50 @@ export type Save = {
   dwell: Record<string, number>;
 };
 
-export type Rank = { xp: number; id: string; es: string; en: string; prompt: string };
+export type Rank = { xp: number; id: string; es: string; en: string; ru: string; prompt: string };
 
 export const RANKS: Rank[] = [
-  { xp: 0, id: "becario", es: "Becario de guardia", en: "Duty intern", prompt: "becario" },
-  { xp: 50, id: "rastreador", es: "Rastreador de pistas", en: "Clue tracker", prompt: "rastreador" },
-  { xp: 150, id: "analista", es: "Analista de expedientes", en: "Case analyst", prompt: "analista" },
-  { xp: 300, id: "cazador", es: "Cazador de bugs", en: "Bug hunter", prompt: "cazador" },
-  { xp: 600, id: "detective", es: "Detective del alcance", en: "Scope detective", prompt: "detective" },
-  { xp: 1000, id: "fantasma", es: "Fantasma del SOC", en: "SOC ghost", prompt: "fantasma" },
-  { xp: 1337, id: "leyenda", es: "Leyenda", en: "Legend", prompt: "root" },
+  { xp: 0, id: "becario", es: "Becario de guardia", en: "Duty intern", ru: "Дежурный стажёр", prompt: "becario" },
+  { xp: 50, id: "rastreador", es: "Rastreador de pistas", en: "Clue tracker", ru: "Следопыт", prompt: "rastreador" },
+  { xp: 150, id: "analista", es: "Analista de expedientes", en: "Case analyst", ru: "Аналитик дел", prompt: "analista" },
+  { xp: 300, id: "cazador", es: "Cazador de bugs", en: "Bug hunter", ru: "Охотник за багами", prompt: "cazador" },
+  { xp: 600, id: "detective", es: "Detective del alcance", en: "Scope detective", ru: "Детектив скоупа", prompt: "detective" },
+  { xp: 1000, id: "fantasma", es: "Fantasma del SOC", en: "SOC ghost", ru: "Призрак SOC", prompt: "fantasma" },
+  { xp: 1337, id: "leyenda", es: "Leyenda", en: "Legend", ru: "Легенда", prompt: "root" },
 ];
 
-export const ACHIEVEMENTS: { id: string; es: string; en: string; hint: string; hintEn: string }[] = [
-  { id: "first", es: "Primer expediente", en: "First file", hint: "Lee una nota.", hintEn: "Read one note." },
-  { id: "night", es: "Noctámbulo", en: "Night owl", hint: "Lee entre medianoche y las cinco.", hintEn: "Read between midnight and five." },
-  { id: "all", es: "Completista", en: "Completionist", hint: "Lee las doce notas.", hintEn: "Read all twelve notes." },
-  { id: "library", es: "Ratón de biblioteca", en: "Library mouse", hint: "Abre cinco notas en un día.", hintEn: "Open five notes in one day." },
-  { id: "source", es: "Lector de código fuente", en: "Source reader", hint: "Encuentra la flag del HTML.", hintEn: "Find the HTML flag." },
-  { id: "console", es: "Curioso de consola", en: "Console curious", hint: "Escribe help() en la consola.", hintEn: "Type help() in the console." },
-  { id: "moth", es: "Depurador literal", en: "Literal debugger", hint: "Aplasta a la polilla.", hintEn: "Swat the moth." },
-  { id: "lost", es: "Tú no deberías estar aquí", en: "You should not be here", hint: "Visita la 404.", hintEn: "Visit the 404." },
-  { id: "veteran", es: "Perro viejo", en: "Old hand", hint: "Vuelve siete días distintos.", hintEn: "Come back on seven different days." },
-  { id: "random", es: "Al azar total", en: "Pure chance", hint: "Pulsa Al azar diez veces.", hintEn: "Hit Random ten times." },
-  { id: "poly", es: "Políglota", en: "Polyglot", hint: "Cambia de idioma y vuelve.", hintEn: "Switch language and come back." },
-  { id: "keys", es: "Sin ratón", en: "No mouse", hint: "Abre una nota con j, k y enter.", hintEn: "Open a note with j, k, and enter." },
-  { id: "fast", es: "Lector veloz", en: "Speed reader", hint: "Termina una nota antes del estimado.", hintEn: "Finish a note under the estimate." },
-  { id: "patient", es: "Paciencia de detective", en: "Detective patience", hint: "Quédate cinco minutos en una nota.", hintEn: "Stay five minutes on one note." },
-  { id: "print", es: "Impresión digital", en: "Printed file", hint: "Imprime un expediente.", hintEn: "Print a file." },
-  { id: "scope", es: "Alcance respetado", en: "Scope respected", hint: "Lee Parar es parte del trabajo hasta el final.", hintEn: "Read Stopping is part of the work to the end." },
+export function rankLabel(locale: Locale, rank: Rank): string {
+  return rank[locale];
+}
+
+export const ACHIEVEMENTS: { id: string; es: string; en: string; ru: string; hint: string; hintEn: string; hintRu: string }[] = [
+  { id: "first", es: "Primer expediente", en: "First file", ru: "Первое дело", hint: "Lee una nota.", hintEn: "Read one note.", hintRu: "Прочитай одну заметку." },
+  { id: "night", es: "Noctámbulo", en: "Night owl", ru: "Полуночник", hint: "Lee entre medianoche y las cinco.", hintEn: "Read between midnight and five.", hintRu: "Читай между полуночью и пятью." },
+  { id: "all", es: "Completista", en: "Completionist", ru: "Завершитель", hint: "Lee las doce notas.", hintEn: "Read all twelve notes.", hintRu: "Прочитай все двенадцать заметок." },
+  { id: "library", es: "Ratón de biblioteca", en: "Library mouse", ru: "Библиотечная мышь", hint: "Abre cinco notas en un día.", hintEn: "Open five notes in one day.", hintRu: "Открой пять заметок за день." },
+  { id: "source", es: "Lector de código fuente", en: "Source reader", ru: "Читатель исходника", hint: "Encuentra la flag del HTML.", hintEn: "Find the HTML flag.", hintRu: "Найди флаг в HTML." },
+  { id: "console", es: "Curioso de consola", en: "Console curious", ru: "Любопытный из консоли", hint: "Escribe help() en la consola.", hintEn: "Type help() in the console.", hintRu: "Напиши help() в консоли." },
+  { id: "moth", es: "Depurador literal", en: "Literal debugger", ru: "Буквальный отладчик", hint: "Aplasta a la polilla.", hintEn: "Swat the moth.", hintRu: "Прихлопни мотылька." },
+  { id: "lost", es: "Tú no deberías estar aquí", en: "You should not be here", ru: "Тебе здесь не место", hint: "Visita la 404.", hintEn: "Visit the 404.", hintRu: "Открой 404." },
+  { id: "veteran", es: "Perro viejo", en: "Old hand", ru: "Старый волк", hint: "Vuelve siete días distintos.", hintEn: "Come back on seven different days.", hintRu: "Вернись в семь разных дней." },
+  { id: "random", es: "Al azar total", en: "Pure chance", ru: "Чистый случай", hint: "Pulsa Al azar diez veces.", hintEn: "Hit Random ten times.", hintRu: "Нажми «Случайная» десять раз." },
+  { id: "poly", es: "Políglota", en: "Polyglot", ru: "Полиглот", hint: "Cambia de idioma y vuelve.", hintEn: "Switch language and come back.", hintRu: "Смени язык и вернись." },
+  { id: "keys", es: "Sin ratón", en: "No mouse", ru: "Без мыши", hint: "Abre una nota con j, k y enter.", hintEn: "Open a note with j, k, and enter.", hintRu: "Открой заметку через j, k и enter." },
+  { id: "fast", es: "Lector veloz", en: "Speed reader", ru: "Быстрый читатель", hint: "Termina una nota antes del estimado.", hintEn: "Finish a note under the estimate.", hintRu: "Закончи заметку раньше оценки." },
+  { id: "patient", es: "Paciencia de detective", en: "Detective patience", ru: "Терпение детектива", hint: "Quédate cinco minutos en una nota.", hintEn: "Stay five minutes on one note.", hintRu: "Останься на заметке пять минут." },
+  { id: "print", es: "Impresión digital", en: "Printed file", ru: "Печатное дело", hint: "Imprime un expediente.", hintEn: "Print a file.", hintRu: "Напечатай дело." },
+  { id: "scope", es: "Alcance respetado", en: "Scope respected", ru: "Скоуп соблюдён", hint: "Lee Parar es parte del trabajo hasta el final.", hintEn: "Read Stopping is part of the work to the end.", hintRu: "Дочитай «Остановиться — часть работы»." },
 ];
+
+export function achievementLabel(locale: Locale, item: (typeof ACHIEVEMENTS)[number]): string {
+  return item[locale];
+}
+
+export function achievementHint(locale: Locale, item: (typeof ACHIEVEMENTS)[number]): string {
+  if (locale === "es") return item.hint;
+  if (locale === "ru") return item.hintRu;
+  return item.hintEn;
+}
 
 const bus = new EventTarget();
 let checking = false;

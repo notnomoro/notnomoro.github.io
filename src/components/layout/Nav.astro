@@ -1,6 +1,5 @@
 ---
-import type { Locale } from "../../i18n/locales";
-import { getLocalizedPath, switchLocalePath } from "../../i18n/locales";
+import { getLocalizedPath, localeLabels, locales, stripLocale, type Locale } from "../../i18n/locales";
 import { getTranslations } from "../../i18n/translations";
 import NavXp from "../game/NavXp";
 
@@ -23,8 +22,7 @@ const links = [
   { href: `${home}#contact`, label: t.nav.contact },
 ];
 
-const langHref = switchLocalePath(locale, currentPath);
-const langLabel = t.nav.langSwitch;
+const barePath = stripLocale(currentPath);
 ---
 
 <nav class="site-nav" aria-label={t.jump.label}>
@@ -42,11 +40,22 @@ const langLabel = t.nav.langSwitch;
       ))
     }
     {
-      showLang && (
-        <a class="hit" href={langHref} aria-label={`Switch language to ${langLabel}`}>
-          {langLabel}
-        </a>
-      )
+      showLang &&
+        locales.map((code) => {
+          const label = localeLabels[code];
+          if (code === locale) {
+            return (
+              <span class="hit is-on" lang={code} aria-current="page">
+                {label}
+              </span>
+            );
+          }
+          return (
+            <a class="hit" href={getLocalizedPath(code, barePath)} hrefLang={code} lang={code}>
+              {label}
+            </a>
+          );
+        })
     }
   </div>
 </nav>

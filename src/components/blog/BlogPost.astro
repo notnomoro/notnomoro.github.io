@@ -37,7 +37,8 @@ const number = String(current?.number ?? 0).padStart(2, "0");
 const seriesIndex = String(current?.seriesIndex ?? 0).padStart(2, "0");
 const seriesTotal = String(current?.seriesTotal ?? 0).padStart(2, "0");
 const updated = catalog[catalog.length - 1]?.post.data.date.toISOString().slice(0, 10) ?? date;
-const rssHref = locale === "es" ? "/rss.xml" : "/en/rss.xml";
+const rssHref = getLocalizedPath(locale, "/rss.xml");
+const stamp = post.data.stamp;
 const gloss = glossary[locale];
 ---
 
@@ -97,6 +98,7 @@ const gloss = glossary[locale];
           <article class="case-copy note-body max-w-3xl text-sm leading-7 text-[#d7efe4]">
             <Content />
           </article>
+          {stamp !== "none" && <div data-stamp={stamp}></div>}
         </div>
       </div>
       <div class="note-rack">
@@ -137,6 +139,7 @@ const gloss = glossary[locale];
       </footer>
     </div>
   </main>
+  <script is:inline src="/intrusive-stamp.js" defer></script>
   <script is:inline define:vars={{ gloss, signalLabel: t.blog.signal }}>
     const copy = document.querySelector("#copy-link");
     const label = copy?.getAttribute("data-label") ?? "";

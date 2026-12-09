@@ -111,8 +111,8 @@ async function savePost(server, req, res) {
   try {
     const raw = await readBody(req);
     const payload = JSON.parse(raw);
-    const locale = payload.locale === "en" ? "en" : payload.locale === "es" ? "es" : "";
-    const say = locale === "en";
+    const locale = payload.locale === "en" || payload.locale === "ru" || payload.locale === "es" ? payload.locale : "";
+    const msg = (es, en, ru) => (locale === "ru" ? ru : locale === "en" ? en : es);
     if (!locale) {
       send(res, 400, { error: "locale" });
       return;
@@ -120,15 +120,17 @@ async function savePost(server, req, res) {
     const filename = slugName(payload.name ?? "");
     const source = typeof payload.source === "string" ? payload.source : "";
     if (!filename || !source.trim()) {
-      send(res, 400, { error: say ? "The file needs a name and some text." : "El archivo necesita nombre y texto." });
+      send(res, 400, { error: msg("El archivo necesita nombre y texto.", "The file needs a name and some text.", "Файлу нужны имя и текст.") });
       return;
     }
     const parsed = parseFront(source);
     if (!parsed) {
       send(res, 400, {
-        error: say
-          ? "The note needs frontmatter between --- lines."
-          : "La nota necesita metadatos entre líneas ---.",
+        error: msg(
+          "La nota necesita metadatos entre líneas ---.",
+          "The note needs frontmatter between --- lines.",
+          "Заметке нужны метаданные между строками ---.",
+        ),
       });
       return;
     }
@@ -144,19 +146,27 @@ async function savePost(server, req, res) {
     if (!parsed.body) missing.push("body");
     if (missing.length) {
       send(res, 400, {
-        error: say ? `Missing or invalid: ${missing.join(", ")}.` : `Falta o no vale: ${missing.join(", ")}.`,
+        error: msg(
+          `Falta o no vale: ${missing.join(", ")}.`,
+          `Missing or invalid: ${missing.join(", ")}.`,
+          `Не хватает или неверно: ${missing.join(", ")}.`,
+        ),
       });
       return;
     }
     const dir = path.resolve(root, "src", "content", "posts", locale);
     const filePath = path.resolve(dir, filename);
     if (!filePath.startsWith(dir + path.sep)) {
-      send(res, 400, { error: say ? "Bad file name." : "Nombre de archivo no válido." });
+      send(res, 400, { error: msg("Nombre de archivo no válido.", "Bad file name.", "Негодное имя файла.") });
       return;
     }
     if (fs.existsSync(filePath)) {
       send(res, 409, {
-        error: say ? `${filename} is already in the folder.` : `${filename} ya está en la carpeta.`,
+        error: msg(
+          `${filename} ya está en la carpeta.`,
+          `${filename} is already in the folder.`,
+          `${filename} уже лежит в папке.`,
+        ),
       });
       return;
     }
@@ -181,7 +191,7 @@ async function savePost(server, req, res) {
     send(res, 200, {
       ok: true,
       file: `${locale}/${filename}`,
-      href: locale === "en" ? `/en/blog/${slug}` : `/blog/${slug}`,
+      href: locale === "es" ? `/blog/${slug}` : `/${locale}/blog/${slug}`,
     });
   } catch (error) {
     console.error(error);

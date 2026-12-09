@@ -6,7 +6,7 @@ import { catalogPosts } from "../../lib/posts";
 
 const pages: Record<string, { title: string; number: string }> = {};
 
-for (const locale of ["es", "en"] as const satisfies readonly Locale[]) {
+for (const locale of ["es", "en", "ru"] as const satisfies readonly Locale[]) {
   for (const item of catalogPosts(filterByLocale(await getCollection("posts"), locale))) {
     const slug = getEntrySlug(item.post.id);
     pages[`${locale}/${slug}`] = {

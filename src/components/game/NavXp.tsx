@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import type { Locale } from "../../i18n/locales";
 import { load, onGame, rankOf, xpBar } from "../../lib/game";
 
-export default function NavXp({ locale }: { locale: "es" | "en" }) {
+export default function NavXp({ locale }: { locale: Locale }) {
   const [xp, setXp] = useState(0);
   useEffect(() => {
     const paint = () => setXp(load().xp);
@@ -9,5 +10,5 @@ export default function NavXp({ locale }: { locale: "es" | "en" }) {
     return onGame("achievement", paint);
   }, []);
   const rank = rankOf(xp);
-  return <span className="xp-nav">[{xpBar(xp)}] {locale === "es" ? rank.es : rank.en}</span>;
+  return <span className="xp-nav">[{xpBar(xp)}] {rank[locale]}</span>;
 }
