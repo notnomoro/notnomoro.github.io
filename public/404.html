@@ -60,14 +60,13 @@ html,body{margin:0;height:100%;background:#050505;overflow:hidden}
 #g43 span{position:absolute;font-family:'IBM Plex Mono',monospace;font-weight:500;line-height:1}
 #cut{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:7}
 #lure{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#000;border:0;padding:24px;cursor:pointer;color:#ff1a1a}
-#lure .ring{position:relative;display:grid;place-items:center;width:min(46vw,240px);height:min(46vw,240px);border:2px solid #ff1a1a;border-radius:50%;box-shadow:0 0 28px rgba(255,26,26,.45);animation:ping 1.25s ease-out infinite}
-#lure .ring:before,#lure .ring:after{content:'';position:absolute;background:#ff1a1a}
-#lure .ring:before{width:2px;height:68%}
-#lure .ring:after{width:68%;height:2px}
-#lure .k{font:13px 'IBM Plex Mono',monospace;letter-spacing:.5em;color:#ff3b3b}
-#lure .h{font:900 clamp(40px,8vw,96px)/.9 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.04em;animation:bl .65s steps(2) infinite;text-shadow:0 0 22px rgba(255,26,26,.8)}
-#lure .s{font:13px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#8d8d8d}
-@keyframes ping{70%,100%{box-shadow:0 0 0 28px rgba(255,26,26,0);transform:scale(1.05)}}
+#lure .chest{position:relative;width:min(56vw,300px);height:min(38vw,200px);filter:drop-shadow(0 0 18px rgba(255,26,26,.55));animation:bl 1.1s steps(2) infinite}
+#lure .lid{position:absolute;left:0;right:0;top:0;height:30%;background:#160606;border:2px solid #ff1a1a;border-bottom:0}
+#lure .box{position:absolute;left:0;right:0;bottom:0;height:70%;background:#090000;border:2px solid #ff1a1a}
+#lure .lock{position:absolute;left:50%;top:54%;width:22px;height:26px;margin-left:-11px;border:2px solid #ff1a1a;background:#090000}
+#lure .lock:before{content:'';position:absolute;left:3px;right:3px;top:-12px;height:12px;border:2px solid #ff1a1a;border-bottom:0;border-radius:10px 10px 0 0}
+#lure .h{max-width:14ch;font:900 clamp(36px,7vw,80px)/.9 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.03em;text-shadow:0 0 22px rgba(255,26,26,.8)}
+#lure .s{font:13px 'IBM Plex Mono',monospace;letter-spacing:.22em;color:#8d8d8d}
 @keyframes bl{50%{opacity:.2}}
 #ctl{position:absolute;right:14px;bottom:12px;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:calc(100% - 28px);opacity:.65;transition:opacity .2s;font:12px 'IBM Plex Mono',monospace;color:#8a8a8a}
 #ctl:hover,#ctl:focus-within{opacity:1}
@@ -91,7 +90,7 @@ body.idle #ctl:not(:focus-within){opacity:0;pointer-events:none}
 <div id="ft"></div>
 <div id="dl" class="doss"></div><div id="dr" class="doss"></div>
 <div id="g43"></div>
-<div id="vig"></div><button id="lure" type="button"><span class="ring" aria-hidden="true"></span><span class="k">404</span><span class="h" id="lure-h">PICA LA PANTALLA</span><span class="s" id="lure-s">esa dirección no existe</span></button><div id="vhs"></div>
+<div id="vig"></div><button id="lure" type="button"><span class="chest" aria-hidden="true"><span class="lid"></span><span class="box"></span><span class="lock"></span></span><span class="h" id="lure-h">HAY ALGO EN ESTE COFRE</span><span class="s" id="lure-s">ábrelo</span></button><div id="vhs"></div>
 <div id="cut"></div>
 <div id="ctl">
 <button id="again">Repetir</button>
@@ -263,7 +262,7 @@ forceAudio();
 $('snd').addEventListener('change',()=>{if(!$('snd').checked)stopDrone();else forceAudio()});
 {const q=new URLSearchParams(location.search).get('lang'),h=document.documentElement.getAttribute('data-lang')||'';const v=(q||h||navigator.language||'es').toLowerCase();if(v.startsWith('en'))$('lg').value='en'}
 try{if(localStorage.getItem('ferran-ps')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)$('ps').checked=true}catch(e){}
-const paintLure=()=>{const h=$('lure-h'),s=$('lure-s');if(!h)return;const q=new URLSearchParams(location.search).get('lang')||'',d=document.documentElement.getAttribute('data-lang')||'',v=($('lg').value==='en'?'en':(q||d||navigator.language||'es')).toLowerCase(),code=v.startsWith('en')?'en':v.startsWith('ru')?'ru':'es',copy={es:['PICA LA PANTALLA','esa dirección no existe'],en:['TAP THE SCREEN','that address does not exist'],ru:['НАЖМИ НА ЭКРАН','такого адреса нет']}[code];h.textContent=copy[0];s.textContent=copy[1]};
+const paintLure=()=>{const h=$('lure-h'),s=$('lure-s');if(!h)return;const q=new URLSearchParams(location.search).get('lang')||'',d=document.documentElement.getAttribute('data-lang')||'',v=($('lg').value==='en'?'en':(q||d||navigator.language||'es')).toLowerCase(),code=v.startsWith('en')?'en':v.startsWith('ru')?'ru':'es',copy={es:['HAY ALGO EN ESTE COFRE','ábrelo'],en:['THERE\'S SOMETHING IN THIS CHEST','open it'],ru:['В ЭТОМ СУНДУКЕ ЧТО-ТО ЕСТЬ','открой']}[code];h.textContent=copy[0];s.textContent=copy[1]};
 let begun=false;
 const poke=(ev)=>{if(begun)return;if(ev&&ev.target&&ev.target.closest&&ev.target.closest('#ctl'))return;begun=true;const lure=$('lure');if(lure)lure.remove();forceAudio();trace()};
 relabel();
