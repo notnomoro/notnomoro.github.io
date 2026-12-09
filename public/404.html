@@ -145,11 +145,16 @@ const FONTS={bsd:["'Big Shoulders Display',sans-serif",'normal','100%','min(12vw
 const setFont=()=>{const f=FONTS.bsd;bt.style.fontFamily=f[0];bt.style.fontStyle=f[1];bt.style.fontStretch=f[2];bt.style.fontSize=f[3];bt.style.fontWeight=f[4];bt.style.letterSpacing=f[5];bt.style.lineHeight='.92'};
 let autoT=(()=>{const v=TZ[tz];if(v)return{lon:v[0],lat:v[1],city:v[2]};const o=-new Date().getTimezoneOffset();return{lon:o/4,lat:20,city:tz.split('/').pop().replace(/_/g,' ')}})();
 let T=autoT;
-/* CONFIG: ipLookup usa ipapi.co (HTTPS, gratis ~1000 consultas/día) para la ciudad aproximada por IP. Si falla, usa la zona horaria. */
+/* La Paz y Mazatlán comparten America/Mazatlan. ipapi.co a menudo responde 403, y entonces el reloj dice Mazatlán. Se preguntan dos fuentes: si alguna cae en Baja California Sur o en la península, gana La Paz. */
 const CFG={ipLookup:true,showControls:false};
 if(!CFG.showControls)$('ctl').style.display='none';
 let IPI=null;
-if(CFG.ipLookup){try{const ac=new AbortController();setTimeout(()=>ac.abort(),3000);fetch('https://ipapi.co/json/',{signal:ac.signal}).then(r=>r.json()).then(d=>{if(d&&d.latitude!=null){IPI=d;autoT={lon:+d.longitude,lat:+d.latitude,city:d.city||autoT.city};if($('loc').value==='auto')T=autoT}}).catch(()=>{})}catch(e){}}
+const km=(a,b)=>{const r=Math.PI/180,p=(b.lat-a.lat)*r,q=(b.lon-a.lon)*r,h=Math.sin(p/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(q/2)**2;return 2*6371*Math.asin(Math.min(1,Math.sqrt(h)))};
+const CITIES=[...$('loc').options].filter(o=>o.value!=='auto').map(o=>{const p=o.value.split(',');return{lon:+p[0],lat:+p[1],city:p.slice(2).join(',')}});
+const snap=(lon,lat)=>{let best=null,bd=1e9;for(const c of CITIES){const d=km({lon,lat},c);if(d<bd){bd=d;best=c}}return best&&bd<220?{lon:best.lon,lat:best.lat,city:best.city}:null};
+const readPlace=(d)=>{if(!d)return null;const lat=+(d.latitude??d.lat),lon=+(d.longitude??d.lon);if(!isFinite(lat)||!isFinite(lon))return null;const region=((d.region||'')+' '+(d.region_code||'')+' '+(d.country_code||d.country||'')).toLowerCase();const city=(d.city||'').toLowerCase();const zone=String((d.timezone&&(d.timezone.id||d.timezone))||'').toLowerCase();const peninsula=lon<-109.3&&lon>-115.6&&lat>22.7&&lat<28.1;const paz=/baja california sur|\bbcs\b/.test(region)||peninsula||/los cabos|cabo san lucas|san jos[eé] del cabo|todos santos/.test(city)||(city==='la paz'&&(/mazatlan/.test(zone)||/mexico|\bmx\b/.test(region)||lon<-100));if(paz)return{lon:-110.31,lat:24.14,city:'La Paz'};return snap(lon,lat)||{lon,lat,city:d.city||autoT.city}};
+const takeIp=(d)=>{const place=readPlace(d);if(!place)return false;IPI={ip:d.ip,org:(d.connection&&(d.connection.isp||d.connection.org))||d.org||''};autoT=place;if($('loc').value==='auto')T=autoT;return place.city==='La Paz'};
+if(CFG.ipLookup){const pull=(url)=>{const ac=new AbortController();setTimeout(()=>ac.abort(),4000);return fetch(url,{signal:ac.signal}).then(r=>r.ok?r.json():null).catch(()=>null)};Promise.all([pull('https://ipwho.is/'),pull('https://ipapi.co/json/')]).then(rows=>{for(const d of rows){if(takeIp(d))return}}).catch(()=>{})}
 const setLoc=()=>{const v=$('loc').value;if(v==='auto'){T=autoT}else{const p=v.split(',');T={lon:+p[0],lat:+p[1],city:p.slice(2).join(',')}}};
 const ua=navigator.userAgent;
 const br=(/Firefox/.test(ua)?'Firefox':/Edg/.test(ua)?'Edge':/Chrome/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'???')+' / '+(/Windows/.test(ua)?'Windows':/iPhone|iPad/.test(ua)?'iOS':/Mac/.test(ua)?'macOS':/Android/.test(ua)?'Android':/Linux/.test(ua)?'Linux':'???');
