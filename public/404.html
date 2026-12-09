@@ -188,7 +188,7 @@ const ha=(f,dur=.13,v=.5)=>{const a=au();if(!a)return;const t=a.currentTime,b=ge
   const mix=a.createGain();mix.gain.value=1.6;f1.connect(mix);f2.connect(mix);f3.connect(mix);mix.connect(env);
   [[1,1],[.5,.9],[.497,.7],[1.5,.25]].forEach(([m,gv])=>{const o=a.createOscillator(),og=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f*m,t);o.frequency.exponentialRampToValueAtTime(f*m*.78,t+dur);og.gain.value=gv;o.connect(og);og.connect(f1);og.connect(f2);og.connect(f3);o.start(t);o.stop(t+dur+.02)});
   const nb=a.createBuffer(1,Math.floor(a.sampleRate*dur),a.sampleRate),nc=nb.getChannelData(0);for(let i=0;i<nc.length;i++)nc[i]=Math.random()*2-1;const ns=a.createBufferSource(),ng=a.createGain();ns.buffer=nb;ng.gain.value=.35;ns.connect(ng).connect(f2);ns.start(t)};
-const startDrone=()=>{const a=au();if(!a||drone||a.state!=='running')return;const g=a.createGain(),f=a.createBiquadFilter(),lfo=a.createOscillator(),lg=a.createGain();f.type='lowpass';f.frequency.value=180;lfo.frequency.value=.15;lg.gain.value=80;lfo.connect(lg).connect(f.frequency);g.gain.setValueAtTime(.0001,a.currentTime);g.gain.exponentialRampToValueAtTime(.22,a.currentTime+2);const os=[41.2,41.9,82.4].map(fr=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.connect(f);o.start();return o});f.connect(g).connect(a.destination);lfo.start();drone={g,os,lfo}};
+const startDrone=()=>{const a=au();if(!a||drone)return;if(a.state!=='running'){const p=a.resume();if(p&&p.then)p.then(()=>{if(hear&&!drone)startDrone()});return}const g=a.createGain(),f=a.createBiquadFilter(),lfo=a.createOscillator(),lg=a.createGain();f.type='lowpass';f.frequency.value=180;lfo.frequency.value=.15;lg.gain.value=80;lfo.connect(lg).connect(f.frequency);g.gain.setValueAtTime(.0001,a.currentTime);g.gain.exponentialRampToValueAtTime(.22,a.currentTime+2);const os=[41.2,41.9,82.4].map(fr=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.connect(f);o.start();return o});f.connect(g).connect(a.destination);lfo.start();drone={g,os,lfo}};
 const stopDrone=()=>{if(!drone||!A)return;const d=drone;drone=null;d.g.gain.cancelScheduledValues(A.currentTime);d.g.gain.setValueAtTime(Math.max(d.g.gain.value,.0002),A.currentTime);d.g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+.6);setTimeout(()=>{d.os.forEach(o=>o.stop());d.lfo.stop()},700)};
 const blackout=(ms=70)=>{cut.animate([{opacity:1},{opacity:1},{opacity:0}],{duration:ms})};
 const redflash=()=>{if(ps())return;cut.style.background='#5e0c10';cut.animate([{opacity:.75},{opacity:0}],{duration:160}).onfinish=()=>cut.style.background='#000'};
@@ -251,13 +251,13 @@ $('lg').addEventListener('change',()=>{run++;relabel();reset()});
 $('loc').addEventListener('change',()=>{setLoc();trace()});
 setFont();
 let idleT;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500)};['mousemove','pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,wake,{passive:true}));wake();
-const unlockAudio=()=>{if(!$('snd').checked)return;try{if(!A)A=new(window.AudioContext||window.webkitAudioContext)();const go=()=>{if(A.state==='running'&&hear)startDrone()};if(A.state==='running')go();else{const p=A.resume();if(p&&p.then)p.then(go)}}catch(e){}};
-['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,unlockAudio,{passive:true}));
-$('snd').addEventListener('change',()=>{if(!$('snd').checked)stopDrone();else unlockAudio()});
+let begun=false;
+const begin=()=>{if(begun)return;begun=true;try{if($('snd').checked){if(!A)A=new(window.AudioContext||window.webkitAudioContext)();const p=A.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}trace()};
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,begin,{passive:true}));
+$('snd').addEventListener('change',()=>{if(!$('snd').checked)stopDrone();else if(hear)startDrone()});
 {const q=new URLSearchParams(location.search).get('lang'),h=document.documentElement.getAttribute('data-lang')||'';const v=(q||h||navigator.language||'es').toLowerCase();if(v.startsWith('en'))$('lg').value='en'}
 try{if(localStorage.getItem('ferran-ps')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)$('ps').checked=true}catch(e){}
 relabel();
-trace();
 setInterval(()=>{if(Math.random()<.5&&!ps())glitch(1+(Math.random()*3|0))},1500);
 requestAnimationFrame(reset);
 }
