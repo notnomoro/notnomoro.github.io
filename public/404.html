@@ -59,9 +59,15 @@ html,body{margin:0;height:100%;background:#050505;overflow:hidden}
 #g43{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
 #g43 span{position:absolute;font-family:'IBM Plex Mono',monospace;font-weight:500;line-height:1}
 #cut{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:7}
-#gate{position:absolute;inset:0;z-index:9;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;font-family:'IBM Plex Mono',monospace;text-align:center;padding:20px}
-#gate .a{color:#a3161c;font-size:clamp(16px,2vw,24px);letter-spacing:4px;animation:bl 1.2s steps(2) infinite}
-#gate .b{color:#4a4a4a;font-size:13px;letter-spacing:3px}
+#lure{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#000;border:0;padding:24px;cursor:pointer;color:#ff1a1a}
+#lure .ring{position:relative;display:grid;place-items:center;width:min(46vw,240px);height:min(46vw,240px);border:2px solid #ff1a1a;border-radius:50%;box-shadow:0 0 28px rgba(255,26,26,.45);animation:ping 1.25s ease-out infinite}
+#lure .ring:before,#lure .ring:after{content:'';position:absolute;background:#ff1a1a}
+#lure .ring:before{width:2px;height:68%}
+#lure .ring:after{width:68%;height:2px}
+#lure .k{font:13px 'IBM Plex Mono',monospace;letter-spacing:.5em;color:#ff3b3b}
+#lure .h{font:900 clamp(40px,8vw,96px)/.9 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.04em;animation:bl .65s steps(2) infinite;text-shadow:0 0 22px rgba(255,26,26,.8)}
+#lure .s{font:13px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#8d8d8d}
+@keyframes ping{70%,100%{box-shadow:0 0 0 28px rgba(255,26,26,0);transform:scale(1.05)}}
 @keyframes bl{50%{opacity:.2}}
 #ctl{position:absolute;right:14px;bottom:12px;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:calc(100% - 28px);opacity:.65;transition:opacity .2s;font:12px 'IBM Plex Mono',monospace;color:#8a8a8a}
 #ctl:hover,#ctl:focus-within{opacity:1}
@@ -85,7 +91,7 @@ body.idle #ctl:not(:focus-within){opacity:0;pointer-events:none}
 <div id="ft"></div>
 <div id="dl" class="doss"></div><div id="dr" class="doss"></div>
 <div id="g43"></div>
-<div id="vig"></div><div id="vhs"></div>
+<div id="vig"></div><button id="lure" type="button"><span class="ring" aria-hidden="true"></span><span class="k">404</span><span class="h" id="lure-h">PICA LA PANTALLA</span><span class="s" id="lure-s">esa dirección no existe</span></button><div id="vhs"></div>
 <div id="cut"></div>
 <div id="ctl">
 <button id="again">Repetir</button>
@@ -247,7 +253,7 @@ async function trace(){const my=++run;tStart=performance.now();reset();const t=l
   await z(2500);if(my!==run)return;hear=false;stopDrone()}
 $('again').addEventListener('click',trace);
 $('fs').addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}});
-$('lg').addEventListener('change',()=>{run++;relabel();reset()});
+$('lg').addEventListener('change',()=>{run++;relabel();reset();paintLure()});
 $('loc').addEventListener('change',()=>{setLoc();trace()});
 setFont();
 let idleT;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500)};['mousemove','pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,wake,{passive:true}));wake();
@@ -257,8 +263,13 @@ forceAudio();
 $('snd').addEventListener('change',()=>{if(!$('snd').checked)stopDrone();else forceAudio()});
 {const q=new URLSearchParams(location.search).get('lang'),h=document.documentElement.getAttribute('data-lang')||'';const v=(q||h||navigator.language||'es').toLowerCase();if(v.startsWith('en'))$('lg').value='en'}
 try{if(localStorage.getItem('ferran-ps')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)$('ps').checked=true}catch(e){}
+const paintLure=()=>{const h=$('lure-h'),s=$('lure-s');if(!h)return;const q=new URLSearchParams(location.search).get('lang')||'',d=document.documentElement.getAttribute('data-lang')||'',v=($('lg').value==='en'?'en':(q||d||navigator.language||'es')).toLowerCase(),code=v.startsWith('en')?'en':v.startsWith('ru')?'ru':'es',copy={es:['PICA LA PANTALLA','esa dirección no existe'],en:['TAP THE SCREEN','that address does not exist'],ru:['НАЖМИ НА ЭКРАН','такого адреса нет']}[code];h.textContent=copy[0];s.textContent=copy[1]};
+let begun=false;
+const poke=(ev)=>{if(begun)return;if(ev&&ev.target&&ev.target.closest&&ev.target.closest('#ctl'))return;begun=true;const lure=$('lure');if(lure)lure.remove();forceAudio();trace()};
 relabel();
-trace();
+paintLure();
+const lure=$('lure');if(lure)lure.addEventListener('pointerdown',poke);
+addEventListener('keydown',poke);
 setInterval(()=>{if(Math.random()<.5&&!ps())glitch(1+(Math.random()*3|0))},1500);
 requestAnimationFrame(reset);
 }
