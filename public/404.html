@@ -68,7 +68,7 @@ html,body{margin:0;height:100%;background:#050505;overflow:hidden}
 #lure .h{max-width:14ch;font:900 clamp(36px,7vw,80px)/.9 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.03em;text-shadow:0 0 22px rgba(255,26,26,.8)}
 #lure .s{font:13px 'IBM Plex Mono',monospace;letter-spacing:.22em;color:#8d8d8d}
 @keyframes bl{50%{opacity:.2}}
-#ctl{position:absolute;right:14px;bottom:12px;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:calc(100% - 28px);opacity:.65;transition:opacity .2s;font:12px 'IBM Plex Mono',monospace;color:#8a8a8a}
+#ctl{display:none}
 #ctl:hover,#ctl:focus-within{opacity:1}
 body.idle #ctl:not(:focus-within){opacity:0;pointer-events:none}
 #sb{white-space:normal;max-width:90vw}
@@ -146,8 +146,7 @@ const setFont=()=>{const f=FONTS.bsd;bt.style.fontFamily=f[0];bt.style.fontStyle
 let autoT=(()=>{const v=TZ[tz];if(v)return{lon:v[0],lat:v[1],city:v[2]};const o=-new Date().getTimezoneOffset();return{lon:o/4,lat:20,city:tz.split('/').pop().replace(/_/g,' ')}})();
 let T=autoT;
 /* La Paz y Mazatlán comparten America/Mazatlan. ipapi.co a menudo responde 403, y entonces el reloj dice Mazatlán. Se preguntan dos fuentes: si alguna cae en Baja California Sur o en la península, gana La Paz. */
-const CFG={ipLookup:true,showControls:false};
-if(!CFG.showControls)$('ctl').style.display='none';
+const CFG={ipLookup:true};
 let IPI=null;
 const km=(a,b)=>{const r=Math.PI/180,p=(b.lat-a.lat)*r,q=(b.lon-a.lon)*r,h=Math.sin(p/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(q/2)**2;return 2*6371*Math.asin(Math.min(1,Math.sqrt(h)))};
 const CITIES=[...$('loc').options].filter(o=>o.value!=='auto').map(o=>{const p=o.value.split(',');return{lon:+p[0],lat:+p[1],city:p.slice(2).join(',')}});
